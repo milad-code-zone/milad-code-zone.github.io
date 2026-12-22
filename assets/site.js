@@ -341,8 +341,36 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  function initLiveClock() {
+    document.querySelectorAll(".topbar-tools").forEach(function (tools) {
+      if (tools.querySelector(".site-clock")) return;
+      var clock = document.createElement("div");
+      clock.className = "site-clock";
+      clock.setAttribute("role", "timer");
+      clock.setAttribute("aria-label", t("ساعت و تاریخ تهران", "Tehran date and time"));
+      clock.innerHTML = '<span class="site-clock-live"><i></i>LIVE</span><time></time>';
+      tools.insertBefore(clock, tools.firstChild);
+      var time = clock.querySelector("time");
+      function update() {
+        var date = new Date();
+        var localeId = state.lang === "en" ? "en-GB" : "fa-IR-u-ca-persian";
+        var formatted = new Intl.DateTimeFormat(localeId, {
+          timeZone: "Asia/Tehran",
+          year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit", second: "2-digit",
+          hourCycle: "h23"
+        }).format(date);
+        time.textContent = formatted;
+        time.dateTime = date.toISOString();
+      }
+      update();
+      window.setInterval(update, 1000);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initTopbar();
+    initLiveClock();
     applyLang();
     var y = document.querySelector("[data-year]");
     if (y) y.textContent = new Date().getFullYear();

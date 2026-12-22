@@ -12,16 +12,23 @@ function harness({ responses = {}, fail = [] } = {}) {
     "housingDate", "housingLink", "marketPipelineState", "marketDetail", "marketPipelineTime",
     "publishPipelineState", "publishDetail", "publishPipelineTime", "housingPipelineState",
     "housingDetail", "housingPipelineTime", "weatherDot", "weatherState", "weatherTime",
-    "weatherPipelineState", "weatherDetail", "weatherPipelineTime", "goldMs", "goldBar",
+    "weatherPipelineState", "weatherDetail", "weatherPipelineTime", "viewerBrowser",
+    "agentSummary", "agentSnapshotTime", "publisherIp", "agentRows", "goldMs", "goldBar",
     "goldSource", "usdMs", "usdBar", "usdSource",
   ];
   const nodes = Object.fromEntries(ids.map((id) => [id, {
     id, textContent: "", className: id.endsWith("Dot") ? "sk-dot unknown" : "pipeline-state unknown",
-    style: {}, disabled: false, addEventListener() {},
+    style: {}, children: [], disabled: false, addEventListener() {},
+    replaceChildren() { this.children = []; },
+    appendChild(child) { this.children.push(child); },
   }]));
   const listeners = {};
   const document = {
     getElementById: (id) => nodes[id] || null,
+    createElement: (tagName) => ({
+      tagName, textContent: "", className: "", children: [],
+      append(...items) { this.children.push(...items); },
+    }),
     addEventListener: (name, fn) => { (listeners[name] ||= []).push(fn); },
   };
   const window = {
@@ -31,13 +38,15 @@ function harness({ responses = {}, fail = [] } = {}) {
     if (fail.some((part) => url.includes(part))) throw new Error("offline");
     const key = url.includes("/health") ? "health" :
       url.includes("/data/gold.json") ? "gold" :
-      url.includes("/financial/reports.json") ? "reports" : "weather";
+      url.includes("/financial/reports.json") ? "reports" :
+      url.includes("/data/openbot-runtime.json") ? "runtime" : "weather";
     if (!responses[key]) throw new Error("missing fixture " + key);
     return { ok: true, json: async () => responses[key] };
   };
   const context = {
     window, document, fetch, location: { origin: "https://milad-code-zone.github.io" },
     Date, AbortController, setTimeout, clearTimeout, Promise, Number, Math, isNaN,
+    navigator: { userAgent: "Mozilla/5.0 Chrome/131.0.0.0" },
   };
   vm.runInNewContext(source, context);
   return { nodes, refresh: () => window.StatusDashboard.refresh() };
@@ -55,6 +64,10 @@ const healthyResponses = {
   },
   reports: { updated: recent, reports: [{ date: "2026-12-22", url: "/financial/archive/report.html", title: "Housing" }] },
   weather: { current: { time: recent } },
+  runtime: {
+    generated_at: recent, agents: [{ name: "test-agent", status: "ready", last_activity_at: recent }],
+    summary: { ready: 1, working: 0 }, publisher_host_public_ip: "203.0.113.1",
+  },
 };
 
 test("healthy public endpoints render healthy status and source latency", async () => {
@@ -66,6 +79,10 @@ test("healthy public endpoints render healthy status and source latency", async 
   assert.equal(h.nodes.usdSource.textContent, "tgju-usd");
   assert.equal(h.nodes.housingState.textContent, "Published");
   assert.equal(h.nodes.weatherState.textContent, "Healthy");
+  assert.equal(h.nodes.viewerBrowser.textContent, "CHROME");
+  assert.equal(h.nodes.agentSummary.textContent, "1 ready · 0 working");
+  assert.equal(h.nodes.publisherIp.textContent, "203.0.113.1");
+  assert.equal(h.nodes.agentRows.children.length, 1);
 });
 
 test("stale worker data is marked delayed", async () => {
@@ -86,6 +103,10 @@ test("failed endpoint is isolated and rendered as an issue", async () => {
 });
 
 test("public dashboard source does not request private token or access telemetry", async () => {
-  assert.doesNotMatch(source, /token usage|privileged access|openbot.*(?:logs|agents)/i);
   assert.doesNotMatch(source, /\/api\/refresh/);
+  assert.match(source, /function viewerBrowser/);
+  const html = await readFile(new URL("../status/index.html", import.meta.url), "utf8");
+  assert.match(html, /id="agentSummary"/);
+  assert.match(html, /MODEL TOKENS \/ TODAY/);
+  assert.match(html, /NOT COLLECTED/);
 });

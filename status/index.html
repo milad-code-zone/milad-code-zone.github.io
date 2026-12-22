@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/status.css">
 </head>
-<body>
+<body class="status-console">
 <div class="wrap">
 <header class="topbar">
   <div class="container topbar-inner">
@@ -42,7 +42,7 @@
     <div>
       <div class="status-eyebrow"><span class="status-pulse"></span><span data-en="PUBLIC SYSTEM OVERVIEW">نمای کلی عمومی سیستم</span></div>
       <h1 data-en="System status">وضعیت سیستم</h1>
-      <p data-en="Live checks for public services and published data. Private agent and credential telemetry is intentionally excluded.">پایش زندهٔ سرویس‌های عمومی و داده‌های منتشرشده. جزئیات خصوصی عامل‌ها و دسترسی‌ها عمداً نمایش داده نمی‌شود.</p>
+      <p data-en="Live service checks plus a sanitized local snapshot of agent availability. Credentials, access settings and token details stay private.">بررسی زندهٔ سرویس‌ها به‌همراه snapshot پالایش‌شدهٔ وضعیت عامل‌ها. اعتبارنامه‌ها، دسترسی‌ها و جزئیات توکن خصوصی می‌مانند.</p>
     </div>
     <div class="status-actions">
       <span class="status-checked" id="statusChecked" aria-live="polite">—</span>
@@ -134,11 +134,52 @@
     </article>
   </section>
 
+  <section class="telemetry-panel status-panel">
+    <div class="panel-heading">
+      <div><div class="panel-kicker">CONTROL PLANE / PRIVATE METRICS</div><h2 data-en="Agent runtime &amp; usage">اجرای عامل‌ها و مصرف</h2></div>
+      <span class="telemetry-disconnected"><i></i><span data-en="NO SECURE TELEMETRY SOURCE">منبع امن تله‌متری وصل نیست</span></span>
+    </div>
+    <div class="telemetry-grid">
+      <article class="telemetry-cell">
+        <span class="telemetry-label" data-en="AGENT AVAILABILITY">دردسترس‌بودن عامل‌ها</span>
+        <strong class="telemetry-value" id="agentSummary">NOT EXPOSED</strong>
+        <small id="agentSnapshotTime" data-en="Waiting for local publishing snapshot">در انتظار snapshot محلی هنگام انتشار</small>
+      </article>
+      <article class="telemetry-cell">
+        <span class="telemetry-label" data-en="MODEL TOKENS / TODAY">توکن مدل / امروز</span>
+        <strong class="telemetry-value unavailable">N/A</strong>
+        <small data-en="No verified usage counter is connected; no estimate is shown.">شمارندهٔ تأییدشده‌ای وصل نیست؛ عدد تخمینی نمایش داده نمی‌شود.</small>
+      </article>
+      <article class="telemetry-cell">
+        <span class="telemetry-label" data-en="OPENBOT EGRESS IP">IP خروجی OpenBot</span>
+        <strong class="telemetry-value unavailable" id="publisherIp">UNAVAILABLE</strong>
+        <small data-en="Measured by the local publishing computer; not the visitor.">روی رایانهٔ انتشار اندازه‌گیری می‌شود، نه بازدیدکننده.</small>
+      </article>
+      <article class="telemetry-cell">
+        <span class="telemetry-label" data-en="VISITOR IP">IP بازدیدکننده</span>
+        <strong class="telemetry-value privacy">NOT COLLECTED</strong>
+        <small data-en="The dashboard does not request or store visitor addresses.">داشبورد IP بازدیدکنندگان را درخواست یا ذخیره نمی‌کند.</small>
+      </article>
+      <article class="telemetry-cell">
+        <span class="telemetry-label" data-en="VIEWER BROWSER">مرورگر بازدیدکننده</span>
+        <strong class="telemetry-value" id="viewerBrowser">DETECTING</strong>
+        <small data-en="Detected locally in this tab; not sent to a server.">فقط در همین زبانه تشخیص داده می‌شود و به سرور ارسال نمی‌شود.</small>
+      </article>
+    </div>
+    <div class="agent-table-wrap">
+      <table class="agent-table">
+        <thead><tr><th data-en="AGENT">عامل</th><th data-en="STATE">وضعیت</th><th data-en="LAST ACTIVITY">آخرین فعالیت</th></tr></thead>
+        <tbody id="agentRows"><tr><td colspan="3" data-en="No local snapshot available">snapshot محلی موجود نیست</td></tr></tbody>
+      </table>
+    </div>
+    <p class="panel-note" data-en="The publisher writes a small static snapshot locally. Token usage stays unavailable because OpenBot exposes no verified daily counter to this workflow. No credentials are placed in the public file.">هنگام انتشار، خلاصهٔ وضعیت به‌صورت محلی در فایل استاتیک نوشته می‌شود. مصرف توکن در دسترس نیست چون این روند شمارندهٔ روزانهٔ تأییدشده‌ای ندارد. هیچ اعتبارنامه‌ای در فایل عمومی قرار نمی‌گیرد.</p>
+  </section>
+
   <section class="privacy-strip">
     <div class="privacy-icon" aria-hidden="true">◇</div>
     <div class="privacy-copy">
       <strong data-en="Private telemetry stays private">تله‌متری خصوصی، خصوصی می‌ماند</strong>
-      <p data-en="Agent runtime, daily model-token usage, privileged access and internal routine logs are not exposed by the public GitHub Pages site. This page never reads credentials or private OpenBot data.">وضعیت لحظه‌ای عامل‌ها، مصرف روزانهٔ توکن مدل‌ها، دسترسی‌های ممتاز و لاگ داخلی روتین‌ها در GitHub Pages عمومی منتشر نمی‌شود. این صفحه هیچ اعتبارنامه یا دادهٔ خصوصی OpenBot را نمی‌خواند.</p>
+      <p data-en="Agent availability is a local publish-time snapshot. Daily model-token usage, privileged access and internal routine logs are not exposed. No credentials are read by this page.">وضعیت عامل‌ها snapshot محلیِ زمان انتشار است. مصرف روزانهٔ توکن، دسترسی‌های ممتاز و لاگ روتین‌های داخلی منتشر نمی‌شود. صفحه هیچ اعتبارنامه‌ای نمی‌خواند.</p>
     </div>
     <span class="privacy-badge" data-en="PUBLIC SAFE VIEW">نمای امن عمومی</span>
   </section>

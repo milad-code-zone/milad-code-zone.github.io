@@ -55,6 +55,15 @@
     if (bar) bar.style.width = Number.isFinite(value) && value >= 0 ? Math.max(3, Math.min(100, value / 3000 * 100)) + "%" : "0";
     setText(sourceId, source || "—");
   }
+  function viewerBrowser() {
+    if (typeof navigator === "undefined") return "UNKNOWN";
+    var ua = navigator.userAgent || "";
+    if (/Edg\//.test(ua)) return "MICROSOFT EDGE";
+    if (/Firefox\//.test(ua)) return "FIREFOX";
+    if (/Chrome\//.test(ua) && !/Chromium/.test(ua)) return "CHROME";
+    if (/Safari\//.test(ua) && !/Chrome|Chromium|Edg\//.test(ua)) return "SAFARI";
+    return "OTHER";
+  }
 
   async function refresh() {
     var button = $("statusRefresh");
@@ -64,13 +73,15 @@
       getJson("https://mcz-api.miladcodezone.workers.dev/health"),
       getJson(base + "/data/gold.json"),
       getJson(base + "/financial/reports.json"),
-      getJson(weatherUrl)
+      getJson(weatherUrl),
+      getJson(base + "/data/openbot-runtime.json")
     ]);
 
     var h = settled[0].status === "fulfilled" ? settled[0].value : null;
     var pub = settled[1].status === "fulfilled" ? settled[1].value : null;
     var reports = settled[2].status === "fulfilled" ? settled[2].value : null;
     var wx = settled[3].status === "fulfilled" ? settled[3].value : null;
+    var runtime = settled[4].status === "fulfilled" ? settled[4].value : null;
 
     var workerAge = h ? ageMinutes(h.lastUpdated || h.sources && h.sources.ts) : null;
     var sourceRows = h && h.sources || {};
@@ -126,6 +137,51 @@
     setText("weatherPipelineTime", wxOk ? String(wx.current.time) : "—");
 
     setText("statusChecked", t("بررسی شد: " + M.clock(new Date()), "Checked: " + M.clock(new Date())));
+    setText("viewerBrowser", viewerBrowser());
+    var agentRows = $("agentRows");
+    var agentSummary = $("agentSummary");
+    var agentTime = $("agentSnapshotTime");
+    var publisherIp = $("publisherIp");
+    var snapshotAge = runtime && runtime.generated_at ? ageMinutes(runtime.generated_at) : null;
+    if (runtime && Array.isArray(runtime.agents) && runtime.summary && snapshotAge !== null && snapshotAge <= 36 * 60) {
+      if (agentSummary) {
+        agentSummary.textContent = t(
+          M.fmt(runtime.summary.ready || 0) + " آماده · " + M.fmt(runtime.summary.working || 0) + " فعال",
+          M.fmt(runtime.summary.ready || 0) + " ready · " + M.fmt(runtime.summary.working || 0) + " working"
+        );
+        agentSummary.className = "telemetry-value";
+      }
+      if (agentTime) agentTime.textContent = t("snapshot: " + ageText(snapshotAge), "snapshot: " + ageText(snapshotAge));
+      if (publisherIp) {
+        publisherIp.textContent = runtime.publisher_host_public_ip || t("در دسترس نیست", "unavailable");
+        publisherIp.className = "telemetry-value " + (runtime.publisher_host_public_ip ? "privacy" : "unavailable");
+      }
+      if (agentRows) {
+        agentRows.replaceChildren();
+        runtime.agents.forEach(function (agent) {
+          var row = document.createElement("tr");
+          var name = document.createElement("td");
+          var state = document.createElement("td");
+          var last = document.createElement("td");
+          name.textContent = String(agent.name || "Agent").slice(0, 80);
+          var status = String(agent.status || "unknown");
+          state.textContent = status.toUpperCase();
+          state.className = "agent-state " + (/^(ready|working)$/.test(status) ? status : "other");
+          last.textContent = fmtTime(agent.last_activity_at);
+          row.append(name, state, last);
+          agentRows.appendChild(row);
+        });
+        if (!runtime.agents.length) agentRows.innerHTML = '<tr><td colspan="3">—</td></tr>';
+      }
+    } else {
+      if (agentSummary) {
+        agentSummary.textContent = t("snapshot ناموجود / کهنه", "snapshot unavailable / stale");
+        agentSummary.className = "telemetry-value unavailable";
+      }
+      if (agentTime) agentTime.textContent = t("فایل محلی تازه‌ای منتشر نشده", "No fresh local snapshot published");
+      if (publisherIp) publisherIp.textContent = t("در دسترس نیست", "unavailable");
+      if (agentRows) agentRows.innerHTML = '<tr><td colspan="3">—</td></tr>';
+    }
     if (button) button.disabled = false;
   }
 

@@ -64,9 +64,71 @@
 .privacy-copy p { margin:2px 0 0; color:var(--mut); font-size:10.5px; line-height:1.7; }
 .privacy-badge { flex:0 0 auto; border:1px solid var(--line); border-radius:999px; padding:4px 8px; color:var(--mut); font-size:9px; font-weight:800; letter-spacing:.04em; }
 .status-disclaimer { margin:9px 3px 0; color:var(--mut); font-size:10px; }
+
+/* Dense operations-console treatment, scoped to /status/ */
+body.status-console {
+  --bg:#0b0e13; --surface:#11161d; --surface-2:#151c25; --ink:#e7edf5; --ink-2:#bac6d5;
+  --mut:#8290a1; --line:#222c38; --line-2:#344252; --topbar-bg:rgba(11,14,19,.94);
+  --track:#1d2732; --ok:#38d996; --bad:#ff647c;
+  background-color:var(--bg);
+  background-image:linear-gradient(rgba(99,125,151,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(99,125,151,.045) 1px,transparent 1px);
+  background-size:32px 32px;
+  font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+}
+body.status-console::before { display:none; }
+body.status-console .topbar { border-bottom-color:#202a35; }
+body.status-console .brand .mark { border-radius:7px; background:#162533; color:#71baff; }
+body.status-console .nav a { border-radius:5px; font-size:12px; }
+body.status-console .nav a.active { color:#9ccfff; background:#142231; }
+body.status-console .status-page { max-width:1420px; }
+body.status-console .status-hero { padding:25px 0 17px; }
+body.status-console .status-eyebrow,body.status-console .panel-kicker,body.status-console .telemetry-label { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+body.status-console .status-hero h1 { font-size:clamp(24px,3vw,32px); letter-spacing:0; }
+body.status-console .status-hero p { font-size:12px; }
+body.status-console .status-kpi,body.status-console .status-panel { border-radius:7px; border-color:#25303b; background:rgba(16,21,28,.96); box-shadow:none; }
+body.status-console .status-kpi { padding:13px 15px 11px; }
+body.status-console .sk-icon { border-radius:5px; background:#18222c; color:#93a9bd; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+body.status-console .sk-main strong { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:16px; }
+body.status-console .sk-foot,body.status-console .pipeline-list,body.status-console .pipeline-row { border-color:#202a34; }
+body.status-console .status-panel { padding:15px 17px; }
+body.status-console .panel-heading h2 { font-size:14px; }
+body.status-console .pipeline-row { padding:10px 1px; }
+body.status-console .pipeline-mark { border-radius:5px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+body.status-console .pipeline-state { border-radius:4px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+body.status-console .pipeline-row time,body.status-console .status-checked { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+body.status-console .latency-track { border-radius:2px; }
+body.status-console .latency-track span { background:#52a8ff; }
+body.status-console .privacy-strip { border-radius:6px; border-color:#283542; background:#111923; }
+body.status-console .privacy-badge { border-radius:4px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+body.status-console .status-pulse { animation:none; }
+.telemetry-panel { margin-top:12px; }
+.telemetry-disconnected { display:inline-flex; align-items:center; gap:7px; color:#e7a24a; font:700 9px ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.04em; }
+.telemetry-disconnected i { width:7px; height:7px; border-radius:50%; background:currentColor; }
+.telemetry-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border:1px solid var(--line); }
+.telemetry-cell { display:flex; flex-direction:column; gap:6px; min-width:0; padding:12px 14px; border-inline-end:1px solid var(--line); }
+.telemetry-cell:last-child { border-inline-end:0; }
+.telemetry-label { color:var(--mut); font-size:9px; font-weight:800; letter-spacing:.05em; }
+.telemetry-value { overflow:hidden; color:var(--ink-2); font:700 13px ui-monospace,SFMono-Regular,Consolas,monospace; text-overflow:ellipsis; white-space:nowrap; }
+.telemetry-value.unavailable { color:#e7a24a; }
+.telemetry-value.privacy { color:var(--ok); }
+.telemetry-cell small { color:var(--mut); font-size:10px; line-height:1.55; }
+.agent-table-wrap { overflow:auto; margin-top:12px; border:1px solid var(--line); }
+.agent-table { width:100%; border-collapse:collapse; text-align:start; font-size:10.5px; }
+.agent-table th { padding:8px 11px; color:var(--mut); background:var(--surface-2); font:700 9px ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.06em; }
+.agent-table td { padding:7px 11px; border-top:1px solid var(--line); color:var(--ink-2); }
+.agent-table td:last-child { direction:ltr; text-align:end; font:10px ui-monospace,SFMono-Regular,Consolas,monospace; }
+.agent-state { font:700 9px ui-monospace,SFMono-Regular,Consolas,monospace; }
+.agent-state.ready { color:var(--ok); }
+.agent-state.working { color:#69b8ff; }
+.agent-state.other { color:#e7a24a; }
+body.status-console .telemetry-panel .panel-note { font-size:10px; }
+body.status-console .footer { border-top-color:#202a35; background:#0b0e13; }
 @media (max-width:900px) {
   .status-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .status-grid { grid-template-columns:1fr; }
+  .telemetry-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .telemetry-cell:nth-child(2) { border-inline-end:0; }
+  .telemetry-cell:nth-child(n+3) { border-top:1px solid var(--line); }
 }
 @media (max-width:620px) {
   .status-hero { align-items:flex-start; flex-direction:column; padding-top:24px; }
@@ -78,6 +140,9 @@
   .pipeline-row time { grid-column:2/4; grid-row:2; justify-self:start; margin-top:-7px; }
   .privacy-strip { align-items:flex-start; flex-wrap:wrap; }
   .privacy-badge { margin-inline-start:47px; }
+  .telemetry-grid { grid-template-columns:1fr; }
+  .telemetry-cell,.telemetry-cell:nth-child(2) { border-inline-end:0; border-top:1px solid var(--line); }
+  .telemetry-cell:first-child { border-top:0; }
 }
 @media (prefers-reduced-motion:reduce) {
   .status-pulse { animation:none; }

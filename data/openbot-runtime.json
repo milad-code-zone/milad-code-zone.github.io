@@ -1,0 +1,96 @@
+{
+    "schema_version":  1,
+    "generated_at":  "2026-12-22T17:54:25.2103879Z",
+    "source":  "OpenBot list_agents snapshot + publishing host egress check",
+    "agents":  [
+                   {
+                       "name":  "once test agent",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-22T16:30:20.2120000+00:00"
+                   },
+                   {
+                       "name":  "Telegram Orchestrator",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-22T12:38:58.2510000+00:00"
+                   },
+                   {
+                       "name":  "Hermes",
+                       "status":  "working",
+                       "last_activity_at":  "2026-12-22T17:53:52.6650000+00:00"
+                   },
+                   {
+                       "name":  "financial agent",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-22T09:59:01.7020000+00:00"
+                   },
+                   {
+                       "name":  "CTO - Software Engineer",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-18T07:33:32.5610000+00:00"
+                   },
+                   {
+                       "name":  "R\u0026D-agent",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-18T07:32:03.8220000+00:00"
+                   },
+                   {
+                       "name":  "quality-tester",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-18T07:33:43.1400000+00:00"
+                   },
+                   {
+                       "name":  "data-scientist",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-17T11:36:49.8550000+00:00"
+                   },
+                   {
+                       "name":  "devops-engineer",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-18T07:19:32.7930000+00:00"
+                   },
+                   {
+                       "name":  "frontend-developer",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-18T07:33:42.3340000+00:00"
+                   },
+                   {
+                       "name":  "backend-developer",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-18T07:20:27.2610000+00:00"
+                   },
+                   {
+                       "name":  "test-agent",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-17T11:33:57.1300000+00:00"
+                   },
+                   {
+                       "name":  "nemotron-lightning",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-22T09:30:32.3830000+00:00"
+                   },
+                   {
+                       "name":  "tiny-agent",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-17T11:41:29.9180000+00:00"
+                   },
+                   {
+                       "name":  "Personal Organizer",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-17T10:07:03.1930000+00:00"
+                   },
+                   {
+                       "name":  "dseekv4.1-flash-agent",
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-17T11:03:45.9330000+00:00"
+                   }
+               ],
+    "summary":  {
+                    "total":  16,
+                    "ready":  15,
+                    "working":  1,
+                    "other":  0
+                },
+    "token_usage_today":  null,
+    "token_usage_note":  "No verified OpenBot daily token counter is exposed to this local publisher.",
+    "publisher_host_public_ip":  "164.92.179.127"
+}

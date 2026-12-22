@@ -30,6 +30,13 @@
   width: 7px; height: 7px; border-radius: 50%; background: #eab53c;
   box-shadow: 0 0 0 4px rgba(234,181,60,.18); display: inline-block;
 }
+.report-bar .mcz-live-clock {
+  display: inline-flex; align-items: center; gap: 7px; direction: ltr; white-space: nowrap;
+  padding: 4px 9px; border: 1px solid rgba(255,255,255,.14); border-radius: 6px;
+  color: #b7c5d5; font: 10px/1.35 ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.report-bar .mcz-live-clock b { color: #38d996; font-size: 8px; letter-spacing: .08em; }
 @media (max-width: 560px) {
   .report-bar { padding: 8px 10px; }
   .report-bar a { padding: 4px 7px; font-size: 12.5px; }

@@ -93,9 +93,11 @@ $bodyBar = @"
   <div class="side">
     <span class="pill">$dateFa</span>
     <span class="pill"><span class="dot"></span> آخرین نسخه</span>
+    <span class="mcz-live-clock"><b>LIVE</b><time></time></span>
   </div>
 </div>
 <!--/mcz-bar-->
+<script>(function(){var e=document.querySelector(".mcz-live-clock time");function u(){var d=new Date();e.dateTime=d.toISOString();e.textContent=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{timeZone:"Asia/Tehran",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).format(d)}u();setInterval(u,1000)})();</script>
 "@
 
 if ($html -match '(?i)</head>') {

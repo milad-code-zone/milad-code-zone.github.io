@@ -13,6 +13,7 @@ const required = [
   "assets/status.js",
   "assets/weather.js",
   "data/gold.json",
+  "data/openbot-runtime.json",
   "financial/reports.json",
   "status/index.html",
 ];
@@ -53,9 +54,33 @@ if (!Array.isArray(reportIndex.reports) ||
     reportIndex.reports.some((report) => typeof report.url !== "string" || !report.url.startsWith("/financial/"))) {
   throw new Error("Public housing report index does not match the required schema");
 }
+const runtime = JSON.parse(await readFile(path.join(ROOT, "data/openbot-runtime.json"), "utf8"));
+const allowedRuntimeKeys = new Set([
+  "schema_version", "generated_at", "source", "agents", "summary",
+  "token_usage_today", "token_usage_note", "publisher_host_public_ip",
+]);
+if (Object.keys(runtime).some((key) => !allowedRuntimeKeys.has(key)) ||
+    runtime.schema_version !== 1 || !Number.isFinite(Date.parse(runtime.generated_at)) ||
+    !Array.isArray(runtime.agents) || runtime.agents.length > 200 ||
+    runtime.agents.some((agent) =>
+      Object.keys(agent).some((key) => !["name", "status", "last_activity_at"].includes(key)) ||
+      typeof agent.name !== "string" || typeof agent.status !== "string") ||
+    !Number.isInteger(runtime.summary?.total) ||
+    runtime.token_usage_today !== null ||
+    (runtime.publisher_host_public_ip !== null && typeof runtime.publisher_host_public_ip !== "string")) {
+  throw new Error("Local OpenBot runtime snapshot violates the public-safe schema");
+}
 const statusPage = await readFile(path.join(ROOT, "status/index.html"), "utf8");
 if (!statusPage.includes("/assets/status.css") || !statusPage.includes("/assets/status.js")) {
   throw new Error("Status page is missing its dashboard assets");
+}
+const sharedScript = await readFile(path.join(ROOT, "assets/site.js"), "utf8");
+if (!sharedScript.includes("function initLiveClock") || !sharedScript.includes("Asia/Tehran")) {
+  throw new Error("Shared site header is missing its live Tehran clock");
+}
+const latestReport = await readFile(path.join(ROOT, "financial/tehran-house-price.html"), "utf8").catch(() => "");
+if (latestReport && !latestReport.includes("mcz-live-clock")) {
+  throw new Error("Latest standalone report is missing its live clock");
 }
 
 const files = await filesUnder(ROOT);
@@ -103,5 +128,5 @@ if (findings.length) {
   for (const finding of findings) console.error("- " + finding);
   process.exitCode = 1;
 } else {
-  console.log(`Public-site integrity audit passed: ${required.length} required files present; market/report data valid; status dashboard assets present; ${files.length} public text files scanned; no credential patterns found.`);
+  console.log(`Public-site integrity audit passed: ${required.length} required files present; market/report/runtime data valid; status dashboard and clocks present; ${files.length} public text files scanned; no credential patterns found.`);
 }
