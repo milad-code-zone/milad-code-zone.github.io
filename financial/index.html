@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش‌های مالی — میلاد کد زون</title>
+<meta name="description" content="آرشیو گزارش‌های مالی: قیمت مسکن تهران و گزارش‌های تحلیلی دیگر.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%237c8cff'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%230a0c12'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="/">
+      <span class="mark">M</span>
+      <span>میلاد کد زون<small>Milad Code Zone</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="/">خانه</a>
+      <a href="/financial/" aria-current="page">گزارش‌ها</a>
+      <a href="/#projects">پروژه‌ها</a>
+      <a href="/#contact">تماس</a>
+      <button class="icon-btn keep" data-theme-toggle type="button" aria-label="تغییر تم"></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero container" style="padding-bottom:26px">
+  <span class="eyebrow reveal"><span class="dot"></span> آرشیو گزارش‌ها</span>
+  <h1 class="hero-title reveal" style="font-size:clamp(28px,4.6vw,44px);margin-bottom:12px">گزارش‌های <span class="grad">مالی</span></h1>
+  <p class="lead reveal">هر گزارش یک صفحهٔ مستقل است و همیشه به آخرین نسخهٔ منتشرشده وصل می‌شود. نسخه‌های قدیمی‌تر در آرشیو می‌مانند.</p>
+</header>
+
+<section class="block container" style="padding-top:10px">
+  <div class="sec-head reveal" style="margin-bottom:16px">
+    <h2 style="font-size:20px">آخرین گزارش‌ها</h2>
+  </div>
+  <div class="grid" id="report-list" style="gap:12px">
+    <a class="report-row reveal" href="/financial/tehran-house-price.html">
+      <div class="meta">
+        <b>قیمت مسکن تهران</b>
+        <span>آخرین نسخه — هر متر مربع، به تومان</span>
+      </div>
+      <span class="badge">Live</span>
+    </a>
+  </div>
+
+  <div class="sec-head reveal" style="margin:40px 0 16px">
+    <h2 style="font-size:20px">آرشیو <span class="muted" id="archive-count" style="font-size:13px;color:var(--mut);font-weight:400"></span></h2>
+  </div>
+  <div class="grid" id="archive-list" style="gap:10px">
+    <p class="reveal" style="color:var(--mut);font-size:14px">در حال بارگذاری آرشیو…</p>
+  </div>
+</section>
+
+<footer class="site-foot container">
+  <span>© <span data-year>2026</span> میلاد کد زون</span>
+  <a href="/">بازگشت به خانه</a>
+</footer>
+
+</div>
+<script>
+(function () {
+  fetch('/financial/reports.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.reports) || !data.reports.length) return;
+      var box = document.getElementById('archive-list');
+      var count = document.getElementById('archive-count');
+      box.innerHTML = '';
+      if (count) count.textContent = '(' + data.reports.length + ')';
+      data.reports.forEach(function (rep) {
+        var a = document.createElement('a');
+        a.className = 'report-row';
+        a.href = rep.url;
+        a.innerHTML = '<div class="meta"><b></b><span></span></div>' +
+          '<span style="font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums"></span>';
+        a.querySelector('b').textContent = rep.title || 'گزارش';
+        a.querySelector('.meta span').textContent = rep.date_fa || rep.date || '';
+        a.lastElementChild.textContent = rep.date || '';
+        box.appendChild(a);
+      });
+    })
+    .catch(function () {
+      var box = document.getElementById('archive-list');
+      if (box) box.innerHTML = '<p style="color:var(--mut);font-size:14px">آرشیو در دسترس نیست.</p>';
+    });
+})();
+</script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
