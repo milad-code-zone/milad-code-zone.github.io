@@ -1,24 +1,26 @@
 ﻿#requires -Version 5.1
 <#
-  publish-all.ps1 — refresh every dynamic dataset of the static site, then optionally deploy.
+  Publish the latest Tehran housing report to the static site, then deploy.
 
   1. scripts/publish-report.ps1  -> financial/ (latest Tehran housing report + archive + reports.json)
-  2. scripts/publish-gold.ps1    -> data/gold.json (18K gold + USD, intraday series, daily closes)
+
+  Gold/USD data (data/gold.json) is NOT handled here: the GitHub Action
+  "Refresh market data" pulls it from the mcz-api Cloudflare Worker every 15 minutes,
+  so it stays fresh without the laptop. push-site.ps1 keeps the repo's gold files.
 
   Usage:
     ./scripts/publish-all.ps1
-    ./scripts/publish-all.ps1 -Push -Message "Publish latest report and gold prices"
+    ./scripts/publish-all.ps1 -Push -Message "Publish latest housing report"
 #>
 [CmdletBinding()]
 param(
   [switch]$Push,
-  [string]$Message = "Publish latest report and gold prices"
+  [string]$Message = "Publish latest housing report"
 )
 $ErrorActionPreference = "Stop"
 $here = $PSScriptRoot
 
 & (Join-Path $here "publish-report.ps1")
-& (Join-Path $here "publish-gold.ps1")
 
 if ($Push) {
   $pushScript = Join-Path (Split-Path -Parent $here) "tools/push-site.ps1"

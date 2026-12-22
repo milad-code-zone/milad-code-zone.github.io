@@ -42,7 +42,7 @@
     <div>
       <div class="eyebrow"><span class="ico" style="--tint: var(--t-gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 8.6h4.8M9.6 11.6h4.8M12 8.6v7.2"/><path d="M9 15.6h6"/></svg></span><span id="goldBadge" data-en="Gold monitor · Tehran market">گلد مانیتور · بازار تهران</span></div>
       <h1 data-en="Gold & dollar">طلا و دلار</h1>
-      <p class="sub" data-en="18-karat gold per gram and the free-market dollar, recorded every 5 minutes by the GoldPrice18k task and published here as a static snapshot.">طلای ۱۸ عیار (هر گرم) و دلار بازار آزاد، هر ۵ دقیقه توسط تسک GoldPrice18k ثبت و به‌صورت فایل استاتیک اینجا منتشر می‌شود.</p>
+      <p class="sub" data-en="18-karat gold per gram and the free-market dollar in Tehran. A cloud job collects prices every 15 minutes; this page reads the latest published snapshot.">طلای ۱۸ عیار (هر گرم) و دلار بازار آزاد تهران. یک جاب ابری هر ۱۵ دقیقه قیمت‌ها را جمع می‌کند و این صفحه آخرین نسخهٔ منتشرشده را نشان می‌دهد.</p>
     </div>
     <div class="head-side">
       <span class="chip" id="goldStatus"><span class="dot"></span><span data-en="Loading…">در حال بارگذاری…</span></span>
@@ -177,9 +177,12 @@
     var st = $("goldStatus");
     if (data.stale) { st.className = "chip"; st.innerHTML = '<span class="dot"></span><span>' + M.t("آخرین داده " + M.ago(data.source_time), "Last data " + M.ago(data.source_time)) + "</span>"; }
     else { st.className = "chip live"; st.innerHTML = '<span class="dot"></span><span>' + M.t("زنده · " + M.ago(data.source_time), "Live · " + M.ago(data.source_time)) + "</span>"; }
+    var src = data.sources || { gold: "goldprice.ir", usd: "tgju" };
+    var srcG = src.gold === "goldprice.ir" ? "goldprice.ir" : (src.gold || "goldprice.ir");
+    var srcU = src.usd === "tgju-usd" || src.usd === "tgju-usd-alt" ? "tgju.org" : (src.usd || "tgju.org");
     $("goldFoot").textContent = M.t(
-      "منبع: goldprice.ir (طلای ۱۸ عیار) و wallex.ir (دلار) · زمان آخرین خوانش: " + M.dateTime(data.source_time) + " · فایل داده: /data/gold.json",
-      "Sources: goldprice.ir (18K gold) and wallex.ir (USD) · Last reading: " + M.dateTime(data.source_time) + " · Data file: /data/gold.json"
+      "منبع: " + srcG + " (طلای ۱۸ عیار) و " + srcU + " (دلار) · زمان آخرین خوانش: " + M.dateTime(data.source_time) + " · فایل داده: /data/gold.json",
+      "Sources: " + srcG + " (18K gold) and " + srcU + " (USD) · Last reading: " + M.dateTime(data.source_time) + " · Data file: /data/gold.json"
     );
 
     var rows = "";
