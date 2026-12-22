@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="fa" dir="rtl" data-theme="dark">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>گزارش‌های مالی — میلاد کد زون</title>
-<meta name="description" content="آرشیو گزارش‌های مالی: قیمت مسکن تهران و گزارش‌های تحلیلی دیگر.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%237c8cff'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%230a0c12'%3EM%3C/text%3E%3C/svg%3E">
+<title data-en="Reports · Milad Code Zone">گزارش‌ها · میلاد کد زون</title>
+<meta name="description" content="گزارش‌های مالی و اقتصادی: قیمت مسکن تهران بر اساس آگهی‌های فروش دیوار، به‌روزرسانی روزانه.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("mcz-theme")==="dark"?"dark":"light",l=localStorage.getItem("mcz-lang")==="en"?"en":"fa";var r=document.documentElement;r.dataset.theme=t;r.lang=l;r.dir=l==="en"?"ltr":"rtl";}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <link rel="stylesheet" href="/assets/site.css">
@@ -13,84 +14,133 @@
 <body>
 <div class="wrap">
 
-<nav class="nav">
-  <div class="container nav-inner">
-    <a class="brand" href="/">
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="/" aria-label="Milad Code Zone">
       <span class="mark">M</span>
-      <span>میلاد کد زون<small>Milad Code Zone</small></span>
+      <span><span class="bname" data-en="Milad Code Zone">میلاد کد زون</span><small>MILAD CODE ZONE</small></span>
     </a>
-    <div class="nav-links">
-      <a href="/">خانه</a>
-      <a href="/financial/" aria-current="page">گزارش‌ها</a>
-      <a href="/#projects">پروژه‌ها</a>
-      <a href="/#contact">تماس</a>
-      <button class="icon-btn keep" data-theme-toggle type="button" aria-label="تغییر تم"></button>
+    <nav class="nav" aria-label="Main">
+      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-5.5h4V21"/></svg><span data-en="Home">خانه</span></a>
+      <a href="/gold/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 8.6h4.8M9.6 11.6h4.8M12 8.6v7.2"/><path d="M9 15.6h6"/></svg><span data-en="Gold">طلا</span></a>
+      <a href="/weather/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="2.7"/><path d="M8 3.2v1.2M3.4 8.5h1.2M4.7 5.2l.9.9"/><path d="M9.5 19.5h8.2a3.3 3.3 0 0 0 .4-6.6 5 5 0 0 0-9.5-1.3 3.9 3.9 0 0 0 .9 7.9Z"/></svg><span data-en="Weather">هوا</span></a>
+      <a href="/financial/" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></svg><span data-en="Reports">گزارش‌ها</span></a>
+      <a href="/memo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10.5L19 7v13.5H5z"/><path d="M15.5 3.5V7H19"/><path d="M8.5 11.5h7M8.5 15h5"/></svg><span data-en="Memo">یادداشت</span></a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="seg seg-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="fa" aria-pressed="true">FA</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="تغییر تم"></button>
     </div>
   </div>
-</nav>
-
-<header class="hero container" style="padding-bottom:26px">
-  <span class="eyebrow reveal"><span class="dot"></span> آرشیو گزارش‌ها</span>
-  <h1 class="hero-title reveal" style="font-size:clamp(28px,4.6vw,44px);margin-bottom:12px">گزارش‌های <span class="grad">مالی</span></h1>
-  <p class="lead reveal">هر گزارش یک صفحهٔ مستقل است و همیشه به آخرین نسخهٔ منتشرشده وصل می‌شود. نسخه‌های قدیمی‌تر در آرشیو می‌مانند.</p>
 </header>
 
-<section class="block container" style="padding-top:10px">
-  <div class="sec-head reveal" style="margin-bottom:16px">
-    <h2 style="font-size:20px">آخرین گزارش‌ها</h2>
-  </div>
-  <div class="grid" id="report-list" style="gap:12px">
-    <a class="report-row reveal" href="/financial/tehran-house-price.html">
-      <div class="meta">
-        <b>قیمت مسکن تهران</b>
-        <span>آخرین نسخه — هر متر مربع، به تومان</span>
+<main class="container" style="--tint: var(--t-reports)">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow"><span class="ico" style="--tint: var(--t-reports)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></svg></span><span data-en="Reports · updated daily">گزارش‌ها · به‌روزرسانی روزانه</span></div>
+      <h1 data-en="Reports">گزارش‌ها</h1>
+      <p class="sub" data-en="Data-driven market reports. The newest one always sits here; older versions stay in the archive.">گزارش‌های مبتنی بر داده از بازار. جدیدترین نسخه همیشه اینجاست و نسخه‌های قبلی در آرشیو می‌مانند.</p>
+    </div>
+    <div class="head-side">
+      <span class="chip" id="repUpdated"><span class="dot"></span><span data-en="Loading…">در حال بارگذاری…</span></span>
+    </div>
+  </section>
+
+  <div class="err-box" id="repErr" role="alert"></div>
+
+  <section class="card report-feature" id="repFeature" hidden>
+    <div>
+      <div class="feat-meta" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <span class="chip live"><span class="dot"></span><span data-en="Latest">آخرین نسخه</span></span>
+        <span class="chip num" id="repDateFa"></span>
       </div>
-      <span class="badge">Live</span>
-    </a>
-  </div>
+      <h2 id="repTitle">—</h2>
+      <p data-en="Tehran housing prices, estimated from clean Divar sale listings: median, mean and trimmed mean price per square metre.">قیمت مسکن تهران، برآوردشده از آگهی‌های پاک فروش دیوار: میانه، میانگین و میانگین پیراسته قیمت هر مترمربع.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn btn-primary" id="repOpen" href="/financial/tehran-house-price.html"><span data-en="Read the full report">مطالعه گزارش کامل</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" id="repArch" href="#archive"><span data-en="Archive">آرشیو</span></a>
+      </div>
+    </div>
+    <div class="feat-visual" id="repStats"></div>
+  </section>
 
-  <div class="sec-head reveal" style="margin:40px 0 16px">
-    <h2 style="font-size:20px">آرشیو <span class="muted" id="archive-count" style="font-size:13px;color:var(--mut);font-weight:400"></span></h2>
-  </div>
-  <div class="grid" id="archive-list" style="gap:10px">
-    <p class="reveal" style="color:var(--mut);font-size:14px">در حال بارگذاری آرشیو…</p>
-  </div>
-</section>
+  <section id="archive" style="margin-top:16px">
+    <div class="card">
+      <div class="card-head">
+        <h2 data-en="All versions">همه نسخه‌ها</h2>
+        <span class="hint" data-en="Newest first · static pages">جدید به قدیم · صفحه استاتیک</span>
+      </div>
+      <div class="list-rows" id="repList">
+        <div class="memo-empty" data-en="Loading reports…">در حال خواندن گزارش‌ها…</div>
+      </div>
+    </div>
+  </section>
+</main>
 
-<footer class="site-foot container">
-  <span>© <span data-year>2026</span> میلاد کد زون</span>
-  <a href="/">بازگشت به خانه</a>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year>2026</span> <span data-en="Milad Code Zone">میلاد کد زون</span></span>
+    <div class="fl">
+      <a href="/financial/reports.json" target="_blank" rel="noopener">reports.json</a>
+      <a href="/" data-en="Home">خانه</a>
+    </div>
+  </div>
 </footer>
 
 </div>
+<script src="/assets/site.js"></script>
 <script>
 (function () {
-  fetch('/financial/reports.json', { cache: 'no-store' })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (data) {
-      if (!data || !Array.isArray(data.reports) || !data.reports.length) return;
-      var box = document.getElementById('archive-list');
-      var count = document.getElementById('archive-count');
-      box.innerHTML = '';
-      if (count) count.textContent = '(' + data.reports.length + ')';
-      data.reports.forEach(function (rep) {
-        var a = document.createElement('a');
-        a.className = 'report-row';
-        a.href = rep.url;
-        a.innerHTML = '<div class="meta"><b></b><span></span></div>' +
-          '<span style="font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums"></span>';
-        a.querySelector('b').textContent = rep.title || 'گزارش';
-        a.querySelector('.meta span').textContent = rep.date_fa || rep.date || '';
-        a.lastElementChild.textContent = rep.date || '';
-        box.appendChild(a);
-      });
-    })
-    .catch(function () {
-      var box = document.getElementById('archive-list');
-      if (box) box.innerHTML = '<p style="color:var(--mut);font-size:14px">آرشیو در دسترس نیست.</p>';
-    });
+  "use strict";
+  var M = window.MCZ, cache = null;
+  function $(id) { return document.getElementById(id); }
+
+  function render() {
+    var d = cache;
+    if (!d || !d.reports || !d.reports.length) {
+      $("repErr").textContent = M.t("هنوز گزارشی منتشر نشده.", "No reports published yet.");
+      $("repErr").classList.add("show");
+      $("repList").innerHTML = "";
+      return;
+    }
+    var list = d.reports, rep = list[0], st = rep.stats;
+    $("repFeature").hidden = false;
+    $("repDateFa").textContent = rep.date_fa || rep.date;
+    $("repTitle").textContent = M.t("قیمت مسکن تهران — " + (rep.date_fa || rep.date), "Tehran housing price — " + rep.date);
+    $("repArch").setAttribute("href", "/financial/archive/" + String(rep.url || "").split("/").pop());
+
+    var chips = "";
+    if (st) {
+      chips += '<div class="fv-row"><span>' + M.t("میانه هر مترمربع", "Median per m²") + "</span><b class=\"num\">" + M.fmt(st.median) + ' <small style="font-weight:600;color:var(--mut)">' + M.t("تومان", "Toman") + "</small></b></div>";
+      chips += '<div class="fv-row"><span>' + M.t("میانگین هر مترمربع", "Mean per m²") + "</span><b class=\"num\">" + M.fmt(st.mean) + ' <small style="font-weight:600;color:var(--mut)">' + M.t("تومان", "Toman") + "</small></b></div>";
+      chips += '<div class="fv-row"><span>' + M.t("میانگین پیراسته", "Trimmed mean") + "</span><b class=\"num\">" + M.fmt(st.trimmed_mean) + ' <small style="font-weight:600;color:var(--mut)">' + M.t("تومان", "Toman") + "</small></b></div>";
+      chips += '<div class="fv-row"><span>' + M.t("تعداد آگهی پاک", "Clean listings") + '</span><b class="num">' + M.fmt(st.n) + "</b></div>";
+    } else {
+      chips = '<div class="fv-row"><span>' + M.t("خلاصه آماری برای این نسخه ثبت نشده است.", "No summary stats recorded for this issue.") + "</span></div>";
+    }
+    $("repStats").innerHTML = chips;
+
+    $("repList").innerHTML = list.map(function (r) {
+      var dt = r.date + "T12:00:00+03:30";
+      return '<a class="list-row" href="' + r.url + '"><span class="lr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10.5L19 7v13.5H5z"/><path d="M15.5 3.5V7H19"/><path d="M8.5 11.5h7M8.5 15h5"/></svg></span>' +
+        '<span class="lr-main"><b>' + M.t("قیمت مسکن تهران", "Tehran housing price") + "</b><span>" + (r.date_fa || "") + (r.stats ? " · " + M.t("میانه ", "median ") + M.fmt(r.stats.median) + M.t(" تومان", " Toman") : "") + "</span></span>" +
+        '<span class="lr-date">' + M.dateShort(dt) + "</span></a>";
+    }).join("");
+
+    $("repUpdated").innerHTML = '<span class="dot"></span><span>' + M.t("آخرین انتشار " + M.ago(d.updated), "Updated " + M.ago(d.updated)) + "</span>";
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("mcz:lang", render);
+    fetch("/financial/reports.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("reports"); return r.json(); })
+      .then(function (j) { cache = j; render(); })
+      .catch(function () { var e = $("repErr"); e.textContent = M.t("فهرست گزارش‌ها در دسترس نیست.", "Reports index is unavailable."); e.classList.add("show"); });
+  });
 })();
 </script>
-<script src="/assets/site.js" defer></script>
 </body>
 </html>

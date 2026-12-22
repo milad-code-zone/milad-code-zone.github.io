@@ -4,29 +4,34 @@
 
 .report-bar {
   position: sticky; top: 0; z-index: 50;
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; padding: 10px 18px;
-  background: rgba(10, 12, 18, .84);
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 6px 12px; padding: 9px 18px;
+  background: rgba(9, 11, 16, .88);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(255, 255, 255, .10);
   font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
   direction: rtl;
 }
-.report-bar .side { display: flex; align-items: center; gap: 10px; }
+.report-bar .side { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
 .report-bar a {
-  font-size: 13.5px; color: #cdd4e6; text-decoration: none;
+  font-size: 13.5px; color: #c3cbdd; text-decoration: none;
   display: inline-flex; align-items: center; gap: 6px;
   padding: 5px 10px; border-radius: 8px;
   transition: color .2s, background .2s;
 }
 .report-bar a:hover { color: #fff; background: rgba(255,255,255,.08); }
+.report-bar a.cur { color: #fff; background: rgba(255,255,255,.12); }
 .report-bar .pill {
   padding: 4px 11px; border-radius: 999px;
   border: 1px solid rgba(255,255,255,.18);
-  font-size: 11.5px; color: #cdd4e6;
+  font-size: 11.5px; color: #c3cbdd;
 }
 .report-bar .dot {
-  width: 7px; height: 7px; border-radius: 50%; background: #34d3c0;
-  box-shadow: 0 0 0 4px rgba(52,211,192,.16); display: inline-block;
+  width: 7px; height: 7px; border-radius: 50%; background: #eab53c;
+  box-shadow: 0 0 0 4px rgba(234,181,60,.18); display: inline-block;
+}
+@media (max-width: 560px) {
+  .report-bar { padding: 8px 10px; }
+  .report-bar a { padding: 4px 7px; font-size: 12.5px; }
 }
 @media print { .report-bar { display: none; } }

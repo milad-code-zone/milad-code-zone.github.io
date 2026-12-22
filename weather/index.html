@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Tehran weather · Milad Code Zone">هوای تهران · میلاد کد زون</title>
+<meta name="description" content="وضعیت فعلی، پیش‌بینی ساعتی و پنج‌روزه هوای تهران همراه با کیفیت هوا و پیشنهاد پوشش.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("mcz-theme")==="dark"?"dark":"light",l=localStorage.getItem("mcz-lang")==="en"?"en":"fa";var r=document.documentElement;r.dataset.theme=t;r.lang=l;r.dir=l==="en"?"ltr":"rtl";}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="/" aria-label="Milad Code Zone">
+      <span class="mark">M</span>
+      <span><span class="bname" data-en="Milad Code Zone">میلاد کد زون</span><small>MILAD CODE ZONE</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-5.5h4V21"/></svg><span data-en="Home">خانه</span></a>
+      <a href="/gold/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 8.6h4.8M9.6 11.6h4.8M12 8.6v7.2"/><path d="M9 15.6h6"/></svg><span data-en="Gold">طلا</span></a>
+      <a href="/weather/" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="2.7"/><path d="M8 3.2v1.2M3.4 8.5h1.2M4.7 5.2l.9.9"/><path d="M9.5 19.5h8.2a3.3 3.3 0 0 0 .4-6.6 5 5 0 0 0-9.5-1.3 3.9 3.9 0 0 0 .9 7.9Z"/></svg><span data-en="Weather">هوا</span></a>
+      <a href="/financial/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></svg><span data-en="Reports">گزارش‌ها</span></a>
+      <a href="/memo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10.5L19 7v13.5H5z"/><path d="M15.5 3.5V7H19"/><path d="M8.5 11.5h7M8.5 15h5"/></svg><span data-en="Memo">یادداشت</span></a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="seg seg-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="fa" aria-pressed="true">FA</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="تغییر تم"></button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="2.7"/><path d="M8 3.2v1.2M3.4 8.5h1.2M4.7 5.2l.9.9"/><path d="M9.5 19.5h8.2a3.3 3.3 0 0 0 .4-6.6 5 5 0 0 0-9.5-1.3 3.9 3.9 0 0 0 .9 7.9Z"/></svg></span><span data-en="Live · Open-Meteo · no API key">زنده · Open-Meteo · بدون کلید API</span></div>
+      <h1 data-en="Tehran weather">هوای تهران</h1>
+      <p class="sub" data-en="Current conditions, the next 24 hours and a 5-day outlook — fetched straight by your browser, no server in between.">وضعیت همین لحظه، ۲۴ ساعت آینده و پیش‌بینی پنج‌روزه — مستقیم از مرورگر تو، بدون سرور واسط.</p>
+    </div>
+    <div class="head-side">
+      <span class="hint num" id="wxUpdated" style="font-size:12.5px;color:var(--mut)"></span>
+      <button class="btn" type="button" id="wxRefresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"/><path d="M20 20v-4.5h-4.5"/></svg><span data-en="Refresh">به‌روزرسانی</span></button>
+    </div>
+  </section>
+
+  <div class="err-box" id="wxErr" role="alert"></div>
+
+  <section class="card wx-now" aria-live="polite">
+    <div class="wx-hero">
+      <div class="big-icon" id="wxIcon"></div>
+      <div>
+        <div class="temp num"><span id="wxTemp">—</span><sup>°C</sup></div>
+        <div class="cond" id="wxCond">…</div>
+        <div class="feels" id="wxFeels"></div>
+      </div>
+    </div>
+    <div class="wx-stats">
+      <div class="wx-stat"><div class="s-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s6.2 6.2 6.2 10.6a6.2 6.2 0 0 1-12.4 0C5.8 9.7 12 3.5 12 3.5Z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.6 2.6"/></svg><span data-en="Humidity">رطوبت</span></div><div class="s-v num" id="stHum">—</div></div>
+      <div class="wx-stat"><div class="s-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10.5a2.5 2.5 0 1 0-2.4-3.2"/><path d="M3 12h16a2.5 2.5 0 1 1-2.4 3.2"/><path d="M3 16h7.5a2.2 2.2 0 1 1-2.1 2.8"/></svg><span data-en="Wind">باد</span></div><div class="s-v num" id="stWind">—</div></div>
+      <div class="wx-stat"><div class="s-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s6.2 6.2 6.2 10.6a6.2 6.2 0 0 1-12.4 0C5.8 9.7 12 3.5 12 3.5Z"/></svg><span data-en="Chance of rain today">احتمال بارش امروز</span></div><div class="s-v num" id="stPop">—</div></div>
+      <div class="wx-stat"><div class="s-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-9 5.5-13 14-13 0 9-4.5 14-13 14"/><path d="M5 19c2.5-4.5 5.5-7 9.5-9"/></svg><span data-en="Air quality (US AQI)">کیفیت هوا (US AQI)</span></div><div class="s-v num" id="stAqi">—</div></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card-head">
+      <h2 data-en="Next 24 hours">۲۴ ساعت آینده</h2>
+      <span class="hint" data-en="Temperature and rain chance per hour">دما و احتمال بارش، ساعت‌به‌ساعت</span>
+    </div>
+    <div class="wx-hours" id="wxHours"></div>
+  </section>
+
+  <div class="wx-grid">
+    <section class="card">
+      <div class="card-head">
+        <h2 data-en="5-day forecast">پیش‌بینی پنج‌روزه</h2>
+        <span class="hint" data-en="Low / high °C">کمینه / بیشینه °C</span>
+      </div>
+      <div class="wx-days" id="wxDays"></div>
+    </section>
+
+    <div style="display:grid; gap:16px; align-content:start">
+      <section class="card">
+        <div class="card-head"><h2 data-en="What to wear">چی بپوشیم؟</h2><span class="hint">outfitAdvice()</span></div>
+        <p id="wxAdvice" style="margin:0; color:var(--ink-2); font-size:14.5px; line-height:1.9">…</p>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2 data-en="Sun & details">خورشید و جزئیات</h2></div>
+        <div class="list-rows">
+          <div class="fv-row" style="display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line);font-size:13px"><span data-en="Sunrise">طلوع</span><b class="num" id="wxSunrise">—</b></div>
+          <div class="fv-row" style="display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line);font-size:13px"><span data-en="Sunset">غروب</span><b class="num" id="wxSunset">—</b></div>
+          <div class="fv-row" style="display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line);font-size:13px"><span>PM2.5 / PM10</span><b class="num" id="wxPm">—</b></div>
+          <div class="fv-row" style="display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line);font-size:13px"><span data-en="Feels like">احساس واقعی</span><b class="num" id="wxFeels2">—</b></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year>2026</span> <span data-en="Milad Code Zone">میلاد کد زون</span></span>
+    <div class="fl">
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+      <a href="/gold/" data-en="Gold price">قیمت طلا</a>
+      <a href="/" data-en="Home">خانه</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+<script src="/assets/weather.js"></script>
+<script src="/assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var M = window.MCZ, cache = { wx: null, aqi: null };
+  function $(id) { return document.getElementById(id); }
+  function num(v, d) { return M.fmt(Math.round(v * Math.pow(10, d || 0)) / Math.pow(10, d || 0), d || 0); }
+
+  function renderCurrent() {
+    var w = cache.wx;
+    if (!w || !w.success) return;
+    var c = w.current;
+    $("wxIcon").innerHTML = M.wxIcon(c.weatherCode, c.isDay);
+    $("wxTemp").textContent = num(c.temperature);
+    $("wxCond").textContent = M.wxLabel(c.weatherCode);
+    $("wxFeels").textContent = M.t("احساس واقعی " + num(c.feelsLike) + "°", "Feels like " + num(c.feelsLike) + "°");
+    $("wxFeels2").textContent = num(c.feelsLike) + "°C";
+    $("stHum").innerHTML = num(c.humidity) + "<small>" + M.t("٪", "%") + "</small>";
+    $("stWind").innerHTML = num(c.windSpeed) + "<small>km/h</small>";
+    var today = w.daily && w.daily[0];
+    $("stPop").innerHTML = today ? num(today.precipitationProbability) + "<small>" + M.t("٪", "%") + "</small>" : "—";
+    if (today) {
+      $("wxSunrise").textContent = (today.sunrise || "").slice(11, 16);
+      $("wxSunset").textContent = (today.sunset || "").slice(11, 16);
+    }
+  }
+
+  function renderAqi() {
+    var a = cache.aqi;
+    if (!a) return;
+    if (!a.success) { $("stAqi").textContent = "—"; return; }
+    $("stAqi").innerHTML = num(a.aqi) + ' <small>' + M.aqiLabel(a.aqi) + "</small>";
+    $("wxPm").textContent = num(a.pm25, 1) + " / " + num(a.pm10, 1) + " µg/m³";
+  }
+
+  function renderHours() {
+    var w = cache.wx;
+    if (!w || !w.success) return;
+    var nowKey = (w.current.time || "").slice(0, 13);
+    var start = 0;
+    for (var i = 0; i < w.hourly.length; i++) { if (w.hourly[i].time.slice(0, 13) >= nowKey) { start = i; break; } }
+    var html = "";
+    for (var j = start; j < Math.min(w.hourly.length, start + 24); j++) {
+      var h = w.hourly[j];
+      var dt = new Date(h.time + ":00+03:30");
+      var label = j === start ? M.t("الان", "Now") : M.clock(dt);
+      html += '<div class="wx-hour' + (j === start ? " now" : "") + '">' +
+        '<div class="h-t num">' + label + "</div>" +
+        '<div class="h-ic">' + M.wxIcon(h.weatherCode, h.isDay) + "</div>" +
+        '<div class="h-deg num">' + num(h.temperature) + "°</div>" +
+        '<div class="h-p num">' + (h.precipitationProbability >= 10 ? num(h.precipitationProbability) + M.t("٪", "%") : "") + "</div></div>";
+    }
+    $("wxHours").innerHTML = html;
+  }
+
+  function renderDays() {
+    var w = cache.wx;
+    if (!w || !w.success) return;
+    var days = w.daily || [];
+    var lo = Infinity, hi = -Infinity;
+    days.forEach(function (d) { lo = Math.min(lo, d.minTemp); hi = Math.max(hi, d.maxTemp); });
+    var span = Math.max(1, hi - lo);
+    var html = "";
+    days.forEach(function (d, i) {
+      var dt = new Date(d.day + "T12:00:00+03:30");
+      var name = i === 0 ? M.t("امروز", "Today") : (i === 1 ? M.t("فردا", "Tomorrow") : M.dayName(dt, "long"));
+      var left = ((d.minTemp - lo) / span) * 100, width = Math.max(6, ((d.maxTemp - d.minTemp) / span) * 100);
+      html += '<div class="wx-day"><div class="d-name">' + name + '</div><div class="d-ic">' + M.wxIcon(d.weatherCode, true) + "</div>" +
+        '<div class="d-bar" title="' + M.wxLabel(d.weatherCode) + '"><span style="inset-inline-start:' + left.toFixed(1) + "%;width:" + width.toFixed(1) + '%"></span></div>' +
+        '<div class="d-temps num">' + num(d.maxTemp) + "°<small>" + num(d.minTemp) + "°</small>" +
+        (d.precipitationProbability >= 10 ? '<span class="d-pop num">' + num(d.precipitationProbability) + M.t("٪", "%") + "</span>" : "") + "</div></div>";
+    });
+    $("wxDays").innerHTML = html;
+  }
+
+  function renderAdvice() {
+    var w = cache.wx;
+    if (!w || !w.success || typeof window.outfitAdvice !== "function") return;
+    $("wxAdvice").textContent = window.outfitAdvice(w.current, w.daily && w.daily[0], M.state.lang);
+  }
+
+  function renderAll() { renderCurrent(); renderAqi(); renderHours(); renderDays(); renderAdvice(); }
+
+  function load(manual) {
+    var btn = $("wxRefresh");
+    btn.disabled = true; btn.querySelector("svg").classList.add("spin");
+    var p1 = window.getTehranWeather().then(function (w) { cache.wx = w; }).catch(function () { cache.wx = { success: false }; });
+    var p2 = (typeof window.getTehranAirQuality === "function" ? window.getTehranAirQuality() : Promise.resolve(null)).then(function (a) { cache.aqi = a; }).catch(function () {});
+    Promise.all([p1, p2]).then(function () {
+      btn.disabled = false; btn.querySelector("svg").classList.remove("spin");
+      var err = $("wxErr");
+      if (cache.wx && cache.wx.success) {
+        err.classList.remove("show");
+        $("wxUpdated").textContent = M.t("به‌روزرسانی: ", "Updated: ") + M.clock(new Date());
+        renderAll();
+      } else {
+        err.textContent = M.t("سرویس هوا در دسترس نیست. اتصال اینترنت را بررسی کن و دوباره تلاش کن.", "Weather service is unreachable. Check your connection and try again.");
+        err.classList.add("show");
+        if (manual || !cache.wx) { $("wxCond").textContent = M.t("در دسترس نیست", "Unavailable"); }
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("mcz:lang", renderAll);
+    $("wxRefresh").addEventListener("click", function () { load(true); });
+    load(false);
+  });
+})();
+</script>
+</body>
+</html>

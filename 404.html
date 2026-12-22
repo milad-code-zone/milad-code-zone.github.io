@@ -1,27 +1,39 @@
 <!doctype html>
-<html lang="fa" dir="rtl" data-theme="dark">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>صفحه پیدا نشد — میلاد کد زون</title>
+<title data-en="Page not found · Milad Code Zone">صفحه پیدا نشد · میلاد کد زون</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("mcz-theme")==="dark"?"dark":"light",l=localStorage.getItem("mcz-lang")==="en"?"en":"fa";var r=document.documentElement;r.dataset.theme=t;r.lang=l;r.dir=l==="en"?"ltr":"rtl";}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <div class="wrap">
-  <div class="container" style="min-height:78vh;display:grid;place-items:center;text-align:center">
+  <main class="container" style="min-height:82vh;display:grid;place-items:center;text-align:center">
     <div>
-      <div class="grad" style="font-size:clamp(70px,16vw,140px);font-weight:900;letter-spacing:-6px;line-height:1">404</div>
-      <h1 style="font-size:22px;margin:10px 0 8px">این صفحه پیدا نشد</h1>
-      <p style="color:var(--mut);margin:0 0 26px">ممکن است آدرس تغییر کرده باشد یا گزارش هنوز منتشر نشده باشد.</p>
-      <div class="cta-row" style="justify-content:center">
-        <a class="btn btn-primary" href="/">بازگشت به خانه</a>
-        <a class="btn btn-ghost" href="/financial/">گزارش‌ها</a>
+      <div class="num" style="font-size:clamp(76px,16vw,150px);font-weight:800;letter-spacing:-6px;line-height:1;color:var(--t-gold)">404</div>
+      <h1 style="font-size:clamp(21px,3vw,28px);margin:8px 0 8px;letter-spacing:-.4px" data-en="This page doesn't exist">این صفحه وجود ندارد</h1>
+      <p style="color:var(--mut);margin:0 auto 26px;max-width:46ch;font-size:14.5px" data-en="The link may be old or mistyped. Try one of the sections below.">ممکن است لینک قدیمی یا اشتباه باشد. از بخش‌های زیر ادامه بده.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+        <a class="btn btn-primary" href="/" data-en="Home">خانه</a>
+        <a class="btn" href="/gold/" data-en="Gold price">قیمت طلا</a>
+        <a class="btn" href="/weather/" data-en="Tehran weather">هوای تهران</a>
+        <a class="btn" href="/financial/" data-en="Reports">گزارش‌ها</a>
+        <a class="btn" href="/memo/" data-en="My Memo">یادداشت من</a>
+      </div>
+      <div style="margin-top:22px;display:inline-flex;gap:8px;align-items:center">
+        <div class="seg seg-lang" role="group" aria-label="Language">
+          <button type="button" data-lang="fa" aria-pressed="true">FA</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="iconbtn" type="button" data-theme-toggle aria-label="تغییر تم"></button>
       </div>
     </div>
-  </div>
+  </main>
 </div>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js"></script>
 </body>
 </html>

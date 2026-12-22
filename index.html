@@ -1,14 +1,12 @@
 <!doctype html>
-<html lang="fa" dir="rtl" data-theme="dark">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>میلاد کد زون — داده، تحلیل، ابزار</title>
-<meta name="description" content="وب‌سایت شخصی میلاد کد زون: پروژه‌های داده و تحلیل، گزارش‌های مالی و ابزارهای ساخته‌شده.">
-<meta property="og:title" content="میلاد کد زون">
-<meta property="og:description" content="داده، تحلیل، ابزار — پروژه‌ها و گزارش‌های مالی.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%237c8cff'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%230a0c12'%3EM%3C/text%3E%3C/svg%3E">
+<title data-en="Milad Code Zone">میلاد کد زون</title>
+<meta name="description" content="قیمت طلا، هوای تهران، گزارش‌های مالی و یادداشت‌های شخصی — در یک صفحه.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("mcz-theme")==="dark"?"dark":"light",l=localStorage.getItem("mcz-lang")==="en"?"en":"fa";var r=document.documentElement;r.dataset.theme=t;r.lang=l;r.dir=l==="en"?"ltr":"rtl";}catch(e){}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <link rel="stylesheet" href="/assets/site.css">
@@ -16,141 +14,110 @@
 <body>
 <div class="wrap">
 
-<nav class="nav">
-  <div class="container nav-inner">
-    <a class="brand" href="/">
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="/" aria-label="Milad Code Zone">
       <span class="mark">M</span>
-      <span>میلاد کد زون<small>Milad Code Zone</small></span>
+      <span><span class="bname" data-en="Milad Code Zone">میلاد کد زون</span><small>MILAD CODE ZONE</small></span>
     </a>
-    <div class="nav-links">
-      <a href="/" aria-current="page">خانه</a>
-      <a href="/financial/">گزارش‌ها</a>
-      <a href="#projects">پروژه‌ها</a>
-      <a href="#about">درباره</a>
-      <a href="#contact">تماس</a>
-      <button class="icon-btn keep" data-theme-toggle type="button" aria-label="تغییر تم"></button>
+    <nav class="nav" aria-label="Main">
+      <a href="/" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-5.5h4V21"/></svg><span data-en="Home">خانه</span></a>
+      <a href="/gold/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 8.6h4.8M9.6 11.6h4.8M12 8.6v7.2"/><path d="M9 15.6h6"/></svg><span data-en="Gold">طلا</span></a>
+      <a href="/weather/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="2.7"/><path d="M8 3.2v1.2M3.4 8.5h1.2M4.7 5.2l.9.9"/><path d="M9.5 19.5h8.2a3.3 3.3 0 0 0 .4-6.6 5 5 0 0 0-9.5-1.3 3.9 3.9 0 0 0 .9 7.9Z"/></svg><span data-en="Weather">هوا</span></a>
+      <a href="/financial/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></svg><span data-en="Reports">گزارش‌ها</span></a>
+      <a href="/memo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10.5L19 7v13.5H5z"/><path d="M15.5 3.5V7H19"/><path d="M8.5 11.5h7M8.5 15h5"/></svg><span data-en="Memo">یادداشت</span></a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="seg seg-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="fa" aria-pressed="true">FA</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="تغییر تم"></button>
     </div>
-  </div>
-</nav>
-
-<header class="hero container">
-  <span class="eyebrow reveal"><span class="dot"></span> در حال ساخت و انتشار داده و ابزار</span>
-  <h1 class="hero-title reveal">داده را می‌خوانم،<br><span class="grad">تصمیم را ساده می‌کنم.</span></h1>
-  <p class="lead reveal">
-    این‌جا خانهٔ پروژه‌های من است: تحلیل داده، ابزارهای خودکار، و گزارش‌هایی که از دل عدد و رقم
-    به یک تصویر روشن می‌رسند. هر چیزی که می‌سازم، این‌جا منتشر می‌شود.
-  </p>
-  <div class="cta-row reveal">
-    <a class="btn btn-primary" href="/financial/">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg>
-      دیدن گزارش‌ها
-    </a>
-    <a class="btn btn-ghost" href="https://github.com/milad-code-zone" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.5 21.8c.6.1.8-.2.8-.6v-2c-3.1.7-3.8-1.4-3.8-1.4-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.3-5.1-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a10.9 10.9 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.6 5.4-5.1 5.7.4.3.8 1 .8 2.1v3c0 .4.2.7.8.6A11.2 11.2 0 0 0 12 .8Z"/></svg>
-      گیت‌هاب
-    </a>
-  </div>
-
-  <div class="stats">
-    <div class="stat reveal"><b>۲</b><span>پروژهٔ فعال منتشرشده</span></div>
-    <div class="stat reveal"><b>روزانه</b><span>به‌روزرسانی گزارش‌های مالی</span></div>
-    <div class="stat reveal"><b>GitHub Pages</b><span>میزبانی سبک و سریع</span></div>
   </div>
 </header>
 
-<section class="block container" id="reports">
-  <div class="sec-head reveal">
-    <h2>گزارش‌ها</h2>
-    <p>گزارش‌های تحلیلی که به‌صورت خودکار تولید و منتشر می‌شوند. هر گزارش همیشه آخرین نسخه را نشان می‌دهد.</p>
-  </div>
-  <div class="grid cols-3">
-    <a class="card link-card reveal" href="/financial/tehran-house-price.html">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></svg></div>
-      <h3>قیمت مسکن تهران</h3>
-      <p>تحلیل قیمت هر متر خانه در تهران بر اساس آگهی‌های دیوار: میانگین، میانه، بازهٔ محله‌ها و روند روزانه.</p>
-      <div class="tags"><span class="tag">مسکن</span><span class="tag">دیوار</span><span class="tag">روزانه</span></div>
-      <span class="go">دیدن آخرین گزارش ←</span>
-    </a>
-    <a class="card link-card reveal" href="/financial/">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 13v3m4-7v7m4-4v4"/></svg></div>
-      <h3>آرشیو گزارش‌ها</h3>
-      <p>فهرست همهٔ گزارش‌های منتشرشده، مرتب‌شده بر اساس تاریخ، برای مقایسهٔ روزهای مختلف.</p>
-      <div class="tags"><span class="tag">آرشیو</span><span class="tag">مقایسه</span></div>
-      <span class="go">رفتن به آرشیو ←</span>
-    </a>
-    <a class="card link-card reveal" href="https://github.com/milad-code-zone/milad-code-zone.github.io" target="_blank" rel="noopener">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg></div>
-      <h3>سورس این سایت</h3>
-      <p>کل سایت یک مخزن عمومی است: HTML و CSS ساده، بدون بیلد، بدون وابستگی سنگین.</p>
-      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Open source</span></div>
-      <span class="go">دیدن مخزن ←</span>
-    </a>
-  </div>
-</section>
-
-<section class="block container" id="projects">
-  <div class="sec-head reveal">
-    <h2>پروژه‌ها</h2>
-    <p>ابزارهایی که برای پاسخ دادن به یک سؤال مشخص ساخته شده‌اند.</p>
-  </div>
-  <div class="grid cols-2">
-    <div class="card reveal">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.2"/><path d="M12 7v5l3.4 2"/></svg></div>
-      <h3>رصد قیمت طلا</h3>
-      <p>پایش لحظه‌ای قیمت طلا و دلار به تومان، با نمودار زنده و به‌روزرسانی خودکار در طول روز.</p>
-      <div class="tags"><span class="tag">طلا</span><span class="tag">نمودار زنده</span><span class="tag">تومان</span></div>
+<main class="container">
+  <section class="intro">
+    <div>
+      <div class="kicker" data-en="PERSONAL SITE">وب‌سایت شخصی</div>
+      <h1 data-en="Milad Code Zone">میلاد کد زون</h1>
     </div>
-    <div class="card reveal">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M4.5 7.5h15M6.5 7.5 4 14h5L6.5 7.5Zm11 0L15 14h5l-2.5-6.5Z"/></svg></div>
-      <h3>تحلیل بازار مسکن</h3>
-      <p>جمع‌آوری آگهی‌های فروش خانه در تهران، پاک‌سازی داده و ساخت گزارش روزانه با نمودار و جدول محله‌ها.</p>
-      <div class="tags"><span class="tag">مسکن</span><span class="tag">تحلیل داده</span><span class="tag">گزارش خودکار</span></div>
-    </div>
-  </div>
-</section>
+    <div class="today"><span class="chip live"><span class="dot"></span><span data-en="Live data">داده زنده</span></span><span id="todayDate" class="num"></span></div>
+  </section>
 
-<section class="block container" id="about">
-  <div class="sec-head reveal">
-    <h2>درباره</h2>
-    <p>سایت شخصی، محل نگه‌داشتن خروجی‌ها: گزارش‌ها، ابزارها و هر چیزی که ارزش دیدن دوباره داشته باشد.</p>
-  </div>
-  <div class="grid cols-2">
-    <div class="card reveal">
-      <h3>چه کاری انجام می‌شود</h3>
-      <p>جمع‌آوری داده از منابع عمومی، پاک‌سازی، تحلیل و تبدیل آن به گزارش خوانا. تمرکز روی بازارهای ایران: مسکن، طلا و ارز.</p>
-    </div>
-    <div class="card reveal">
-      <h3>چطور ساخته می‌شود</h3>
-      <p>اسکریپت‌های پایتون برای داده، HTML سبک برای گزارش، و انتشار خودکار روی GitHub Pages. بدون سرور، بدون هزینهٔ نگه‌داری.</p>
-    </div>
-  </div>
-</section>
-
-<section class="block container" id="contact">
-  <div class="sec-head reveal">
-    <h2>تماس</h2>
-    <p>راه‌های در دسترس برای گفتگو.</p>
-  </div>
-  <div class="grid cols-2">
-    <a class="card link-card reveal" href="https://github.com/milad-code-zone" target="_blank" rel="noopener">
-      <h3>GitHub</h3>
-      <p>@milad-code-zone</p>
-      <span class="go">پروفایل گیت‌هاب ←</span>
+  <section class="bento">
+    <a class="tile tile--gold" href="/gold/">
+      <div class="tile-top">
+        <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 8.6h4.8M9.6 11.6h4.8M12 8.6v7.2"/><path d="M9 15.6h6"/></svg></span>
+        <span class="tile-name" data-en="Gold price">قیمت طلا</span>
+        <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="tile-body">
+        <div class="tile-big"><span class="v num" id="homeGold">—</span><span class="u" data-en="Toman / gram">تومان / هر گرم</span></div>
+        <div class="tile-sub"><span id="homeGoldDelta"></span><span data-en="18K gold">طلای ۱۸ عیار</span></div>
+        <div id="homeGoldSpark"></div>
+      </div>
+      <div class="tile-foot"><span><span data-en="USD">دلار</span> · <b class="num" id="homeUsd">—</b></span><span class="num" id="homeGoldTime"></span></div>
     </a>
-    <a class="card link-card reveal" href="https://t.me/MilaD_PaV" target="_blank" rel="noopener">
-      <h3>Telegram</h3>
-      <p>@MilaD_PaV</p>
-      <span class="go">گفتگو در تلگرام ←</span>
-    </a>
-  </div>
-</section>
 
-<footer class="site-foot container">
-  <span>© <span data-year>2026</span> میلاد کد زون</span>
-  <span>ساخته‌شده با HTML و CSS — میزبانی روی GitHub Pages</span>
+    <a class="tile tile--weather" href="/weather/">
+      <div class="tile-top">
+        <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="2.7"/><path d="M8 3.2v1.2M3.4 8.5h1.2M4.7 5.2l.9.9"/><path d="M9.5 19.5h8.2a3.3 3.3 0 0 0 .4-6.6 5 5 0 0 0-9.5-1.3 3.9 3.9 0 0 0 .9 7.9Z"/></svg></span>
+        <span class="tile-name" data-en="Tehran weather">هوای تهران</span>
+        <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="tile-body">
+        <div class="tile-weather-main">
+          <span class="wicon" id="homeWxIcon"></span>
+          <div class="tile-big"><span class="v num" id="homeWxTemp">—</span></div>
+        </div>
+        <div class="tile-sub"><span id="homeWxCond"></span></div>
+      </div>
+      <div class="tile-foot"><span id="homeWxMeta"></span><span>Open-Meteo</span></div>
+    </a>
+
+    <a class="tile tile--reports" href="/financial/tehran-house-price.html">
+      <div class="tile-top">
+        <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></svg></span>
+        <span class="tile-name" data-en="Tehran housing report">گزارش مسکن تهران</span>
+        <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="tile-body">
+        <div class="tile-big"><span class="v num" id="homeRepMedian">—</span><span class="u" data-en="Toman / m² · median">تومان / متر · میانه</span></div>
+        <div class="tile-sub"><span id="homeRepMeta"></span></div>
+      </div>
+      <div class="tile-foot"><span data-en="Divar sale listings">آگهی‌های فروش دیوار</span><span class="num" id="homeRepDate"></span></div>
+    </a>
+
+    <a class="tile tile--memo" href="/memo/">
+      <div class="tile-top">
+        <span class="tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10.5L19 7v13.5H5z"/><path d="M15.5 3.5V7H19"/><path d="M8.5 11.5h7M8.5 15h5"/></svg></span>
+        <span class="tile-name" data-en="My memo">یادداشت من</span>
+        <span class="tile-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+      <div class="tile-body">
+        <div class="tile-memo-preview" id="homeMemo"></div>
+      </div>
+      <div class="tile-foot"><span data-en="Saved in this browser">ذخیره در همین مرورگر</span><span id="homeMemoCount"></span></div>
+    </a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year>2026</span> <span data-en="Milad Code Zone">میلاد کد زون</span></span>
+    <div class="fl">
+      <a href="https://github.com/milad-code-zone" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.2-6-2.6m12 5.2v-3.3a2.9 2.9 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.1 0C6.3 3.6 5.3 3.9 5.3 3.9a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 10.3c0 4.7 2.8 5.7 5.5 6a2.9 2.9 0 0 0-.8 2.2v3.3"/></svg><span>GitHub</span></a>
+      <a href="https://t.me/MilaD_PaV" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4.5 2.8 11.4l5.9 2 2.2 6.6 3.2-4.2 4.6 3.4z"/><path d="M8.7 13.4 17.5 7"/></svg><span>Telegram</span></a>
+      <a href="https://github.com/milad-code-zone/milad-code-zone.github.io" target="_blank" rel="noopener"><span data-en="Site source">سورس سایت</span></a>
+    </div>
+  </div>
 </footer>
 
 </div>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/weather.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/home.js"></script>
 </body>
 </html>

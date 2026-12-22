@@ -1,51 +1,359 @@
-/* Milad Code Zone - site behaviour: theme, reveal, language toggle */
+/* ==========================================================================
+   Milad Code Zone — shared site behaviour (v2)
+   theme, FA/EN language, icons, formatting, small SVG charts. No dependencies.
+   ========================================================================== */
 (function () {
-  var root = document.documentElement;
-  var stored = localStorage.getItem("mcz-theme");
-  if (stored) root.setAttribute("data-theme", stored);
+  "use strict";
 
-  function syncThemeIcon() {
-    var light = root.getAttribute("data-theme") === "light";
+  var root = document.documentElement;
+  var LS_LANG = "mcz-lang", LS_THEME = "mcz-theme", LS_MEMO = "mcz-memo-v1";
+  var state = {
+    lang: localStorage.getItem(LS_LANG) === "en" ? "en" : "fa",
+    theme: localStorage.getItem(LS_THEME) === "dark" ? "dark" : "light"
+  };
+
+  /* ---------------- theme ---------------- */
+  root.setAttribute("data-theme", state.theme);
+
+  function themeIcon() {
+    var dark = state.theme === "dark";
     document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
-      b.setAttribute("aria-label", light ? "حالت تاریک" : "حالت روشن");
-      b.innerHTML = light
-        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>'
-        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>';
+      b.setAttribute("aria-label", dark ? "حالت روشن" : "حالت تاریک");
+      b.innerHTML = dark
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg>';
     });
+  }
+  themeIcon();
+
+  /* ---------------- language ---------------- */
+  function applyLang() {
+    var en = state.lang === "en";
+    root.setAttribute("lang", en ? "en" : "fa");
+    root.setAttribute("dir", en ? "ltr" : "rtl");
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      if (el.dataset.fa === undefined) el.dataset.fa = el.innerHTML;
+      el.innerHTML = en ? el.dataset.en : el.dataset.fa;
+    });
+    document.querySelectorAll("[data-en-ph]").forEach(function (el) {
+      if (el.dataset.faPh === undefined) el.dataset.faPh = el.getAttribute("placeholder") || "";
+      el.setAttribute("placeholder", en ? el.dataset.enPh : el.dataset.faPh);
+    });
+    document.querySelectorAll("[data-en-aria]").forEach(function (el) {
+      if (el.dataset.faAria === undefined) el.dataset.faAria = el.getAttribute("aria-label") || "";
+      el.setAttribute("aria-label", en ? el.dataset.enAria : el.dataset.faAria);
+    });
+    document.querySelectorAll(".seg-lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang));
+    });
+    document.dispatchEvent(new CustomEvent("mcz:lang", { detail: state.lang }));
   }
 
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-theme-toggle]");
-    if (t) {
-      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      root.setAttribute("data-theme", next);
-      localStorage.setItem("mcz-theme", next);
-      syncThemeIcon();
+    var th = e.target.closest("[data-theme-toggle]");
+    if (th) {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", state.theme);
+      localStorage.setItem(LS_THEME, state.theme);
+      themeIcon();
+      return;
+    }
+    var lb = e.target.closest(".seg-lang button");
+    if (lb && lb.dataset.lang !== state.lang) {
+      state.lang = lb.dataset.lang;
+      localStorage.setItem(LS_LANG, state.lang);
+      applyLang();
     }
   });
-  syncThemeIcon();
 
-  var nav = document.querySelector(".nav");
-  if (nav) {
-    var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); };
+  /* ---------------- formatting ---------------- */
+  function locale() { return state.lang === "en" ? "en-US" : "fa-IR"; }
+  function t(fa, en) { return state.lang === "en" ? en : fa; }
+  function fmt(n, digits) {
+    if (n === null || n === undefined || isNaN(n)) return "—";
+    return new Intl.NumberFormat(locale(), { maximumFractionDigits: digits === undefined ? 0 : digits, minimumFractionDigits: digits === undefined ? 0 : digits }).format(n);
+  }
+  function compactMillion(n) {
+    if (n === null || n === undefined || isNaN(n)) return "—";
+    return t(fmt(n / 1e6, 2) + " میلیون", fmt(n / 1e6, 2) + "M");
+  }
+  function pct(n) {
+    if (n === null || n === undefined || isNaN(n)) return "—";
+    var s = Math.abs(n) < 0.005 ? "0" : Math.abs(n).toFixed(Math.abs(n) < 1 ? 2 : 1);
+    return (n > 0 ? "+" : n < 0 ? "−" : "") + s + "٪";
+  }
+  function jsNum(n) { return state.lang === "en" ? pct(n).replace("٪", "%") : pct(n); }
+  function dateTime(value) {
+    try {
+      var d = value instanceof Date ? value : new Date(value);
+      return new Intl.DateTimeFormat(locale(), { timeZone: "Asia/Tehran", year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }).format(d);
+    } catch (e) { return String(value); }
+  }
+  function clock(value) {
+    try {
+      var d = value instanceof Date ? value : new Date(value);
+      return new Intl.DateTimeFormat(locale(), { timeZone: "Asia/Tehran", hour: "2-digit", minute: "2-digit" }).format(d);
+    } catch (e) { return ""; }
+  }
+  function dayName(value, style) {
+    try {
+      var d = value instanceof Date ? value : new Date(value);
+      return new Intl.DateTimeFormat(locale(), { timeZone: "Asia/Tehran", weekday: style || "short" }).format(d);
+    } catch (e) { return ""; }
+  }
+  function dateShort(value) {
+    try {
+      var d = value instanceof Date ? value : new Date(value);
+      return new Intl.DateTimeFormat(locale(), { timeZone: "Asia/Tehran", month: "short", day: "numeric" }).format(d);
+    } catch (e) { return ""; }
+  }
+  function ago(iso) {
+    var ms = Date.now() - new Date(iso).getTime();
+    if (isNaN(ms)) return "";
+    var m = Math.max(0, Math.round(ms / 60000));
+    if (m < 1) return t("همین حالا", "just now");
+    if (m < 60) return t(fmt(m) + " دقیقه پیش", fmt(m) + " min ago");
+    var h = Math.floor(m / 60);
+    if (h < 24) return t(fmt(h) + " ساعت پیش", fmt(h) + " h ago");
+    return t(fmt(Math.floor(h / 24)) + " روز پیش", fmt(Math.floor(h / 24)) + " d ago");
+  }
+
+  /* ---------------- icons (24×24 stroke) ---------------- */
+  var P = {
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-5.5h4V21"/>',
+    gold: '<circle cx="12" cy="12" r="8.6"/><path d="M9.6 8.6h4.8M9.6 11.6h4.8M12 8.6v7.2"/><path d="M9 15.6h6"/>',
+    weather: '<circle cx="8" cy="8.5" r="2.7"/><path d="M8 3.2v1.2M3.4 8.5h1.2M4.7 5.2l.9.9"/><path d="M9.5 19.5h8.2a3.3 3.3 0 0 0 .4-6.6 5 5 0 0 0-9.5-1.3 3.9 3.9 0 0 0 .9 7.9Z"/>',
+    reports: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/>',
+    memo: '<path d="M5 3.5h10.5L19 7v13.5H5z"/><path d="M15.5 3.5V7H19"/><path d="M8.5 11.5h7M8.5 15h5"/>',
+    sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>',
+    moon: '<path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/>',
+    refresh: '<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"/><path d="M20 20v-4.5h-4.5"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    github: '<path d="M9 19c-4.3 1.4-4.3-2.2-6-2.6m12 5.2v-3.3a2.9 2.9 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.1 0C6.3 3.6 5.3 3.9 5.3 3.9a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 10.3c0 4.7 2.8 5.7 5.5 6a2.9 2.9 0 0 0-.8 2.2v3.3"/>',
+    telegram: '<path d="M21 4.5 2.8 11.4l5.9 2 2.2 6.6 3.2-4.2 4.6 3.4z"/><path d="M8.7 13.4 17.5 7"/>',
+    pin: '<path d="M9 4h6l-1 6 3.5 3.5h-11L10 10z"/><path d="M12 13.5V20.5"/>',
+    copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',
+    trash: '<path d="M4.5 7h15M9.5 7V4.8h5V7M6.8 7l.8 12.2h8.8L17.2 7"/><path d="M10.2 10.6v5.2M13.8 10.6v5.2"/>',
+    download: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/>',
+    upload: '<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 19.5h15"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    wind: '<path d="M3 8h10.5a2.5 2.5 0 1 0-2.4-3.2"/><path d="M3 12h16a2.5 2.5 0 1 1-2.4 3.2"/><path d="M3 16h7.5a2.2 2.2 0 1 1-2.1 2.8"/>',
+    drop: '<path d="M12 3.5s6.2 6.2 6.2 10.6a6.2 6.2 0 0 1-12.4 0C5.8 9.7 12 3.5 12 3.5Z"/>',
+    humidity: '<path d="M12 3.5s6.2 6.2 6.2 10.6a6.2 6.2 0 0 1-12.4 0C5.8 9.7 12 3.5 12 3.5Z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.6 2.6"/>',
+    thermo: '<path d="M10 13.6V5.5a2 2 0 1 1 4 0v8.1a4 4 0 1 1-4 0Z"/><path d="M12 16.5v-7"/>',
+    leaf: '<path d="M5 19c0-9 5.5-13 14-13 0 9-4.5 14-13 14"/><path d="M5 19c2.5-4.5 5.5-7 9.5-9"/>',
+    chart: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M7.5 15.5 11 11l3 2.5 4.5-6"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/>',
+    globe: '<circle cx="12" cy="12" r="8.6"/><path d="M3.5 12h17M12 3.4c2.6 2.4 4 5.3 4 8.6s-1.4 6.2-4 8.6c-2.6-2.4-4-5.3-4-8.6s1.4-6.2 4-8.6Z"/>',
+    check: '<path d="M5 12.5 10 17.5 19 7"/>'
+  };
+
+  /* weather icons, 48×48, drawn with currentColor */
+  var W = {
+    sun: '<circle cx="24" cy="24" r="8.5" fill="currentColor" opacity=".92"/><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M24 6v4M24 38v4M6 24h4M38 24h4M11.3 11.3l2.8 2.8M33.9 33.9l2.8 2.8M36.7 11.3l-2.8 2.8M14.1 33.9l-2.8 2.8"/></g>',
+    moon: '<path d="M36.5 29.5A15 15 0 1 1 18.5 11.5a12 12 0 0 0 18 18Z" fill="currentColor" opacity=".92"/>',
+    cloud: '<path d="M14 36h20a8 8 0 0 0 1.2-15.9A11.5 11.5 0 0 0 13 17.6 9.3 9.3 0 0 0 14 36Z" fill="currentColor" opacity=".9"/>',
+    partly: '<circle cx="17" cy="16" r="6.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 4.5v2.5M5.5 16H8M8.2 7.2l1.8 1.8M25.8 7.2 24 9"/></g><path d="M18 39h17a7 7 0 0 0 1-13.9A10 10 0 0 0 17 23a8 8 0 0 0 1 16Z" fill="currentColor" opacity=".85"/>',
+    fog: '<path d="M14 28h20a8 8 0 0 0 1.2-15.9A11.5 11.5 0 0 0 13 9.6 9.3 9.3 0 0 0 14 28Z" fill="currentColor" opacity=".85"/><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M10 34h28M14 40h22"/></g>',
+    drizzle: '<path d="M14 28h20a8 8 0 0 0 1.2-15.9A11.5 11.5 0 0 0 13 9.6 9.3 9.3 0 0 0 14 28Z" fill="currentColor" opacity=".85"/><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M17 34v2M24 34v2M31 34v2M20.5 40v2M27.5 40v2"/></g>',
+    rain: '<path d="M14 27h20a8 8 0 0 0 1.2-15.9A11.5 11.5 0 0 0 13 8.6 9.3 9.3 0 0 0 14 27Z" fill="currentColor" opacity=".85"/><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M17 32l-2 7M25 32l-2 7M33 32l-2 7"/></g>',
+    snow: '<path d="M14 27h20a8 8 0 0 0 1.2-15.9A11.5 11.5 0 0 0 13 8.6 9.3 9.3 0 0 0 14 27Z" fill="currentColor" opacity=".85"/><g fill="currentColor"><circle cx="16" cy="34" r="2"/><circle cx="24" cy="37" r="2"/><circle cx="32" cy="34" r="2"/><circle cx="20" cy="42" r="1.7"/><circle cx="28" cy="42" r="1.7"/></g>',
+    storm: '<path d="M14 26h20a8 8 0 0 0 1.2-15.9A11.5 11.5 0 0 0 13 7.6 9.3 9.3 0 0 0 14 26Z" fill="currentColor" opacity=".85"/><path d="M25 28l-6 9h5l-2 8 8-11h-5l3-6Z" fill="currentColor"/>'
+  };
+
+  function icon(name, cls) {
+    return '<svg class="' + (cls || "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[name] || "") + "</svg>";
+  }
+  function wxIcon(code, isDay) {
+    var k;
+    if (code === 0) k = isDay === false ? "moon" : "sun";
+    else if (code === 1) k = isDay === false ? "moon" : "sun";
+    else if (code === 2) k = "partly";
+    else if (code === 3) k = "cloud";
+    else if (code === 45 || code === 48) k = "fog";
+    else if (code >= 51 && code <= 57) k = "drizzle";
+    else if (code >= 61 && code <= 67 || code >= 80 && code <= 82) k = "rain";
+    else if (code >= 71 && code <= 77 || code === 85 || code === 86) k = "snow";
+    else if (code >= 95) k = "storm";
+    else k = "cloud";
+    return '<svg viewBox="0 0 48 48" aria-hidden="true">' + W[k] + "</svg>";
+  }
+  function wxLabel(code) {
+    var map = {
+      0: ["صاف", "Clear"], 1: ["تقریباً صاف", "Mainly clear"], 2: ["نیمه‌ابری", "Partly cloudy"], 3: ["ابری", "Overcast"],
+      45: ["مه", "Fog"], 48: ["مه یخ‌زده", "Rime fog"],
+      51: ["نم‌نم باران سبک", "Light drizzle"], 53: ["نم‌نم باران", "Drizzle"], 55: ["نم‌نم باران شدید", "Dense drizzle"],
+      56: ["نم‌نم باران یخ‌زده", "Freezing drizzle"], 57: ["نم‌نم باران یخ‌زده", "Freezing drizzle"],
+      61: ["باران سبک", "Light rain"], 63: ["باران", "Rain"], 65: ["باران شدید", "Heavy rain"],
+      66: ["باران یخ‌زده", "Freezing rain"], 67: ["باران یخ‌زده", "Freezing rain"],
+      71: ["برف سبک", "Light snow"], 73: ["برف", "Snow"], 75: ["برف شدید", "Heavy snow"], 77: ["دانه‌های برف", "Snow grains"],
+      80: ["رگبار سبک", "Light showers"], 81: ["رگبار", "Showers"], 82: ["رگبار شدید", "Violent showers"],
+      85: ["رگبار برف", "Snow showers"], 86: ["رگبار برف شدید", "Heavy snow showers"],
+      95: ["رعدوبرق", "Thunderstorm"], 96: ["رعدوبرق با تگرگ", "Thunderstorm, hail"], 99: ["رعدوبرق با تگرگ", "Thunderstorm, hail"]
+    };
+    var v = map[code] || ["نامشخص", "Unknown"];
+    return state.lang === "en" ? v[1] : v[0];
+  }
+  function aqiLabel(v) {
+    if (v <= 50) return t("پاک", "Good");
+    if (v <= 100) return t("قابل قبول", "Moderate");
+    if (v <= 150) return t("ناسالم برای گروه‌های حساس", "Unhealthy for sensitive groups");
+    if (v <= 200) return t("ناسالم", "Unhealthy");
+    if (v <= 300) return t("خیلی ناسالم", "Very unhealthy");
+    return t("خطرناک", "Hazardous");
+  }
+
+  /* ---------------- SVG helpers ---------------- */
+  function sparkline(values, opts) {
+    opts = opts || {};
+    var w = 300, h = 54, pad = 4;
+    var vals = values.filter(function (v) { return typeof v === "number" && !isNaN(v); });
+    if (vals.length < 2) return "";
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    if (min === max) { min -= 1; max += 1; }
+    var pts = vals.map(function (v, i) {
+      return [pad + (i / (vals.length - 1)) * (w - pad * 2), h - pad - ((v - min) / (max - min)) * (h - pad * 2)];
+    });
+    var line = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+    var area = line + " L" + pts[pts.length - 1][0].toFixed(1) + " " + h + " L" + pts[0][0].toFixed(1) + " " + h + " Z";
+    return '<svg class="spark" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path class="area" d="' + area + '"/><path class="line" d="' + line + '" vector-effect="non-scaling-stroke"/></svg>';
+  }
+
+  function deltaChip(change, pctVal) {
+    if (change === null || change === undefined || isNaN(change)) return "";
+    var cls = change > 0 ? "up" : change < 0 ? "down" : "flat";
+    var arrow = change > 0
+      ? '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5"/></svg>'
+      : change < 0
+        ? '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5"/></svg>'
+        : "";
+    var txt = pctVal === null || pctVal === undefined || isNaN(pctVal) ? pct(change) : jsNum(pctVal);
+    return '<span class="delta ' + cls + '">' + arrow + txt + "</span>";
+  }
+
+  /* line chart with axes + hover; data = [{x: Date|string|number, y: number, label?}] */
+  function LineChart(box, opts) {
+    opts = opts || {};
+    var data = [], color = opts.color || "var(--t-gold)";
+    var valueFmt = opts.valueFmt || function (v) { return fmt(v); };
+    var xFmt = opts.xFmt || function (d) { return clock(d); };
+    var hoverFmt = opts.hoverFmt || function (d) { return dateTime(d); };
+    var tip = document.createElement("div");
+    tip.className = "chart-tip";
+    box.appendChild(tip);
+    var uid = "lc" + Math.random().toString(36).slice(2, 8);
+
+    function draw() {
+      if (!data.length) {
+        box.innerHTML = "";
+        return;
+      }
+      var W = Math.max(320, box.clientWidth || 640), H = 280;
+      var L = 66, R = 16, T = 16, B = 30;
+      var vals = data.map(function (d) { return d.y; });
+      var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+      if (min === max) { min -= Math.max(1, Math.abs(min) * 0.002); max += Math.max(1, Math.abs(max) * 0.002); }
+      var padV = (max - min) * 0.08; min -= padV; max += padV;
+      var iw = W - L - R, ih = H - T - B;
+      var X = function (i) { return data.length === 1 ? L + iw / 2 : L + (i / (data.length - 1)) * iw; };
+      var Y = function (v) { return T + ih - ((v - min) / (max - min)) * ih; };
+      var grid = "", i;
+      for (i = 0; i <= 4; i++) {
+        var gy = T + (ih * i) / 4, gv = max - ((max - min) * i) / 4;
+        grid += '<line class="grid-line" x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '"/>' +
+          '<text class="axis-text" x="' + (L - 8) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end">' + valueFmt(gv) + "</text>";
+      }
+      var line = "", area = "";
+      for (i = 0; i < data.length; i++) {
+        var px = X(i).toFixed(1), py = Y(data[i].y).toFixed(1);
+        line += (i ? "L" : "M") + px + " " + py + " ";
+      }
+      area = line + "L" + X(data.length - 1).toFixed(1) + " " + (T + ih) + " L" + X(0).toFixed(1) + " " + (T + ih) + " Z";
+      var ticks = Math.min(4, data.length), xt = "";
+      for (i = 0; i < ticks; i++) {
+        var idx = Math.round((i * (data.length - 1)) / Math.max(1, ticks - 1));
+        xt += '<text class="axis-text" x="' + X(idx).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + (i === 0 ? "start" : i === ticks - 1 ? "end" : "middle") + '">' + xFmt(data[idx].x) + "</text>";
+      }
+      var last = data[data.length - 1];
+      var html = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + (opts.aria || "chart") + '">' +
+        "<defs><linearGradient id=\"" + uid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + color + '" stop-opacity=".26"/><stop offset="100%" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
+        '<path d="' + area + '" fill="url(#' + uid + ')"/>' +
+        '<path class="line" d="' + line + '" style="stroke:' + color + '"/>' +
+        grid + xt +
+        '<line class="hover-line" x1="0" x2="0" y1="' + T + '" y2="' + (T + ih) + '" style="opacity:0"/>' +
+        '<circle class="dot" r="5" cx="' + X(data.length - 1).toFixed(1) + '" cy="' + Y(last.y).toFixed(1) + '" style="stroke:' + color + '"/>' +
+        '<circle class="dot hover-dot" r="5" cx="0" cy="0" style="stroke:' + color + ';opacity:0"/>' +
+        '<rect class="hit" x="' + L + '" y="' + T + '" width="' + iw + '" height="' + ih + '" fill="transparent"/>' +
+        "</svg>";
+      box.innerHTML = html;
+      box.appendChild(tip);
+      var svg = box.querySelector("svg");
+      var hl = svg.querySelector(".hover-line"), hd = svg.querySelector(".hover-dot");
+      function move(ev) {
+        var rect = svg.getBoundingClientRect();
+        var sx = ((ev.clientX - rect.left) / rect.width) * W;
+        var f = Math.max(0, Math.min(1, (sx - L) / iw));
+        var idx = Math.round(f * (data.length - 1));
+        var d = data[idx], cx = X(idx), cy = Y(d.y);
+        hl.setAttribute("x1", cx); hl.setAttribute("x2", cx); hl.style.opacity = 1;
+        hd.setAttribute("cx", cx); hd.setAttribute("cy", cy); hd.style.opacity = 1;
+        tip.innerHTML = (opts.tipLabel ? opts.tipLabel(d) : valueFmt(d.y)) + "<small>" + hoverFmt(d.x) + "</small>";
+        tip.style.opacity = 1;
+        var leftPx = (cx / W) * rect.width;
+        tip.style.left = Math.max(60, Math.min(rect.width - 60, leftPx)) + "px";
+        tip.style.top = ((cy / H) * rect.height) + "px";
+      }
+      function leave() {
+        hl.style.opacity = 0; hd.style.opacity = 0; tip.style.opacity = 0;
+      }
+      svg.addEventListener("pointermove", move);
+      svg.addEventListener("pointerdown", move);
+      svg.addEventListener("pointerleave", leave);
+    }
+
+    var ro;
+    if (window.ResizeObserver) ro = new ResizeObserver(function () { draw(); });
+    return {
+      set: function (d) { data = d || []; draw(); if (ro) { ro.disconnect(); ro.observe(box); } },
+      redraw: draw
+    };
+  }
+
+  /* ---------------- memory (Memo app; same-origin pages share localStorage) ---------------- */
+  function getMemos() {
+    try { var a = JSON.parse(localStorage.getItem(LS_MEMO) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function setMemos(list) {
+    localStorage.setItem(LS_MEMO, JSON.stringify(list));
+    document.dispatchEvent(new CustomEvent("mcz:memo"));
+  }
+  function sortedMemos(list) {
+    return list.slice().sort(function (a, b) { return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.created || 0) - (a.created || 0); });
+  }
+
+  /* ---------------- topbar behaviour ---------------- */
+  function initTopbar() {
+    var bar = document.querySelector(".topbar");
+    if (!bar) return;
+    var onScroll = function () { bar.classList.toggle("scrolled", window.scrollY > 6); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
-    document.querySelectorAll(".reveal").forEach(function (el, i) {
-      el.style.transitionDelay = Math.min(i * 60, 300) + "ms";
-      io.observe(el);
-    });
-  } else {
-    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
-  }
+  document.addEventListener("DOMContentLoaded", function () {
+    initTopbar();
+    applyLang();
+    var y = document.querySelector("[data-year]");
+    if (y) y.textContent = new Date().getFullYear();
+  });
 
-  var year = document.querySelector("[data-year]");
-  if (year) year.textContent = new Date().getFullYear();
+  window.MCZ = {
+    state: state,
+    t: t, fmt: fmt, compactMillion: compactMillion, pct: jsNum, dateTime: dateTime, clock: clock, dayName: dayName, dateShort: dateShort, ago: ago,
+    icon: icon, wxIcon: wxIcon, wxLabel: wxLabel, aqiLabel: aqiLabel,
+    sparkline: sparkline, deltaChip: deltaChip, LineChart: LineChart,
+    getMemos: getMemos, setMemos: setMemos, sortedMemos: sortedMemos,
+    applyLang: applyLang, locale: locale
+  };
 })();

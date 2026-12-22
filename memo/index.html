@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="My Memo · Milad Code Zone">یادداشت من · میلاد کد زون</title>
+<meta name="description" content="یادداشت‌های شخصی که در همین مرورگر ذخیره می‌شوند و همیشه روی صفحه اصلی سایت دیده می‌شوند.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("mcz-theme")==="dark"?"dark":"light",l=localStorage.getItem("mcz-lang")==="en"?"en":"fa";var r=document.documentElement;r.dataset.theme=t;r.lang=l;r.dir=l==="en"?"ltr":"rtl";}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="/" aria-label="Milad Code Zone">
+      <span class="mark">M</span>
+      <span><span class="bname" data-en="Milad Code Zone">میلاد کد زون</span><small>MILAD CODE ZONE</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-5.5h4V21"/></svg><span data-en="Home">خانه</span></a>
+      <a href="/gold/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 8.6h4.8M9.6 11.6h4.8M12 8.6v7.2"/><path d="M9 15.6h6"/></svg><span data-en="Gold">طلا</span></a>
+      <a href="/weather/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="2.7"/><path d="M8 3.2v1.2M3.4 8.5h1.2M4.7 5.2l.9.9"/><path d="M9.5 19.5h8.2a3.3 3.3 0 0 0 .4-6.6 5 5 0 0 0-9.5-1.3 3.9 3.9 0 0 0 .9 7.9Z"/></svg><span data-en="Weather">هوا</span></a>
+      <a href="/financial/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></svg><span data-en="Reports">گزارش‌ها</span></a>
+      <a href="/memo/" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10.5L19 7v13.5H5z"/><path d="M15.5 3.5V7H19"/><path d="M8.5 11.5h7M8.5 15h5"/></svg><span data-en="Memo">یادداشت</span></a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="seg seg-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="fa" aria-pressed="true">FA</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="تغییر تم"></button>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="--tint: var(--t-memo)">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow"><span class="ico" style="--tint: var(--t-memo)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10.5L19 7v13.5H5z"/><path d="M15.5 3.5V7H19"/><path d="M8.5 11.5h7M8.5 15h5"/></svg></span><span data-en="My Memo · stored in this browser">یادداشت من · ذخیره در همین مرورگر</span></div>
+      <h1 data-en="My Memo">یادداشت من</h1>
+      <p class="sub" data-en="Write it, save it, and it stays: memos live in this browser's localStorage (no server, no account), show up pinned on the home page, and can be exported as a JSON backup.">بنویس، ذخیره کن، می‌ماند: یادداشت‌ها در localStorage همین مرورگر نگه داشته می‌شوند (بدون سرور و حساب کاربری)، روی صفحه اصلی سایت نمایش داده می‌شوند و می‌توانی از آن‌ها نسخه پشتیبان JSON بگیری.</p>
+    </div>
+    <div class="head-side">
+      <span class="chip" id="memoCount"><span class="dot"></span><span>۰</span></span>
+    </div>
+  </section>
+
+  <div class="memo-layout">
+    <section class="card memo-editor">
+      <div class="card-head">
+        <h2 data-en="New memo">یادداشت جدید</h2>
+        <span class="hint" data-en="Ctrl + Enter to save">Ctrl + Enter برای ذخیره</span>
+      </div>
+      <textarea id="memoInput" maxlength="2000" data-en-ph="Write something worth remembering…" placeholder="چیزی بنویس که ارزش یادآوری داشته باشد…" aria-label="متن یادداشت"></textarea>
+      <div class="ed-foot">
+        <span class="cnt num" id="memoChars">۰ / ۲۰۰۰</span>
+        <div class="ed-actions">
+          <button class="btn" type="button" id="memoClearInput" data-en="Clear">پاک کردن متن</button>
+          <button class="btn btn-primary" type="button" id="memoSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7"/></svg><span data-en="Save memo">ذخیره یادداشت</span></button>
+        </div>
+      </div>
+      <div class="memo-tools">
+        <button class="btn btn-sm" type="button" id="memoExport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg><span data-en="Export backup">خروجی پشتیبان</span></button>
+        <button class="btn btn-sm" type="button" id="memoImportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 19.5h15"/></svg><span data-en="Import backup">بازیابی پشتیبان</span></button>
+        <input type="file" id="memoImportFile" accept="application/json,.json" hidden>
+        <button class="btn btn-sm btn-danger" type="button" id="memoClearAll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.8 7l.8 12.2h8.8L17.2 7"/><path d="M10.2 10.6v5.2M13.8 10.6v5.2"/></svg><span data-en="Delete all">حذف همه</span></button>
+      </div>
+      <p class="memo-note" data-en="Honest limits: localStorage is tied to this browser and this address. Clearing site data, using private mode or switching device/browser means the memos will not be there — keep a JSON backup if they matter. Nothing is sent over the network.">محدودیت واقعی: localStorage به همین مرورگر و همین آدرس گره خورده است. اگر داده‌های سایت را پاک کنی، در حالت ناشناس باشی یا دستگاه/مرورگر را عوض کنی، یادداشت‌ها آنجا نخواهند بود — اگر مهم‌اند نسخه پشتیبان JSON بگیر. هیچ چیزی از شبکه ارسال نمی‌شود.</p>
+    </section>
+
+    <section>
+      <div class="card">
+        <div class="card-head">
+          <h2 data-en="Saved memos">یادداشت‌های ذخیره‌شده</h2>
+          <span class="hint" data-en="Pinned ones appear on the home page">سنجاق‌شده‌ها روی صفحه اصلی دیده می‌شوند</span>
+        </div>
+        <div class="memo-list" id="memoList"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year>2026</span> <span data-en="Milad Code Zone">میلاد کد زون</span></span>
+    <div class="fl">
+      <span class="num" id="memoSavedAt"></span>
+      <a href="/" data-en="Home">خانه</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+<script src="/assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var M = window.MCZ;
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  function render() {
+    var list = M.sortedMemos(M.getMemos());
+    var box = $("memoList");
+    $("memoCount").innerHTML = '<span class="dot"></span><span>' + M.t(M.fmt(list.length) + " یادداشت", M.fmt(list.length) + (list.length === 1 ? " memo" : " memos")) + "</span>";
+    if (!list.length) {
+      box.innerHTML = '<div class="memo-empty">' + M.t("هنوز یادداشتی ثبت نشده. اولین یادداشت را از فرم کنار بنویس.", "No memos yet. Write your first one in the form.") + "</div>";
+      return;
+    }
+    box.innerHTML = list.map(function (m) {
+      return '<article class="memo-item' + (m.pinned ? " pinned" : "") + '" data-id="' + esc(m.id) + '">' +
+        '<div class="m-text">' + esc(m.text) + "</div>" +
+        '<div class="m-meta"><span class="num">' + M.dateTime(new Date(m.created)) + "</span>" +
+        '<span class="sp">' +
+        '<button class="m-btn' + (m.pinned ? " on" : "") + '" type="button" data-act="pin" title="' + M.t("سنجاق", "Pin") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3.5 3.5h-11L10 10z"/><path d="M12 13.5V20.5"/></svg>' + (m.pinned ? M.t("سنجاق‌شده", "Pinned") : M.t("سنجاق", "Pin")) + "</button>" +
+        '<button class="m-btn" type="button" data-act="copy" title="' + M.t("کپی", "Copy") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>' + M.t("کپی", "Copy") + "</button>" +
+        '<button class="m-btn del" type="button" data-act="del" title="' + M.t("حذف", "Delete") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.8 7l.8 12.2h8.8L17.2 7"/></svg>' + M.t("حذف", "Delete") + "</button>" +
+        "</span></div></article>";
+    }).join("");
+  }
+
+  function save() {
+    var input = $("memoInput"), text = input.value.trim();
+    if (!text) { input.focus(); return; }
+    var list = M.getMemos();
+    list.push({ id: "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text: text, created: Date.now(), pinned: false });
+    M.setMemos(list);
+    input.value = "";
+    updateCount();
+    try { localStorage.setItem("mcz-memo-saved", new Date().toISOString()); } catch (e) {}
+    renderSavedAt();
+    render();
+  }
+
+  function updateCount() {
+    var n = $("memoInput").value.length;
+    $("memoChars").textContent = M.t(M.fmt(n) + " / " + M.fmt(2000), M.fmt(n) + " / 2,000");
+  }
+  function renderSavedAt() {
+    var v = localStorage.getItem("mcz-memo-saved");
+    $("memoSavedAt").textContent = v ? M.t("آخرین ذخیره: " + M.dateTime(v), "Last saved: " + M.dateTime(v)) : "";
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("mcz:lang", function () { render(); updateCount(); renderSavedAt(); });
+    var input = $("memoInput");
+    input.addEventListener("input", updateCount);
+    input.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); save(); } });
+    $("memoSave").addEventListener("click", save);
+    $("memoClearInput").addEventListener("click", function () { input.value = ""; updateCount(); input.focus(); });
+
+    $("memoList").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-act]"); if (!btn) return;
+      var id = btn.closest(".memo-item").dataset.id;
+      var list = M.getMemos(), item = list.filter(function (m) { return m.id === id; })[0];
+      if (!item) return;
+      var act = btn.dataset.act;
+      if (act === "pin") { item.pinned = !item.pinned; M.setMemos(list); render(); }
+      else if (act === "del") { if (confirm(M.t("این یادداشت حذف شود؟", "Delete this memo?"))) { M.setMemos(list.filter(function (m) { return m.id !== id; })); render(); } }
+      else if (act === "copy") {
+        var done = function () { btn.classList.add("on"); setTimeout(function () { render(); }, 1200); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(item.text).then(done, function () {});
+        else { var ta = document.createElement("textarea"); ta.value = item.text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (err) {} ta.remove(); }
+      }
+    });
+
+    $("memoExport").addEventListener("click", function () {
+      var list = M.getMemos();
+      if (!list.length) { alert(M.t("یادداشتی برای خروجی گرفتن وجود ندارد.", "There are no memos to export.")); return; }
+      var blob = new Blob([JSON.stringify({ app: "mcz-memo", version: 1, exported: new Date().toISOString(), memos: list }, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "my-memo-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    });
+
+    $("memoImportBtn").addEventListener("click", function () { $("memoImportFile").click(); });
+    $("memoImportFile").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0]; if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var parsed = JSON.parse(reader.result);
+          var incoming = Array.isArray(parsed) ? parsed : (parsed && parsed.memos);
+          if (!Array.isArray(incoming)) throw new Error("bad");
+          var list = M.getMemos(), ids = {};
+          list.forEach(function (m) { ids[m.id] = 1; });
+          var added = 0;
+          incoming.forEach(function (m) {
+            if (!m || typeof m.text !== "string" || !m.text.trim()) return;
+            var id = m.id || ("i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+            if (ids[id]) return;
+            list.push({ id: id, text: m.text.slice(0, 2000), created: Number(m.created) || Date.now(), pinned: !!m.pinned });
+            added++;
+          });
+          M.setMemos(list); render();
+          alert(M.t(M.fmt(added) + " یادداشت اضافه شد.", M.fmt(added) + " memo(s) imported."));
+        } catch (err) { alert(M.t("فایل پشتیبان معتبر نیست.", "That backup file is not valid.")); }
+      };
+      reader.readAsText(f, "utf-8");
+      e.target.value = "";
+    });
+
+    $("memoClearAll").addEventListener("click", function () {
+      if (!M.getMemos().length) return;
+      if (confirm(M.t("همه یادداشت‌ها حذف شوند؟ این کار برگشت‌پذیر نیست.", "Delete all memos? This cannot be undone."))) { M.setMemos([]); render(); }
+    });
+
+    window.addEventListener("storage", function (e) { if (e.key === "mcz-memo-v1") render(); });
+    document.addEventListener("mcz:memo", render);
+    updateCount(); renderSavedAt(); render();
+  });
+})();
+</script>
+</body>
+</html>

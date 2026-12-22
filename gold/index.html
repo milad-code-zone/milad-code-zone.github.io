@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Gold & dollar price · Milad Code Zone">قیمت طلا و دلار · میلاد کد زون</title>
+<meta name="description" content="قیمت لحظه‌ای طلای ۱۸ عیار و دلار بازار آزاد تهران، نمودار ۲۴ ساعته و ۳۰ روزه و جدول روزانه.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("mcz-theme")==="dark"?"dark":"light",l=localStorage.getItem("mcz-lang")==="en"?"en":"fa";var r=document.documentElement;r.dataset.theme=t;r.lang=l;r.dir=l==="en"?"ltr":"rtl";}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="/" aria-label="Milad Code Zone">
+      <span class="mark">M</span>
+      <span><span class="bname" data-en="Milad Code Zone">میلاد کد زون</span><small>MILAD CODE ZONE</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-5.5h4V21"/></svg><span data-en="Home">خانه</span></a>
+      <a href="/gold/" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 8.6h4.8M9.6 11.6h4.8M12 8.6v7.2"/><path d="M9 15.6h6"/></svg><span data-en="Gold">طلا</span></a>
+      <a href="/weather/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="2.7"/><path d="M8 3.2v1.2M3.4 8.5h1.2M4.7 5.2l.9.9"/><path d="M9.5 19.5h8.2a3.3 3.3 0 0 0 .4-6.6 5 5 0 0 0-9.5-1.3 3.9 3.9 0 0 0 .9 7.9Z"/></svg><span data-en="Weather">هوا</span></a>
+      <a href="/financial/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></svg><span data-en="Reports">گزارش‌ها</span></a>
+      <a href="/memo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10.5L19 7v13.5H5z"/><path d="M15.5 3.5V7H19"/><path d="M8.5 11.5h7M8.5 15h5"/></svg><span data-en="Memo">یادداشت</span></a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="seg seg-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="fa" aria-pressed="true">FA</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="تغییر تم"></button>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="--tint: var(--t-gold)">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow"><span class="ico" style="--tint: var(--t-gold)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 8.6h4.8M9.6 11.6h4.8M12 8.6v7.2"/><path d="M9 15.6h6"/></svg></span><span id="goldBadge" data-en="Gold monitor · Tehran market">گلد مانیتور · بازار تهران</span></div>
+      <h1 data-en="Gold & dollar">طلا و دلار</h1>
+      <p class="sub" data-en="18-karat gold per gram and the free-market dollar, recorded every 5 minutes by the GoldPrice18k task and published here as a static snapshot.">طلای ۱۸ عیار (هر گرم) و دلار بازار آزاد، هر ۵ دقیقه توسط تسک GoldPrice18k ثبت و به‌صورت فایل استاتیک اینجا منتشر می‌شود.</p>
+    </div>
+    <div class="head-side">
+      <span class="chip" id="goldStatus"><span class="dot"></span><span data-en="Loading…">در حال بارگذاری…</span></span>
+      <button class="btn" type="button" id="goldRefresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"/><path d="M20 20v-4.5h-4.5"/></svg><span data-en="Refresh">به‌روزرسانی</span></button>
+    </div>
+  </section>
+
+  <div class="err-box" id="goldErr" role="alert"></div>
+
+  <section class="kpis">
+    <div class="card kpi" style="--tint: var(--t-gold)">
+      <div class="k-label"><i></i><span data-en="18K gold · per gram">طلای ۱۸ عیار · هر گرم</span></div>
+      <div class="k-value num"><span id="kGold">—</span><small data-en="Toman">تومان</small></div>
+      <div class="k-foot"><span id="kGoldDelta"></span><span id="kGoldPrev" class="num"></span></div>
+    </div>
+    <div class="card kpi" style="--tint: var(--t-weather)">
+      <div class="k-label"><i></i><span data-en="US dollar · free market">دلار · بازار آزاد</span></div>
+      <div class="k-value num"><span id="kUsd">—</span><small data-en="Toman">تومان</small></div>
+      <div class="k-foot"><span id="kUsdDelta"></span><span id="kUsdPrev" class="num"></span></div>
+    </div>
+    <div class="card kpi" style="--tint: var(--t-reports)">
+      <div class="k-label"><i></i><span id="kRangeLabel" data-en="Change over the recorded period">تغییر در بازه ثبت‌شده</span></div>
+      <div class="k-value num"><span id="kPeriod">—</span></div>
+      <div class="k-foot" id="kPeriodFoot"></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card-head">
+      <div>
+        <h2 data-en="Gold price chart">نمودار قیمت طلا</h2>
+        <div class="hint" id="chartHint" style="margin-top:2px"></div>
+      </div>
+      <div class="tabs" role="group" aria-label="Chart range">
+        <button type="button" data-range="24h" aria-pressed="true" data-en="24 hours">۲۴ ساعت</button>
+        <button type="button" data-range="7d" aria-pressed="false" data-en="7 days">۷ روز</button>
+        <button type="button" data-range="30d" aria-pressed="false" data-en="30 days">۳۰ روز</button>
+      </div>
+    </div>
+    <div class="chart-box" id="goldChart"></div>
+    <div class="hint num" id="chartMeta" style="margin-top:10px; font-size:12px; color:var(--mut)"></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card-head">
+      <h2 data-en="Daily closes">بستن روزانه</h2>
+      <span class="hint" data-en="Last recorded reading of each day · Toman">آخرین مقدار ثبت‌شده هر روز · تومان</span>
+    </div>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th data-en="Date">تاریخ</th>
+            <th class="num" data-en="18K gold">طلای ۱۸ عیار</th>
+            <th class="num" data-en="Change">تغییر</th>
+            <th class="num" data-en="Dollar">دلار</th>
+          </tr>
+        </thead>
+        <tbody id="goldTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="hint" id="goldFoot" style="margin:16px 2px 0; font-size:12.5px; color:var(--mut); line-height:1.9"></p>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year>2026</span> <span data-en="Milad Code Zone">میلاد کد زون</span></span>
+    <div class="fl">
+      <a href="/data/gold.json" target="_blank" rel="noopener">gold.json</a>
+      <a href="/weather/" data-en="Tehran weather">هوای تهران</a>
+      <a href="/" data-en="Home">خانه</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+<script src="/assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var M = window.MCZ, data = null, range = "24h", chart = null;
+  function $(id) { return document.getElementById(id); }
+  function short(n) { return M.fmt(n); }
+
+  function seriesFor(r) {
+    if (!data) return [];
+    if (r === "24h") return (data.series || []).map(function (p) { return { x: p.t, y: p.g }; });
+    var days = data.daily || [];
+    if (r === "7d") days = days.slice(-7);
+    return days.map(function (d) { return { x: d.d + "T12:00:00+03:30", y: d.g }; });
+  }
+
+  function drawChart() {
+    var pts = seriesFor(range);
+    var hint = $("chartHint"), meta = $("chartMeta");
+    hint.textContent = range === "24h"
+      ? M.t("خوانش‌های ثبت‌شده در ۲۴ ساعت گذشته · محور: هزار تومان", "Readings in the last 24 hours · axis: thousand Toman")
+      : M.t("مقدار پایانی هر روز · محور: هزار تومان", "End-of-day value · axis: thousand Toman");
+    meta.textContent = pts.length ? M.t(pts.length + " نقطه · ", pts.length + " points · ") + M.dateTime(pts[0].x) + " → " + M.dateTime(pts[pts.length - 1].x) : "";
+    if (!chart) chart = M.LineChart($("goldChart"), {
+      color: "var(--t-gold)",
+      valueFmt: function (v) { return M.fmt(Math.round(v / 1000)); },
+      xFmt: function (d) { return range === "24h" ? M.clock(d) : M.dateShort(d); },
+      hoverFmt: function (d) { return range === "24h" ? M.dateTime(d) : new Intl.DateTimeFormat(M.locale(), { timeZone: "Asia/Tehran", weekday: "long", day: "numeric", month: "long" }).format(new Date(d)); },
+      tipLabel: function (d) { return M.fmt(d.y) + M.t(" تومان", " Toman"); },
+      aria: M.t("نمودار قیمت طلا", "Gold price chart")
+    });
+    chart.set(pts);
+  }
+
+  function render() {
+    if (!data) return;
+    var g = data.gold, u = data.usd;
+    $("kGold").textContent = short(g.price);
+    $("kUsd").textContent = short(u.price);
+    $("kGoldDelta").innerHTML = M.deltaChip(g.change, g.pct);
+    $("kUsdDelta").innerHTML = M.deltaChip(u.change, u.pct);
+    $("kGoldPrev").textContent = M.t("قبلی " + short(g.prev), "prev " + short(g.prev));
+    $("kUsdPrev").textContent = M.t("قبلی " + short(u.prev), "prev " + short(u.prev));
+
+    var daily = data.daily || [];
+    if (daily.length > 1) {
+      var first = daily[0].g, last = daily[daily.length - 1].g;
+      var diff = last - first, pv = (diff / first) * 100;
+      $("kPeriod").innerHTML = M.deltaChip(diff, pv) + ' <small style="font-size:13px;font-weight:600;color:var(--mut)">' + M.t(diff >= 0 ? "رشد" : "افت", diff >= 0 ? "gain" : "drop") + "</small>";
+      $("kRangeLabel").textContent = M.t("تغییر از " + M.dateShort(daily[0].d + "T12:00:00+03:30") + " تا امروز", "Change since " + M.dateShort(daily[0].d + "T12:00:00+03:30"));
+      $("kPeriodFoot").textContent = M.t(M.fmt(first) + " ← " + M.fmt(last) + " تومان", M.fmt(first) + " → " + M.fmt(last) + " Toman");
+    }
+
+    var st = $("goldStatus");
+    if (data.stale) { st.className = "chip"; st.innerHTML = '<span class="dot"></span><span>' + M.t("آخرین داده " + M.ago(data.source_time), "Last data " + M.ago(data.source_time)) + "</span>"; }
+    else { st.className = "chip live"; st.innerHTML = '<span class="dot"></span><span>' + M.t("زنده · " + M.ago(data.source_time), "Live · " + M.ago(data.source_time)) + "</span>"; }
+    $("goldFoot").textContent = M.t(
+      "منبع: goldprice.ir (طلای ۱۸ عیار) و wallex.ir (دلار) · زمان آخرین خوانش: " + M.dateTime(data.source_time) + " · فایل داده: /data/gold.json",
+      "Sources: goldprice.ir (18K gold) and wallex.ir (USD) · Last reading: " + M.dateTime(data.source_time) + " · Data file: /data/gold.json"
+    );
+
+    var rows = "";
+    daily.slice().reverse().forEach(function (d) {
+      var dt = d.d + "T12:00:00+03:30";
+      rows += "<tr><td>" + M.dateShort(dt) + ' <span style="color:var(--mut);font-weight:600;font-size:12px">' + M.dayName(dt) + "</span></td>" +
+        '<td class="num"><b>' + M.fmt(d.g) + "</b></td>" +
+        '<td class="num">' + (d.pct === null || d.pct === undefined ? "—" : M.deltaChip(d.pct, d.pct)) + "</td>" +
+        '<td class="num">' + M.fmt(d.u) + "</td></tr>";
+    });
+    $("goldTable").innerHTML = rows;
+    drawChart();
+  }
+
+  function load(manual) {
+    var btn = $("goldRefresh");
+    btn.disabled = true; btn.querySelector("svg").classList.add("spin");
+    fetch("/data/gold.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("gold"); return r.json(); })
+      .then(function (j) { data = j; $("goldErr").classList.remove("show"); render(); })
+      .catch(function () {
+        var e = $("goldErr");
+        e.textContent = M.t("فایل داده در دسترس نیست. کمی بعد دوباره تلاش کن.", "Data file is unavailable. Try again in a moment.");
+        e.classList.add("show");
+      })
+      .then(function () { btn.disabled = false; btn.querySelector("svg").classList.remove("spin"); });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("mcz:lang", render);
+    document.querySelectorAll(".tabs [data-range]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        range = b.dataset.range;
+        document.querySelectorAll(".tabs [data-range]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        drawChart();
+      });
+    });
+    $("goldRefresh").addEventListener("click", function () { load(true); });
+    load(false);
+    // auto refresh data every 5 minutes while the page is open
+    setInterval(function () { if (!document.hidden) load(false); }, 5 * 60 * 1000);
+  });
+})();
+</script>
+</body>
+</html>

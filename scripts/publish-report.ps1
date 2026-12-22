@@ -51,6 +51,23 @@ if (-not $Date) {
 $dateObj = [datetime]::ParseExact($Date, 'yyyy-MM-dd', $null)
 $dateFa  = ConvertTo-Jalali $dateObj
 
+# ---------- optional summary stats (median / mean / trimmed mean / sample size) ----------
+$stats = $null
+$summaryPath = Join-Path (Split-Path -Parent $Source) "summary_$Date.json"
+if (Test-Path $summaryPath) {
+  try {
+    $sj = Get-Content -Raw -Encoding UTF8 $summaryPath | ConvertFrom-Json
+    if ($sj.homes) {
+      $stats = [pscustomobject]@{
+        median       = [int64][math]::Round([double]$sj.homes.median)
+        mean         = [int64][math]::Round([double]$sj.homes.mean)
+        trimmed_mean = [int64][math]::Round([double]$sj.homes.trimmed_mean)
+        n            = [int]$sj.homes.n
+      }
+    }
+  } catch { $stats = $null }
+}
+
 # ---------- read + sanitise ----------
 $html = Get-Content -Raw -Encoding UTF8 $Source
 # drop a previously injected block so re-publishing stays clean
@@ -68,8 +85,10 @@ $bodyBar = @"
 <div class="report-bar" dir="rtl">
   <div class="side">
     <a href="/">خانه</a>
-    <span style="opacity:.3">/</span>
-    <a href="/financial/">گزارش‌ها</a>
+    <a href="/gold/">طلا</a>
+    <a href="/weather/">هوا</a>
+    <a href="/financial/" class="cur">گزارش‌ها</a>
+    <a href="/memo/">یادداشت</a>
   </div>
   <div class="side">
     <span class="pill">$dateFa</span>
@@ -118,6 +137,7 @@ $list += [pscustomobject]@{
   date    = $Date
   date_fa = $dateFa
   url     = "/financial/archive/$archName"
+  stats   = $stats
 }
 $list = @($list | Sort-Object date -Descending)
 
@@ -125,7 +145,7 @@ $out = [pscustomobject]@{
   updated = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
   reports = $list
 }
-[System.IO.File]::WriteAllText($manifestPath, ($out | ConvertTo-Json -Depth 5), $utf8)
+[System.IO.File]::WriteAllText($manifestPath, ($out | ConvertTo-Json -Depth 6), $utf8)
 
 Write-Host "Published $Title ($dateFa)" -ForegroundColor Green
 Write-Host "  -> financial/$Slug.html"
