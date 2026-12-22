@@ -1,0 +1,91 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import vm from "node:vm";
+
+const source = await readFile(new URL("../assets/status.js", import.meta.url), "utf8");
+
+function harness({ responses = {}, fail = [] } = {}) {
+  const ids = [
+    "statusRefresh", "statusChecked", "workerDot", "workerState", "workerAge", "workerLatency",
+    "snapshotDot", "snapshotState", "snapshotAge", "snapshotSources", "housingDot", "housingState",
+    "housingDate", "housingLink", "marketPipelineState", "marketDetail", "marketPipelineTime",
+    "publishPipelineState", "publishDetail", "publishPipelineTime", "housingPipelineState",
+    "housingDetail", "housingPipelineTime", "weatherDot", "weatherState", "weatherTime",
+    "weatherPipelineState", "weatherDetail", "weatherPipelineTime", "goldMs", "goldBar",
+    "goldSource", "usdMs", "usdBar", "usdSource",
+  ];
+  const nodes = Object.fromEntries(ids.map((id) => [id, {
+    id, textContent: "", className: id.endsWith("Dot") ? "sk-dot unknown" : "pipeline-state unknown",
+    style: {}, disabled: false, addEventListener() {},
+  }]));
+  const listeners = {};
+  const document = {
+    getElementById: (id) => nodes[id] || null,
+    addEventListener: (name, fn) => { (listeners[name] ||= []).push(fn); },
+  };
+  const window = {
+    MCZ: { t: (_fa, en) => en, fmt: (n) => String(n), dateTime: (v) => String(v), clock: () => "12:00" },
+  };
+  const fetch = async (url) => {
+    if (fail.some((part) => url.includes(part))) throw new Error("offline");
+    const key = url.includes("/health") ? "health" :
+      url.includes("/data/gold.json") ? "gold" :
+      url.includes("/financial/reports.json") ? "reports" : "weather";
+    if (!responses[key]) throw new Error("missing fixture " + key);
+    return { ok: true, json: async () => responses[key] };
+  };
+  const context = {
+    window, document, fetch, location: { origin: "https://milad-code-zone.github.io" },
+    Date, AbortController, setTimeout, clearTimeout, Promise, Number, Math, isNaN,
+  };
+  vm.runInNewContext(source, context);
+  return { nodes, refresh: () => window.StatusDashboard.refresh() };
+}
+
+const recent = new Date().toISOString();
+const healthyResponses = {
+  health: {
+    ok: true, hasData: true, lastUpdated: recent,
+    sources: { gold: [{ name: "goldprice.ir", ok: true, ms: 450 }], usd: [{ name: "tgju-usd", ok: true, ms: 800 }] },
+  },
+  gold: {
+    source_time: recent, generated_utc: recent, stale: false,
+    sources: { gold: "goldprice.ir", usd: "tgju-usd" },
+  },
+  reports: { updated: recent, reports: [{ date: "2026-12-22", url: "/financial/archive/report.html", title: "Housing" }] },
+  weather: { current: { time: recent } },
+};
+
+test("healthy public endpoints render healthy status and source latency", async () => {
+  const h = harness({ responses: healthyResponses });
+  await h.refresh();
+  assert.equal(h.nodes.workerDot.className, "sk-dot up");
+  assert.equal(h.nodes.workerState.textContent, "Healthy");
+  assert.equal(h.nodes.goldMs.textContent, "450");
+  assert.equal(h.nodes.usdSource.textContent, "tgju-usd");
+  assert.equal(h.nodes.housingState.textContent, "Published");
+  assert.equal(h.nodes.weatherState.textContent, "Healthy");
+});
+
+test("stale worker data is marked delayed", async () => {
+  const stale = structuredClone(healthyResponses);
+  stale.health.lastUpdated = new Date(Date.now() - 45 * 60_000).toISOString();
+  const h = harness({ responses: stale });
+  await h.refresh();
+  assert.equal(h.nodes.workerDot.className, "sk-dot warn");
+  assert.equal(h.nodes.workerState.textContent, "Delayed");
+});
+
+test("failed endpoint is isolated and rendered as an issue", async () => {
+  const h = harness({ responses: healthyResponses, fail: ["/health"] });
+  await h.refresh();
+  assert.equal(h.nodes.workerDot.className, "sk-dot down");
+  assert.equal(h.nodes.snapshotDot.className, "sk-dot up");
+  assert.equal(h.nodes.weatherDot.className, "sk-dot up");
+});
+
+test("public dashboard source does not request private token or access telemetry", async () => {
+  assert.doesNotMatch(source, /token usage|privileged access|openbot.*(?:logs|agents)/i);
+  assert.doesNotMatch(source, /\/api\/refresh/);
+});

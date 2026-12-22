@@ -53,7 +53,7 @@ function tehranDate(iso) {
 }
 
 function minuteKey(iso) {
-  return String(iso).slice(0, 16);
+  return new Date(iso).toISOString().slice(0, 16);
 }
 
 async function markStaleIfOld() {
@@ -99,11 +99,14 @@ async function main() {
 
   const addPoint = (t, pg, pu) => {
     if (!t || !isFinite(Date.parse(t))) return;
+    // Keep only points at or before the snapshot time. API history may contain
+    // records whose clocks are ahead of the current prices snapshot.
+    if (Date.parse(t) > Date.parse(updatedAt)) return;
     if (!isGold(pg) && !isUsd(pu)) return;
     const key = minuteKey(t);
     const prev = merged.get(key);
     merged.set(key, {
-      t: prev ? prev.t : t,
+      t: prev && Date.parse(prev.t) <= Date.parse(t) ? t : prev ? prev.t : t,
       g: isGold(pg) ? pg : prev ? prev.g : null,
       u: isUsd(pu) ? pu : prev ? prev.u : null,
     });
@@ -120,11 +123,25 @@ async function main() {
     }
   }
   const apiPoints = history && Array.isArray(history.points) ? history.points : [];
-  for (const p of apiPoints) addPoint(p.t, p.g, p.u);
+  // Process chronologically so minute collisions resolve to the latest sample.
+  for (const p of [...apiPoints].sort((a, b) => Date.parse(a.t) - Date.parse(b.t))) addPoint(p.t, p.g, p.u);
   addPoint(updatedAt, g, u);
 
   const cutoff = Date.now() - HISTORY_DAYS * 86400000;
   let points = [...merged.values()].filter((p) => Date.parse(p.t) >= cutoff).sort((a, b) => Date.parse(a.t) - Date.parse(b.t));
+
+  // Filter extreme FX jumps only when both sides agree the point is an
+  // outlier: it is far from each neighbor and the neighbors agree with each
+  // other. This avoids smoothing genuine market moves.
+  points = points.filter((p, i, all) => {
+    if (i === 0 || i === all.length - 1 || !isUsd(p.u)) return true;
+    const before = all[i - 1], after = all[i + 1];
+    if (!isUsd(before.u) || !isUsd(after.u)) return true;
+    const fromBefore = Math.abs(p.u - before.u) / before.u;
+    const toAfter = Math.abs(p.u - after.u) / after.u;
+    const neighborsAgree = Math.abs(before.u - after.u) / before.u <= 0.02;
+    return !(fromBefore > 0.05 && toAfter > 0.05 && neighborsAgree);
+  });
 
   // Fill gaps where one side is missing, carrying the last known value forward.
   let lastG = null, lastU = null;

@@ -75,6 +75,34 @@
     if (cnt) cnt.textContent = list.length ? M.t(M.fmt(list.length) + " یادداشت", M.fmt(list.length) + (list.length === 1 ? " memo" : " memos")) : "";
   }
 
+  function loadSystemStatus() {
+    var status = $("homeSystemStatus"), meta = $("homeSystemMeta");
+    if (!status || !meta) return;
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 6000);
+    fetch("https://mcz-api.miladcodezone.workers.dev/health", { cache: "no-store", signal: controller.signal })
+      .then(function (r) { if (!r.ok) throw new Error("health"); return r.json(); })
+      .then(function (j) {
+        var good = j && j.ok === true && j.hasData === true;
+        var fresh = good && j.dataAgeMinutes <= 60;
+        status.className = "system-badge " + (fresh ? "good" : good ? "warn" : "bad");
+        status.textContent = fresh ? M.t("سالم", "Healthy") : good ? M.t("داده کهنه", "Data stale") : M.t("خطا", "Unavailable");
+        var src = j.sources || {};
+        var goldSource = src.gold && src.gold[0] && src.gold[0].name;
+        var usdSource = src.usd && src.usd[0] && src.usd[0].name;
+        var sourceText = goldSource && usdSource ? " · " + goldSource + " / " + usdSource : "";
+        meta.textContent = good
+          ? M.t("آخرین دریافت داده " + M.fmt(j.dataAgeMinutes) + " دقیقه پیش" + sourceText, "Data collected " + M.fmt(j.dataAgeMinutes) + " min ago" + sourceText)
+          : M.t("سرویس پاسخ معتبر نداد", "Service returned no valid data");
+      })
+      .catch(function () {
+        status.className = "system-badge bad";
+        status.textContent = M.t("در دسترس نیست", "Unavailable");
+        meta.textContent = M.t("اتصال به سرویس داده بازار برقرار نشد", "Could not reach market data service");
+      })
+      .finally(function () { clearTimeout(timer); });
+  }
+
   function renderAll() {
     renderToday(); renderGold(); renderWeather(); renderReports(); renderMemo();
   }
@@ -98,7 +126,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     renderAll();
-    loadGold(); loadWeather(); loadReports();
+    loadGold(); loadWeather(); loadReports(); loadSystemStatus();
   });
   document.addEventListener("mcz:lang", renderAll);
   document.addEventListener("mcz:memo", renderMemo);

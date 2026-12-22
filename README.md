@@ -15,7 +15,7 @@ Everything is plain HTML/CSS/JS; the only "backend" is a scheduled local script 
 | `/memo/` | "My Memo": notes saved in this browser's `localStorage` (`mcz-memo-v1`), pin/copy/delete, JSON export/import | client-side only; no server, never leaves the browser |
 | `/404.html` | Not-found page | static |
 
-Shared assets: `assets/site.css` (design system, light/dark, RTL/LTR), `assets/site.js` (theme, FA/EN toggle, formatting, icons, SVG charts, memo store), `assets/weather.js` (Open-Meteo data layer, copied from the Tehran weather app), `assets/home.js` (home tiles), `assets/report-bar.css` (bar injected into standalone report pages).
+Shared assets: `assets/site.css` (design system, light/dark, RTL/LTR), `assets/site.js` (theme, FA/EN toggle, formatting, icons, SVG charts, memo store), `assets/weather.js` (Open-Meteo data layer, copied from the Tehran weather app), `assets/home.js` (home tiles and Worker health card), `assets/report-bar.css` (bar injected into standalone report pages).
 
 Storage keys: `mcz-theme` (`light`/`dark`), `mcz-lang` (`fa`/`en`), `mcz-memo-v1` (JSON array of `{id,text,created,pinned}`).
 
@@ -32,6 +32,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "G:/AI/hermes-home/Projects/
 - `scripts/publish-report.ps1` reads `G:/AI/OpenBot-Data/User-OpenBot/Agents/agent-c37a58f4-659b-4ea6-a3ec-21398f64b634/tehran-housing/reports/latest.html`, injects the site bar (`<!--mcz-bar-->…<!--/mcz-bar-->`), writes `/financial/tehran-house-price.html` + `/financial/archive/<date>-tehran-house-price.html`, and upserts `financial/reports.json` (including `stats` from `summary_<date>.json` when present).
 - `scripts/publish-gold.ps1` parses `G:/AI/hermes-home/Projects/gold-monitor/data/market-prices.txt` (appended every 5 minutes by the Windows task `GoldPrice18k`) and writes `data/gold.json`: latest + previous GOLD/USD, readings of the last 24h (`series`), last 30 daily closes (`daily`), and `age_minutes`/`stale`.
 - A daily OpenBot routine (13:00 Asia/Tehran) runs both scripts and deploys. The gold page also auto-refreshes its JSON every 5 minutes while open; it never scrapes sources from the browser.
+- The home dashboard reads the public Worker `/health` endpoint for status, data age and source names. `scripts/test-home-status.mjs` runs offline regression tests; after a deploy, `tools/push-site.ps1` runs `scripts/check-live-status-card.mjs` to confirm the card assets are live without making another deployment.
+- `scripts/audit-public-site.mjs` checks required public files, validates the gold/report JSON schemas, verifies root-relative HTML/CSS targets, and scans HTML/CSS/JS/JSON for common credential patterns without printing matching content.
+- `/status/` is a public-safe, browser-side overview of Worker health, market snapshot freshness, published housing index, public weather endpoint availability and most recent source fetch latency. It does not expose private agent runs, model token consumption or privileged-access details. It is implemented locally and still needs verification in the normal next site deployment.
 
 ## Limits (on purpose, stated honestly)
 

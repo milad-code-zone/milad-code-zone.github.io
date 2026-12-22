@@ -269,6 +269,19 @@ html[dir="ltr"] .tile:hover .tile-go { transform: translateX(2px); }
 .tile-foot { position: relative; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--mut); display: flex; justify-content: space-between; gap: 10px; }
 .tile-foot b { color: var(--ink-2); font-weight: 700; }
 
+.system-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin: 10px 0 24px; padding: 16px 20px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
+}
+.system-title { font-size: 14px; font-weight: 800; }
+.system-meta { margin-top: 4px; color: var(--mut); font-size: 12.5px; }
+.system-badge { flex: 0 0 auto; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 800; }
+.system-badge.pending { color: var(--mut); background: var(--line); }
+.system-badge.good { color: var(--ok); background: color-mix(in srgb, var(--ok) 13%, transparent); }
+.system-badge.warn { color: #9a6500; background: color-mix(in srgb, #d99a00 15%, transparent); }
+.system-badge.bad { color: var(--bad); background: color-mix(in srgb, var(--bad) 13%, transparent); }
+
 .delta { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; font-size: 13px; padding: 2px 8px; border-radius: 999px; font-variant-numeric: tabular-nums; }
 .delta.up { color: var(--ok); background: color-mix(in srgb, var(--ok) 13%, transparent); }
 .delta.down { color: var(--bad); background: color-mix(in srgb, var(--bad) 13%, transparent); }
