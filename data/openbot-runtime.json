@@ -1,93 +1,14 @@
 {
     "schema_version":  1,
-    "generated_at":  "2026-12-23T09:31:05.4097044Z",
+    "generated_at":  "2026-12-23T09:38:44.8007002Z",
     "source":  "OpenBot list_agents snapshot + publishing host egress check",
     "agents":  [
-                   {
-                       "name":  "once test agent",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-22T16:30:13.8800000+00:00"
-                   },
-                   {
-                       "name":  "Telegram Orchestrator",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-22T12:38:58.2510000+00:00"
-                   },
-                   {
-                       "name":  "Hermes",
-                       "status":  "working",
-                       "last_activity_at":  "2026-12-23T09:30:43.4850000+00:00"
-                   },
-                   {
-                       "name":  "financial agent",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-23T08:29:33.6180000+00:00"
-                   },
-                   {
-                       "name":  "CTO - Software Engineer",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-18T07:33:32.5610000+00:00"
-                   },
-                   {
-                       "name":  "R\u0026D-agent",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-18T07:32:03.8220000+00:00"
-                   },
-                   {
-                       "name":  "quality-tester",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-18T07:33:43.1400000+00:00"
-                   },
-                   {
-                       "name":  "data-scientist",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-17T11:36:49.8550000+00:00"
-                   },
-                   {
-                       "name":  "devops-engineer",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-18T07:19:32.7930000+00:00"
-                   },
-                   {
-                       "name":  "frontend-developer",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-18T07:33:42.3340000+00:00"
-                   },
-                   {
-                       "name":  "backend-developer",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-18T07:20:27.2610000+00:00"
-                   },
-                   {
-                       "name":  "test-agent",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-17T11:33:57.1300000+00:00"
-                   },
-                   {
-                       "name":  "assistant 1",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-23T09:30:15.7180000+00:00"
-                   },
-                   {
-                       "name":  "tiny-agent",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-17T11:41:29.9180000+00:00"
-                   },
-                   {
-                       "name":  "Personal Organizer",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-17T10:07:03.1930000+00:00"
-                   },
-                   {
-                       "name":  "dseekv4.1-flash-agent",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-17T11:03:45.9330000+00:00"
-                   }
+
                ],
     "summary":  {
-                    "total":  16,
-                    "ready":  15,
-                    "working":  1,
+                    "total":  0,
+                    "ready":  0,
+                    "working":  0,
                     "other":  0
                 },
     "token_usage_today":  null,
