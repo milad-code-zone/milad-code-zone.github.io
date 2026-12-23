@@ -87,18 +87,22 @@
     var sourceRows = h && h.sources || {};
     var gs = sourceRows.gold && sourceRows.gold[0];
     var us = sourceRows.usd && sourceRows.usd[0];
-    var feedOk = !!(gs && gs.ok && us && us.ok);
+    var xs = sourceRows.xau && sourceRows.xau[0];
+    var cs = sourceRows.crypto && sourceRows.crypto[0];
+    var feedOk = !!(gs && gs.ok && us && us.ok && xs && xs.ok && cs && cs.ok);
     var workerState = stateFor(!!(h && h.ok && h.hasData && feedOk), workerAge, 30, 60);
     var words = stateWords(workerState);
     setState("workerDot", workerState, "", "");
     setText("workerState", words[0]);
     setText("workerAge", h ? t("آخرین دریافت: " + ageText(workerAge), "Last collection: " + ageText(workerAge)) : t("پاسخی از Worker دریافت نشد", "Worker did not respond"));
-    setText("workerLatency", feedOk ? t("هر دو منبع سالم", "both sources OK") : t("منبع ناموفق", "source issue"));
+    setText("workerLatency", feedOk ? t("همه منابع سالم", "all sources OK") : t("منبع ناموفق", "source issue"));
     pipeline("marketPipelineState", workerState, words[0], words[0]);
     setText("marketDetail", feedOk ? ((gs.name || "gold") + " · " + (us.name || "USD")) : t("وضعیت منبع قابل دریافت نیست", "Source status unavailable"));
     setText("marketPipelineTime", fmtTime(h && (h.lastUpdated || h.sources && h.sources.ts)));
     latency(gs && gs.ms, gs && gs.name, "goldMs", "goldBar", "goldSource");
     latency(us && us.ms, us && us.name, "usdMs", "usdBar", "usdSource");
+    latency(xs && xs.ms, xs && xs.name, "xauMs", "xauBar", "xauSource");
+    latency(cs && cs.ms, cs && cs.name, "cryptoMs", "cryptoBar", "cryptoSource");
 
     var pubAge = pub ? ageMinutes(pub.source_time) : null;
     var snapshotState = stateFor(!!pub, pubAge, 30, 60);

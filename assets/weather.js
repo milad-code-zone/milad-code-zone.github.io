@@ -54,7 +54,152 @@ function weatherEmoji(code, isDay) {
  * Waits ~800 ms between attempts. Total added delay is small so the UI does not hang.
  * Returns { success:true, current, hourly, daily } or { success:false, error }.
  */
+var PREPARED_WEATHER_API = "https://mcz-api.miladcodezone.workers.dev/api/weather";
+var PREPARED_WEATHER_STATIC = "/data/weather.json";
+var preparedWeatherPromise = null;
+
+function normalizeForecastData(data) {
+  var cur = data.current;
+  if (!cur || typeof cur.weather_code !== "number") {
+    throw new Error("Missing current conditions in the response");
+  }
+
+  var current = {
+    temperature: cur.temperature_2m,
+    feelsLike: cur.apparent_temperature,
+    humidity: cur.relative_humidity_2m,
+    windSpeed: cur.wind_speed_10m,
+    precipitation: cur.precipitation === undefined || cur.precipitation === null ? 0 : cur.precipitation,
+    weatherCode: cur.weather_code,
+    isDay: Number(cur.is_day) === 1,
+    description: weatherDesc(cur.weather_code),
+    emoji: weatherEmoji(cur.weather_code, cur.is_day),
+    time: cur.time
+  };
+
+  var h = data.hourly || {};
+  var hTime = h.time || [];
+  var hTemp = h.temperature_2m || [];
+  var hCode = h.weather_code || [];
+  var hPop = h.precipitation_probability || [];
+  var hDay = h.is_day || [];
+  var hCount = Math.min(hTime.length, hTemp.length, hCode.length, hPop.length, hDay.length);
+  var hourly = [];
+  for (var i = 0; i < hCount; i++) {
+    hourly.push({
+      time: hTime[i],
+      temperature: hTemp[i],
+      weatherCode: hCode[i],
+      isDay: Number(hDay[i]) === 1,
+      description: weatherDesc(hCode[i]),
+      emoji: weatherEmoji(hCode[i], hDay[i]),
+      precipitationProbability: hPop[i] === undefined || hPop[i] === null ? 0 : hPop[i]
+    });
+  }
+
+  var d = data.daily || {};
+  var dTime = d.time || [];
+  var dCode = d.weather_code || [];
+  var dMin = d.temperature_2m_min || [];
+  var dMax = d.temperature_2m_max || [];
+  var dPop = d.precipitation_probability_max || [];
+  var dSun = d.sunrise || [];
+  var dSunSet = d.sunset || [];
+  var dCount = Math.min(dTime.length, dCode.length, dMin.length, dMax.length, dPop.length, dSun.length, dSunSet.length);
+  var daily = [];
+  for (var j = 0; j < dCount; j++) {
+    daily.push({
+      day: dTime[j],
+      label: j === 0 ? "Today" : "",
+      minTemp: dMin[j],
+      maxTemp: dMax[j],
+      weatherCode: dCode[j],
+      description: weatherDesc(dCode[j]),
+      emoji: weatherEmoji(dCode[j], 1),
+      precipitationProbability: dPop[j] === undefined || dPop[j] === null ? 0 : dPop[j],
+      sunrise: dSun[j],
+      sunset: dSunSet[j]
+    });
+  }
+
+  return { success: true, current: current, hourly: hourly, daily: daily };
+}
+
+function fetchJsonWithTimeout(url, timeoutMs) {
+  return new Promise(function (resolve, reject) {
+    var done = false;
+    var timer = setTimeout(function () {
+      if (!done) { done = true; reject(new Error("timeout")); }
+    }, timeoutMs);
+    fetch(url, { cache: "no-store" }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (data) {
+      if (!done) { done = true; clearTimeout(timer); resolve(data); }
+    }).catch(function (e) {
+      if (!done) { done = true; clearTimeout(timer); reject(e); }
+    });
+  });
+}
+
+function preparedLooksFresh(data, isStatic) {
+  if (!data || !data.forecast || !data.forecast.current) return false;
+  if (!isStatic) return data.stale !== true;
+  var t = Date.parse(data.fetched_at || "");
+  return isFinite(t) && (Date.now() - t) <= 26 * 3600000;
+}
+
+function getPreparedWeather() {
+  if (!preparedWeatherPromise) {
+    preparedWeatherPromise = fetchJsonWithTimeout(PREPARED_WEATHER_API, 4500)
+      .then(function (data) { return preparedLooksFresh(data, false) ? data : null; })
+      .catch(function () { return null; })
+      .then(function (data) {
+        if (data) return data;
+        return fetchJsonWithTimeout(PREPARED_WEATHER_STATIC, 3500)
+          .then(function (file) { return preparedLooksFresh(file, true) ? file : null; })
+          .catch(function () { return null; });
+      })
+      .then(function (data) {
+        if (!data) preparedWeatherPromise = null;
+        return data;
+      });
+  }
+  return preparedWeatherPromise;
+}
+
+function weatherResultFromPrepared(prepared) {
+  if (!prepared || !prepared.forecast) return null;
+  try { return normalizeForecastData(prepared.forecast); } catch (e) { return null; }
+}
+
+function airQualityResultFromPrepared(prepared) {
+  var cur = prepared && prepared.air && prepared.air.current;
+  if (!cur || cur.us_aqi === undefined || cur.us_aqi === null) return null;
+  var aqi = Number(cur.us_aqi);
+  if (!isFinite(aqi)) return null;
+  return {
+    success: true,
+    aqi: aqi,
+    scale: "us",
+    category: aqiCategory(aqi),
+    pm25: Number(cur.pm2_5),
+    pm10: Number(cur.pm10),
+    time: cur.time || ""
+  };
+}
+
+/**
+ * Fetch current, hourly (5 days) and daily (5 days) weather for Tehran.
+ * First tries the prepared Worker snapshot, then the static published snapshot,
+ * then calls Open-Meteo directly as a fallback.
+ * Returns { success:true, current, hourly, daily } or { success:false, error }.
+ */
 async function getTehranWeather() {
+  var prepared = await getPreparedWeather();
+  var fromPrepared = weatherResultFromPrepared(prepared);
+  if (fromPrepared) return fromPrepared;
+
   var url = "https://api.open-meteo.com/v1/forecast"
     + "?latitude=" + TEHRAN_LAT + "&longitude=" + TEHRAN_LON
     + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m"
@@ -82,71 +227,7 @@ async function getTehranWeather() {
         throw new Error("Weather service returned " + status);
       }
       var data = await res.json();
-
-      var cur = data.current;
-      if (!cur || typeof cur.weather_code !== "number") {
-        throw new Error("Missing current conditions in the response");
-      }
-
-      var current = {
-        temperature: cur.temperature_2m,
-        feelsLike: cur.apparent_temperature,
-        humidity: cur.relative_humidity_2m,
-        windSpeed: cur.wind_speed_10m,
-        precipitation: cur.precipitation === undefined || cur.precipitation === null ? 0 : cur.precipitation,
-        weatherCode: cur.weather_code,
-        isDay: Number(cur.is_day) === 1,
-        description: weatherDesc(cur.weather_code),
-        emoji: weatherEmoji(cur.weather_code, cur.is_day),
-        time: cur.time
-      };
-
-      var h = data.hourly || {};
-      var hTime = h.time || [];
-      var hTemp = h.temperature_2m || [];
-      var hCode = h.weather_code || [];
-      var hPop = h.precipitation_probability || [];
-      var hDay = h.is_day || [];
-      var hCount = Math.min(hTime.length, hTemp.length, hCode.length, hPop.length, hDay.length);
-      var hourly = [];
-      for (var i = 0; i < hCount; i++) {
-        hourly.push({
-          time: hTime[i],
-          temperature: hTemp[i],
-          weatherCode: hCode[i],
-          isDay: Number(hDay[i]) === 1,
-          description: weatherDesc(hCode[i]),
-          emoji: weatherEmoji(hCode[i], hDay[i]),
-          precipitationProbability: hPop[i] === undefined || hPop[i] === null ? 0 : hPop[i]
-        });
-      }
-
-      var d = data.daily || {};
-      var dTime = d.time || [];
-      var dCode = d.weather_code || [];
-      var dMin = d.temperature_2m_min || [];
-      var dMax = d.temperature_2m_max || [];
-      var dPop = d.precipitation_probability_max || [];
-      var dSun = d.sunrise || [];  // sunrise/sunset ISO strings in Tehran wall-clock
-      var dSunSet = d.sunset || [];
-      var dCount = Math.min(dTime.length, dCode.length, dMin.length, dMax.length, dPop.length, dSun.length, dSunSet.length);
-      var daily = [];
-      for (var j = 0; j < dCount; j++) {
-        daily.push({
-          day: dTime[j],
-          label: j === 0 ? "Today" : "",
-          minTemp: dMin[j],
-          maxTemp: dMax[j],
-          weatherCode: dCode[j],
-          description: weatherDesc(dCode[j]),
-          emoji: weatherEmoji(dCode[j], 1),
-          precipitationProbability: dPop[j] === undefined || dPop[j] === null ? 0 : dPop[j],
-          sunrise: dSun[j],
-          sunset: dSunSet[j]
-        });
-      }
-
-      return { success: true, current: current, hourly: hourly, daily: daily };
+      return normalizeForecastData(data);
     } catch (e) {
       lastError = e;
       // if this is the last attempt, fall through to error return
@@ -180,6 +261,10 @@ function aqiCategory(aqi) {
  * Returns { success:true, aqi, scale:"us", category, pm25, pm10, time } or { success:false, error }.
  */
 async function getTehranAirQuality() {
+  var prepared = await getPreparedWeather();
+  var fromPreparedAir = airQualityResultFromPrepared(prepared);
+  if (fromPreparedAir) return fromPreparedAir;
+
   var url = "https://air-quality-api.open-meteo.com/v1/air-quality"
     + "?latitude=" + TEHRAN_LAT + "&longitude=" + TEHRAN_LON
     + "&current=us_aqi,pm2_5,pm10&timezone=Asia%2FTehran&_=" + Date.now();

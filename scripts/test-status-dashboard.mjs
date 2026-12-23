@@ -14,7 +14,8 @@ function harness({ responses = {}, fail = [] } = {}) {
     "housingDetail", "housingPipelineTime", "weatherDot", "weatherState", "weatherTime",
     "weatherPipelineState", "weatherDetail", "weatherPipelineTime", "viewerBrowser",
     "agentSummary", "agentSnapshotTime", "publisherIp", "agentRows", "goldMs", "goldBar",
-    "goldSource", "usdMs", "usdBar", "usdSource",
+    "goldSource", "usdMs", "usdBar", "usdSource", "xauMs", "xauBar", "xauSource",
+    "cryptoMs", "cryptoBar", "cryptoSource",
   ];
   const nodes = Object.fromEntries(ids.map((id) => [id, {
     id, textContent: "", className: id.endsWith("Dot") ? "sk-dot unknown" : "pipeline-state unknown",
@@ -56,11 +57,18 @@ const recent = new Date().toISOString();
 const healthyResponses = {
   health: {
     ok: true, hasData: true, lastUpdated: recent,
-    sources: { gold: [{ name: "goldprice.ir", ok: true, ms: 450 }], usd: [{ name: "tgju-usd", ok: true, ms: 800 }] },
+    sources: {
+      gold: [{ name: "goldprice.ir", ok: true, ms: 450 }],
+      usd: [{ name: "tgju-usd", ok: true, ms: 800 }],
+      xau: [{ name: "gold-api", ok: true, ms: 320 }],
+      crypto: [{ name: "coinbase", ok: true, ms: 40 }],
+    },
   },
   gold: {
     source_time: recent, generated_utc: recent, stale: false,
     sources: { gold: "goldprice.ir", usd: "tgju-usd" },
+    xau: { usd_per_oz: 3606.72, source: "gold-api", fetched_at: recent, stale: false },
+    crypto: { btc_usd: 47216.51, eth_usd: 1519.03, source: "coinbase", fetched_at: recent, stale: false },
   },
   reports: { updated: recent, reports: [{ date: "2026-12-22", url: "/financial/archive/report.html", title: "Housing" }] },
   weather: { current: { time: recent } },
@@ -77,6 +85,10 @@ test("healthy public endpoints render healthy status and source latency", async 
   assert.equal(h.nodes.workerState.textContent, "Healthy");
   assert.equal(h.nodes.goldMs.textContent, "450");
   assert.equal(h.nodes.usdSource.textContent, "tgju-usd");
+  assert.equal(h.nodes.xauMs.textContent, "320");
+  assert.equal(h.nodes.xauSource.textContent, "gold-api");
+  assert.equal(h.nodes.cryptoMs.textContent, "40");
+  assert.equal(h.nodes.cryptoSource.textContent, "coinbase");
   assert.equal(h.nodes.housingState.textContent, "Published");
   assert.equal(h.nodes.weatherState.textContent, "Healthy");
   assert.equal(h.nodes.viewerBrowser.textContent, "CHROME");
@@ -92,6 +104,16 @@ test("stale worker data is marked delayed", async () => {
   await h.refresh();
   assert.equal(h.nodes.workerDot.className, "sk-dot warn");
   assert.equal(h.nodes.workerState.textContent, "Delayed");
+});
+
+test("failing XAU or crypto source marks Worker as an issue", async () => {
+  const broken = structuredClone(healthyResponses);
+  broken.health.sources.xau = [{ name: "gold-api", ok: false, ms: 20 }, { name: "coingecko-xaut", ok: false, ms: 30 }];
+  const h = harness({ responses: broken });
+  await h.refresh();
+  assert.equal(h.nodes.workerDot.className, "sk-dot down");
+  assert.equal(h.nodes.workerLatency.textContent, "source issue");
+  assert.equal(h.nodes.snapshotDot.className, "sk-dot up");
 });
 
 test("failed endpoint is isolated and rendered as an issue", async () => {

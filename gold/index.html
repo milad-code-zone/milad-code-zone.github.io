@@ -184,6 +184,17 @@
       "منبع: " + srcG + " (طلای ۱۸ عیار) و " + srcU + " (دلار) · زمان آخرین خوانش: " + M.dateTime(data.source_time) + " · فایل داده: /data/gold.json",
       "Sources: " + srcG + " (18K gold) and " + srcU + " (USD) · Last reading: " + M.dateTime(data.source_time) + " · Data file: /data/gold.json"
     );
+    var nowMs = Date.now();
+    function extraPart(sec, value) {
+      if (!sec || typeof value !== "number" || !isFinite(value)) return "";
+      var t = Date.parse(sec.fetched_at || "");
+      var stale = sec.stale === true || !isFinite(t) || (nowMs - t) / 60000 > 60;
+      return " · " + M.t(sec.source || "", sec.source || "") + " $" + M.fmt(Math.round(value)) + (stale ? " (" + M.t("کهنه", "stale") + ")" : "");
+    }
+    var extra = "";
+    if (data.xau) extra += " · XAU" + extraPart(data.xau, data.xau.usd_per_oz);
+    if (data.crypto) extra += " · BTC" + extraPart(data.crypto, data.crypto.btc_usd) + " · ETH" + extraPart(data.crypto, data.crypto.eth_usd);
+    if (extra) $("goldFoot").textContent += extra;
 
     var rows = "";
     daily.slice().reverse().forEach(function (d) {

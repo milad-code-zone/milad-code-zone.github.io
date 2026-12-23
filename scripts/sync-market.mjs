@@ -21,7 +21,19 @@ const DAILY_DAYS = 30;
 
 const isGold = (n) => typeof n === "number" && isFinite(n) && n > 1_000_000 && n < 2_000_000_000;
 const isUsd = (n) => typeof n === "number" && isFinite(n) && n > 10_000 && n < 5_000_000;
+const isXau = (n) => typeof n === "number" && isFinite(n) && n > 500 && n < 20_000;
+const isBtc = (n) => typeof n === "number" && isFinite(n) && n > 100 && n < 1_000_000;
+const isEth = (n) => typeof n === "number" && isFinite(n) && n > 10 && n < 100_000;
 const round = (n, d) => Math.round(n * 10 ** d) / 10 ** d;
+
+// Carry the Worker's normalized XAU spot / BTC-ETH sections into the static
+// snapshot without ever relabeling stale values as fresh.
+function extraSection(sec, ok) {
+  if (!sec || !ok) return null;
+  const fetchedMs = Date.parse(sec.fetchedAt || "");
+  const ageMin = isFinite(fetchedMs) ? (Date.now() - fetchedMs) / 60000 : Infinity;
+  return { fetchedAt: sec.fetchedAt || null, stale: sec.stale === true || !(ageMin <= STALE_MIN) };
+}
 
 async function readJson(file, fallback) {
   try {
@@ -191,6 +203,8 @@ async function main() {
   });
   const cg = ch(latest.g, prev.g);
   const cu = ch(latest.u, prev.u);
+  const xauSec = extraSection(prices.xau, isXau(prices.xau && prices.xau.usdPerOz));
+  const cryptoSec = extraSection(prices.crypto, isBtc(prices.crypto && prices.crypto.btcUsd) && isEth(prices.crypto && prices.crypto.ethUsd));
 
   const out = {
     generated_utc: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
@@ -204,6 +218,8 @@ async function main() {
     },
     gold: { price: latest.g, prev: prev.g, change: cg.change, pct: cg.pct, kalay: 18 },
     usd: { price: latest.u, prev: prev.u, change: cu.change, pct: cu.pct },
+    xau: xauSec ? { usd_per_oz: prices.xau.usdPerOz, source: prices.xau.source || "gold-api", fetched_at: xauSec.fetchedAt, stale: xauSec.stale } : null,
+    crypto: cryptoSec ? { btc_usd: prices.crypto.btcUsd, eth_usd: prices.crypto.ethUsd, source: prices.crypto.source || "coinbase", fetched_at: cryptoSec.fetchedAt, stale: cryptoSec.stale } : null,
     series,
     daily,
   };
@@ -218,7 +234,7 @@ async function main() {
   await writeFile(HIST_FILE, JSON.stringify(histOut) + "\n", "utf8");
   await writeFile(GOLD_FILE, JSON.stringify(out, null, 2) + "\n", "utf8");
   console.log(
-    `gold=${latest.g} usd=${latest.u} points=${points.length} series=${series.length} days=${daily.length} age=${ageMin}min stale=${stale}`
+    `gold=${latest.g} usd=${latest.u} xau=${xauSec ? prices.xau.usdPerOz + (xauSec.stale ? "(stale)" : "") : "n/a"} btc=${cryptoSec ? prices.crypto.btcUsd + (cryptoSec.stale ? "(stale)" : "") : "n/a"} points=${points.length} series=${series.length} days=${daily.length} age=${ageMin}min stale=${stale}`
   );
 }
 

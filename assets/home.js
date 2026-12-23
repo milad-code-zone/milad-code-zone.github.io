@@ -14,11 +14,24 @@
     } catch (e) { el.textContent = ""; }
   }
 
+  function extraStale(sec) {
+    if (!sec) return true;
+    var t = Date.parse(sec.fetched_at || "");
+    return sec.stale === true || !isFinite(t) || (Date.now() - t) / 60000 > 60;
+  }
+
   function renderGold() {
     var g = cache.gold;
     if (!g) return;
     $("homeGold").textContent = M.fmt(g.gold.price);
     $("homeUsd").textContent = M.fmt(g.usd.price);
+    var xe = $("homeXau"), be = $("homeBtc");
+    if (xe) xe.textContent = g.xau && typeof g.xau.usd_per_oz === "number"
+      ? "$" + M.fmt(Math.round(g.xau.usd_per_oz)) + (extraStale(g.xau) ? " (" + M.t("کهنه", "stale") + ")" : "")
+      : "—";
+    if (be) be.textContent = g.crypto && typeof g.crypto.btc_usd === "number"
+      ? "$" + M.fmt(Math.round(g.crypto.btc_usd)) + (extraStale(g.crypto) ? " (" + M.t("کهنه", "stale") + ")" : "")
+      : "—";
     $("homeGoldDelta").innerHTML = M.deltaChip(g.gold.change, g.gold.pct);
     var vals = (g.series || []).slice(-48).map(function (p) { return p.g; });
     $("homeGoldSpark").innerHTML = M.sparkline(vals);

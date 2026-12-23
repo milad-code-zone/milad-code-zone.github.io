@@ -13,6 +13,7 @@ const required = [
   "assets/status.js",
   "assets/weather.js",
   "data/gold.json",
+  "data/weather.json",
   "data/openbot-runtime.json",
   "financial/reports.json",
   "status/index.html",
@@ -48,6 +49,13 @@ if (!Number.isFinite(Date.parse(gold.source_time)) || typeof gold.stale !== "boo
     !Number.isFinite(gold.usd?.price) || gold.usd.price <= 0 ||
     !gold.sources?.gold || !gold.sources?.usd) {
   throw new Error("Public market snapshot does not match the required schema");
+}
+const weather = JSON.parse(await readFile(path.join(ROOT, "data/weather.json"), "utf8"));
+if (!Number.isFinite(Date.parse(weather.fetched_at)) || typeof weather.stale !== "boolean" ||
+    typeof weather.forecast?.current?.temperature_2m !== "number" ||
+    typeof weather.air?.current?.us_aqi !== "number" ||
+    weather.source !== "open-meteo") {
+  throw new Error("Public weather snapshot does not match the required schema");
 }
 const reportIndex = JSON.parse(await readFile(path.join(ROOT, "financial/reports.json"), "utf8"));
 if (!Array.isArray(reportIndex.reports) ||
@@ -128,5 +136,5 @@ if (findings.length) {
   for (const finding of findings) console.error("- " + finding);
   process.exitCode = 1;
 } else {
-  console.log(`Public-site integrity audit passed: ${required.length} required files present; market/report/runtime data valid; status dashboard and clocks present; ${files.length} public text files scanned; no credential patterns found.`);
+  console.log(`Public-site integrity audit passed: ${required.length} required files present; market/weather/report/runtime data valid; status dashboard and clocks present; ${files.length} public text files scanned; no credential patterns found.`);
 }
