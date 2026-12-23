@@ -4,6 +4,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { fetchJsonWithRetry } from "./lib/fetch-retry.mjs";
 
 const API = process.env.MCZ_API || "https://mcz-api.miladcodezone.workers.dev";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -21,16 +22,11 @@ async function readJson(file) {
   }
 }
 
-async function fetchJson(url, timeoutMs = 25000) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, { signal: ctrl.signal, headers: { "cache-control": "no-cache", "user-agent": "mcz-site-sync/1.0" } });
-    if (!res.ok) throw new Error("http " + res.status);
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
+async function fetchJson(url) {
+  return fetchJsonWithRetry(url, {
+    headers: { "cache-control": "no-cache", "user-agent": "mcz-site-sync/1.0" },
+    onRetry: (attempt, total, e) => console.log(`weather fetch attempt ${attempt}/${total} failed (${e && e.message ? e.message : e}), retrying`),
+  });
 }
 
 function validWeather(w) {

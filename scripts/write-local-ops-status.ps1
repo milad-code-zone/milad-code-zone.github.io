@@ -3,10 +3,15 @@
 param(
   [Parameter(Mandatory = $true)]
   [string]$AgentsBase64,
-  [string]$OutputPath = (Join-Path $PSScriptRoot "..\data\openbot-runtime.json")
+  [string]$OutputPath
 )
 
 $ErrorActionPreference = "Stop"
+
+# $PSScriptRoot is empty inside param defaults when run via `powershell -File`
+# in Windows PowerShell 5.1, so resolve the default path in the script body.
+if (-not $OutputPath) { $OutputPath = Join-Path $PSScriptRoot "..\data\openbot-runtime.json" }
+if (-not $OutputPath) { throw "Could not resolve the snapshot output path." }
 
 try {
   $raw = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($AgentsBase64))

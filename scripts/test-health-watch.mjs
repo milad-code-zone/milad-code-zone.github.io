@@ -33,6 +33,7 @@ function healthy(overrides = {}) {
       gold: { price: 24985000 }, usd: { price: 289500 },
     },
     reports: { updated: hoursAgo(14), reports: [{ url: "/financial/archive/2026-12-22-tehran-house-price.html" }] },
+    runtime: { generated_at: hoursAgo(1), agents: [{ name: "Hermes", status: "ready" }], summary: { total: 1 } },
     live: { rootStatus: 200, statusStatus: 200 },
     ...overrides,
   };
@@ -119,4 +120,13 @@ test("missing or stale prepared weather is flagged", () => {
   assert.ok(missing.issues.some((i) => i.id === "weather-down"));
   const stale = evaluateHealth(healthy({ weather: { ...healthy().weather, stale: true, ageMinutes: 121 } }), NOW);
   assert.ok(stale.issues.some((i) => i.id === "weather-stale"));
+});
+
+test("missing, empty or stale Agent snapshot is flagged", () => {
+  const missing = evaluateHealth(healthy({ runtime: null }), NOW);
+  assert.ok(missing.issues.some((i) => i.id === "runtime-missing"));
+  const empty = evaluateHealth(healthy({ runtime: { generated_at: hoursAgo(1), agents: [], summary: { total: 0 } } }), NOW);
+  assert.ok(empty.issues.some((i) => i.id === "runtime-agents-empty"));
+  const stale = evaluateHealth(healthy({ runtime: { generated_at: hoursAgo(37), agents: [{ name: "Hermes", status: "ready" }] } }), NOW);
+  assert.ok(stale.issues.some((i) => i.id === "runtime-stale"));
 });

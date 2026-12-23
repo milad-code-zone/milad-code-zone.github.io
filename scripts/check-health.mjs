@@ -15,6 +15,7 @@ const THRESHOLDS = {
   publishedAgeHours: 26, // Daily publish at 13:00 Tehran; tolerate 26h before alerting
   housingAgeHours: 30,   // Housing routine at 10:00 Tehran; tolerate 30h before alerting
   weatherAgeMin: 120,    // Worker refreshes weather every 30 min; stale after 2h
+  runtimeAgeHours: 36,   // Local Agent snapshot is refreshed before each daily publish
 };
 
 const isNum = (n) => typeof n === "number" && Number.isFinite(n);
@@ -36,7 +37,7 @@ const round1 = (n) => Math.round(n * 10) / 10;
 export function evaluateHealth(inputs, nowMs = Date.now()) {
   const issues = [];
   const add = (id, detail) => issues.push({ id, detail });
-  const { workerHealth, prices, weather, published, reports, live } = inputs || {};
+  const { workerHealth, prices, weather, published, reports, runtime, live } = inputs || {};
 
   // 1. Worker health and collection freshness
   if (!workerHealth || workerHealth.ok !== true) {
@@ -124,6 +125,18 @@ export function evaluateHealth(inputs, nowMs = Date.now()) {
     }
   }
 
+  // 4b. Published local Agent snapshot (empty or stale means /status/ shows a broken table)
+  if (!runtime || typeof runtime !== "object" || runtime.__httpStatus || runtime.__error) {
+    add("runtime-missing", "Published data/openbot-runtime.json unavailable");
+  } else {
+    const agents = Array.isArray(runtime.agents) ? runtime.agents : [];
+    if (!agents.length) add("runtime-agents-empty", "Published openbot-runtime.json lists no agents");
+    const ageH = hoursSince(runtime.generated_at, nowMs);
+    if (ageH === null || ageH > THRESHOLDS.runtimeAgeHours) {
+      add("runtime-stale", `Agent snapshot age is ${ageH === null ? "unknown" : round1(ageH) + "h"} (limit ${THRESHOLDS.runtimeAgeHours}h)`);
+    }
+  }
+
   // 5. Live public pages reachable
   if (!live || live.rootStatus !== 200 || live.statusStatus !== 200) {
     add("live-site", `Live Pages check failed (home ${live ? live.rootStatus : "ERR"}, status ${live ? live.statusStatus : "ERR"})`);
@@ -160,12 +173,13 @@ async function fetchStatus(url) {
 }
 
 export async function runChecks() {
-  const [workerHealth, prices, weather, published, reports, rootStatus, statusStatus] = await Promise.all([
+  const [workerHealth, prices, weather, published, reports, runtime, rootStatus, statusStatus] = await Promise.all([
     fetchJson(WORKER + "/health"),
     fetchJson(WORKER + "/api/prices"),
     fetchJson(WORKER + "/api/weather"),
     fetchJson(SITE + "/data/gold.json"),
     fetchJson(SITE + "/financial/reports.json"),
+    fetchJson(SITE + "/data/openbot-runtime.json"),
     fetchStatus(SITE + "/"),
     fetchStatus(SITE + "/status/"),
   ]);
@@ -176,6 +190,7 @@ export async function runChecks() {
     weather: clean(weather),
     published: clean(published),
     reports: clean(reports),
+    runtime: clean(runtime),
     live: { rootStatus, statusStatus },
   });
 }
