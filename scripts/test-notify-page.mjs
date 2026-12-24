@@ -1,0 +1,131 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile, readdir } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+
+const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const API = "https://mcz-notify.miladcodezone.workers.dev/api/notify";
+const html = await readFile(new URL("../notify/index.html", import.meta.url), "utf8");
+const source = await readFile(new URL("../assets/notify.js", import.meta.url), "utf8");
+const css = await readFile(new URL("../assets/site.css", import.meta.url), "utf8");
+
+function loadNotify(lang) {
+  const window = {
+    MCZ: { state: { lang }, t: (fa, en) => (lang === "en" ? en : fa) },
+  };
+  const document = {
+    readyState: "loading",
+    addEventListener() {},
+    documentElement: { lang },
+    getElementById() { return null; },
+  };
+  vm.runInNewContext(source, { window, document, localStorage: { getItem: () => null }, console, Date, Math, isFinite, Number, String, Array, Object, JSON });
+  return window.MCZNotify;
+}
+
+test("notify page is a key-gated, bilingual, theme-aware manager that never embeds the key", () => {
+  assert.match(html, /<script src="\/assets\/notify\.js" defer><\/script>/);
+  assert.match(html, /id="notifyKeyInput"[^>]*type="password"/);
+  assert.match(html, /id="notifyGateForm"/);
+  assert.match(html, /data-lang="en"/);
+  assert.match(html, /data-theme-toggle/);
+  assert.match(html, /id="notifyGate"[^>]*class="card notify-gate"|class="card notify-gate"[^>]*id="notifyGate"/);
+  assert.match(html, /id="notifyApp"[^>]*hidden/);
+  for (const type of ["once", "daily", "weekly", "monthly", "interval"]) {
+    assert.match(html, new RegExp('value="' + type + '"'), "missing schedule type " + type);
+  }
+  assert.doesNotMatch(html, /[?&]key=(?!\w*\{)/, "no hard-coded key in the page");
+  assert.doesNotMatch(html, /Bearer\s+[A-Za-z0-9._~-]{20,}/, "no embedded bearer token");
+  assert.equal(/https?:\/\/[^/\s"'<>]+:[^/\s"'<>]*@/.test(html), false, "no credentials embedded in URLs");
+});
+
+test("notify client posts the management key to the Worker, keeps it locally, and never hard-codes a secret", () => {
+  assert.match(source, /var API = "https:\/\/mcz-notify\.miladcodezone\.workers\.dev\/api\/notify"/);
+  assert.match(source, /method: "POST"/);
+  assert.match(source, /headers\.authorization = "Bearer " \+ key/);
+  assert.match(source, /var STORE = "mcz-notify-key"/);
+  assert.match(source, /localStorage\.removeItem\(STORE\)/);
+  assert.doesNotMatch(source, /Bearer\s+[A-Za-z0-9._~-]{20,}/);
+  assert.doesNotMatch(source, /\b\d{8,11}:[A-Za-z0-9_-]{30,}\b/, "no bot token in the public script");
+  // The public page and script must never mention Telegram credentials.
+  assert.doesNotMatch(source, /TELEGRAM_BOT_TOKEN|TELEGRAM_CHAT_ID|NOTIFY_KEY/);
+  for (const sel of [".notify-gate", ".notify-grid", ".notify-item", ".notify-msg", ".notify-empty"]) {
+    assert.ok(css.includes(sel), "site.css is missing " + sel);
+  }
+});
+
+test("every public page links to /notify/ from its main navigation", async () => {
+  const pages = [];
+  async function walk(dir) {
+    for (const e of await readdir(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) {
+        if (["assets", "data", "scripts", ".git", ".github"].includes(e.name)) continue;
+        await walk(path.join(dir, e.name));
+      } else if (e.name === "index.html" && !path.relative(SITE, dir).startsWith("financial" + path.sep + "archive")) {
+        pages.push(path.join(dir, e.name));
+      }
+    }
+  }
+  await walk(SITE);
+  assert.ok(pages.length >= 8, "expected all public pages");
+  for (const page of pages) {
+    const text = await readFile(page, "utf8");
+    const rel = path.relative(SITE, page);
+    if (!/<nav[\s\S]*?<\/nav>/.test(text)) continue; // standalone report pages have no shared nav
+    const nav = /<nav[\s\S]*?<\/nav>/.exec(text)[0];
+    assert.match(nav, /href="\/notify\/"/, rel + " navigation does not link to /notify/");
+  }
+  for (const rel of ["index.html", "status/index.html", "research/index.html", "rahavard/index.html", "gold/index.html", "weather/index.html", "memo/index.html", "financial/index.html"]) {
+    const text = await readFile(path.join(SITE, rel), "utf8");
+    assert.match(text, /<nav[\s\S]*?href="\/notify\/"[\s\S]*?<\/nav>/, rel + " is missing the /notify/ nav link");
+  }
+});
+
+test("client helpers validate every schedule type before calling the Worker", () => {
+  const N = loadNotify("en");
+  assert.equal(N.apiUrl, API);
+  assert.equal(N.buildPayloadFromValues({ title: "  ", type: "daily", time: "09:00" }).error, "title_required");
+  assert.equal(N.buildPayloadFromValues({ title: "x", type: "daily", time: "09:07" }).ok, true, "time format is enforced server-side");
+  assert.equal(N.buildPayloadFromValues({ title: "x", type: "weekly", time: "09:00", days: [] }).error, "invalid_days");
+  assert.equal(N.buildPayloadFromValues({ title: "x", type: "monthly", time: "09:00", day: 32 }).error, "invalid_month_day");
+  assert.equal(N.buildPayloadFromValues({ title: "x", type: "interval", time: "09:00", everyDays: 0, startDate: "2026-12-24" }).error, "invalid_interval");
+  assert.equal(N.buildPayloadFromValues({ title: "x", type: "interval", time: "09:00", everyDays: 7, startDate: "" }).error, "invalid_start_date");
+  assert.equal(N.buildPayloadFromValues({ title: "x", type: "once", time: "09:00", date: "2026-13-40" }).error, "invalid_date");
+
+  const once = N.buildPayloadFromValues({ title: " قسط بانک ", body: " ۲ میلیون ", type: "once", time: "09:00", date: "2026-12-27", reminders: [3, 0, 99] });
+  assert.equal(once.ok, true);
+  assert.deepEqual(JSON.parse(JSON.stringify(once.item)), { title: "قسط بانک", body: "۲ میلیون", type: "once", time: "09:00", enabled: true, date: "2026-12-27", reminders: [3, 0] });
+  const defaultRem = N.buildPayloadFromValues({ title: "x", type: "once", time: "09:00", date: "2026-12-27", reminders: [] });
+  assert.deepEqual(JSON.parse(JSON.stringify(defaultRem.item.reminders)), [0]);
+
+  const weekly = N.buildPayloadFromValues({ title: "خرید", type: "weekly", time: "10:15", days: [6, 1, "bad"] });
+  assert.deepEqual(JSON.parse(JSON.stringify(weekly.item.days)), [6, 1]);
+  const monthly = N.buildPayloadFromValues({ title: "x", type: "monthly", time: "00:45", day: "31", enabled: false });
+  assert.deepEqual({ day: monthly.item.day, enabled: monthly.item.enabled }, { day: 31, enabled: false });
+  const interval = N.buildPayloadFromValues({ title: "x", type: "interval", time: "23:45", everyDays: "14", startDate: "2026-12-24" });
+  assert.deepEqual({ every: interval.item.everyDays, start: interval.item.startDate }, { every: 14, start: "2026-12-24" });
+});
+
+test("client helpers format Tehran times, schedules, dates and errors in both languages", () => {
+  const EN = loadNotify("en");
+  const FA = loadNotify("fa");
+  assert.equal(EN.formatTehran("2026-12-24T20:30:00Z"), "2026-12-25 00:00");
+  assert.equal(EN.formatTehran("2026-12-24T05:30:00Z"), "2026-12-24 09:00");
+  assert.equal(EN.formatTehran("bogus"), "");
+  assert.equal(EN.tehranToday(Date.parse("2026-12-24T20:30:00Z")), "2026-12-25");
+  assert.equal(FA.tehranToday(Date.parse("2026-12-24T20:30:00Z")), "2026-12-25");
+
+  assert.equal(EN.scheduleText({ type: "once", date: "2026-12-27", time: "09:00", reminders: [3, 0] }), "One time · 2026-12-27 · 09:00 · Reminders: 3 days before, same day");
+  assert.equal(EN.scheduleText({ type: "daily", time: "09:00" }), "Every day · 09:00");
+  assert.equal(EN.scheduleText({ type: "weekly", days: [6, 1], time: "10:00" }), "Weekly · Saturday, Monday · 10:00");
+  assert.equal(EN.scheduleText({ type: "monthly", day: 5, time: "10:00" }), "Monthly · 5 of month · 10:00");
+  assert.equal(EN.scheduleText({ type: "interval", everyDays: 7, startDate: "2026-12-01", time: "09:00" }), "Every 7 days · from 2026-12-01 · 09:00");
+  assert.equal(FA.scheduleText({ type: "weekly", days: [6], time: "10:00" }), "هفتگی · شنبه · 10:00");
+  assert.equal(FA.scheduleText({ type: "once", date: "2026-12-27", time: "09:00", reminders: [1, 0] }), "یک‌بار · 2026-12-27 · 09:00 · یادآوری: ۱ روز قبل، همان روز");
+
+  assert.equal(EN.errorText("unauthorized"), "The management key is not correct.");
+  assert.equal(FA.errorText("schedule_in_past"), "این زمان گذشته است؛ تاریخ یا ساعت بعدی را انتخاب کن.");
+  assert.equal(EN.errorText("some_new_code"), "Something went wrong; try again.");
+});

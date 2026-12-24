@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Telegram Reminders · Milad Code Zone">یادآورهای تلگرام · میلاد کد زون</title>
+<meta name="description" content="موتور یادآوری تلگرامی: قسط، خرید دوره‌ای دارایی و هر کار زمان‌بندی‌شده را یک‌بار تعریف کن تا Cloudflare Worker در زمان مقرر به تلگرام بفرستد.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("mcz-theme")==="dark"?"dark":"light",l=localStorage.getItem("mcz-lang")==="en"?"en":"fa";var r=document.documentElement;r.dataset.theme=t;r.lang=l;r.dir=l==="en"?"ltr":"rtl";}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/notify.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="/" aria-label="Milad Code Zone">
+      <span class="mark">M</span>
+      <span><span class="bname" data-en="Milad Code Zone">میلاد کد زون</span><small>MILAD CODE ZONE</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-5.5h4V21"/></svg><span data-en="Home">خانه</span></a>
+      <a href="/gold/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 8.6h4.8M9.6 11.6h4.8M12 8.6v7.2"/><path d="M9 15.6h6"/></svg><span data-en="Gold">طلا</span></a>
+      <a href="/weather/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="2.7"/><path d="M8 3.2v1.2M3.4 8.5h1.2M4.7 5.2l.9.9"/><path d="M9.5 19.5h8.2a3.3 3.3 0 0 0 .4-6.6 5 5 0 0 0-9.5-1.3 3.9 3.9 0 0 0 .9 7.9Z"/></svg><span data-en="Weather">هوا</span></a>
+      <a href="/financial/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></svg><span data-en="Reports">گزارش‌ها</span></a>
+      <a href="/status/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5c0 5.2-3.5 8.4-8 10-4.5-1.6-8-4.8-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg><span data-en="Status">وضعیت</span></a>
+      <a href="/memo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10.5L19 7v13.5H5z"/><path d="M15.5 3.5V7H19"/><path d="M8.5 11.5h7M8.5 15h5"/></svg><span data-en="Memo">یادداشت</span></a>
+      <a href="/research/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8.5 7.5h7M8.5 11h5"/></svg><span data-en="Research">پژوهش</span></a>
+      <a href="/notify/" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5"/><path d="M10.2 19.5a2 2 0 0 0 3.6 0"/></svg><span data-en="Reminders">یادآورها</span></a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="seg seg-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="fa" aria-pressed="true">FA</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="تغییر تم"></button>
+    </div>
+  </div>
+</header>
+
+<main class="container notify-main">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5"/><path d="M10.2 19.5a2 2 0 0 0 3.6 0"/></svg></span><span data-en="Personal reminders · Cloudflare Worker cron">یادآور شخصی · کرون Cloudflare Worker</span></div>
+      <h1 data-en="Telegram reminders">یادآورهای تلگرام</h1>
+      <p class="sub" data-en="Define a reminder once (an installment, a recurring asset purchase, any dated task) and the Cloudflare Worker sends it to your Telegram at the chosen Tehran time, even when your computer is off. Times are 15-minute slots because the Worker cron runs every 15 minutes.">یک یادآوری را یک‌بار تعریف کن (قسط، خرید دوره‌ای دارایی یا هر کار زمان‌دار) تا Cloudflare Worker در ساعت انتخابی به وقت تهران آن را به تلگرامت بفرستد، حتی وقتی کامپیوترت خاموش است. ساعت‌ها ۱۵ دقیقه‌ای هستند چون کرون Worker هر ۱۵ دقیقه اجرا می‌شود.</p>
+    </div>
+    <div class="head-side">
+      <span class="chip" id="notifyCountChip"><span class="dot"></span><span data-en="Loading…">در حال بارگذاری…</span></span>
+    </div>
+  </section>
+
+  <section class="card notify-gate" id="notifyGate">
+    <h2 data-en="Unlock with the management key">باز کردن با کلید مدیریت</h2>
+    <p class="hint" data-en="Reminders may contain private amounts and dates, so the list is protected by a management key. The key is checked by the Worker and kept only in this browser (if you leave the checkbox on).">یادآوری‌ها ممکن است مبلغ و تاریخ خصوصی داشته باشند؛ برای همین فهرست با کلید مدیریت محافظت می‌شود. کلید در Worker بررسی می‌شود و (اگر تیک بزنی) فقط در همین مرورگر ذخیره می‌شود.</p>
+    <form id="notifyGateForm" class="notify-form" novalidate>
+      <label for="notifyKeyInput" data-en="Management key">کلید مدیریت</label>
+      <div class="notify-row">
+        <input id="notifyKeyInput" type="password" autocomplete="off" spellcheck="false" maxlength="200" data-en-ph="Paste the reminders management key…" placeholder="کلید مدیریت یادآورها را اینجا بگذار…">
+        <button class="btn btn-primary" type="submit" id="notifyUnlockBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></svg><span data-en="Unlock">باز کردن</span></button>
+      </div>
+      <div class="notify-actions">
+        <label class="notify-check"><input type="checkbox" id="notifyRemember" checked> <span data-en="Remember the key in this browser only">ذخیره کلید فقط در همین مرورگر</span></label>
+      </div>
+      <p class="notify-status" id="notifyGateStatus" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <div id="notifyApp" hidden>
+    <div class="card notify-bar">
+      <div class="notify-bar-info">
+        <span class="chip" id="notifyTgChip"></span>
+        <span class="hint" id="notifyUpdated"></span>
+      </div>
+      <div class="notify-bar-actions">
+        <button class="btn btn-sm" type="button" id="notifyTestBtn"><span data-en="Send test message">ارسال پیام آزمایشی</span></button>
+        <button class="btn btn-sm" type="button" id="notifyRefreshBtn"><span data-en="Refresh">به‌روزرسانی</span></button>
+        <button class="btn btn-sm" type="button" id="notifyLockBtn"><span data-en="Forget key in this browser">فراموش کردن کلید</span></button>
+      </div>
+    </div>
+
+    <div class="notify-msg" id="notifyMessage" role="status" aria-live="polite" hidden></div>
+
+    <div class="notify-grid">
+      <section class="card notify-editor">
+        <h2 id="notifyFormTitle" data-en="New reminder">یادآوری جدید</h2>
+        <form id="notifyForm" class="notify-form" novalidate>
+          <label for="notifyTitle" data-en="Title">عنوان</label>
+          <input id="notifyTitle" type="text" maxlength="100" autocomplete="off" data-en-ph="e.g. Bank installment" placeholder="مثلاً قسط بانک">
+          <label for="notifyBody" data-en="Message text (optional)">متن پیام (اختیاری)</label>
+          <textarea id="notifyBody" rows="3" maxlength="800" data-en-ph="e.g. Pay 2,000,000 toman for the installment today." placeholder="مثلاً امروز مبلغ ۲ میلیون تومان قسط را پرداخت کن."></textarea>
+
+          <div class="notify-two">
+            <div>
+              <label for="notifyType" data-en="Schedule type">نوع زمان‌بندی</label>
+              <select id="notifyType">
+                <option value="once" data-en="One time (specific date)">یک‌بار (تاریخ مشخص)</option>
+                <option value="daily" data-en="Every day">هر روز</option>
+                <option value="weekly" data-en="Weekly (days of week)">هفتگی (روزهای هفته)</option>
+                <option value="monthly" data-en="Monthly (day of month)">ماهانه (روز ماه)</option>
+                <option value="interval" data-en="Every N days">هر چند روز یک‌بار</option>
+              </select>
+            </div>
+            <div>
+              <label for="notifyTime" data-en="Send time (Tehran)">ساعت ارسال (به وقت تهران)</label>
+              <select id="notifyTime"></select>
+            </div>
+          </div>
+
+          <div id="notifyOnceFields" class="notify-sub">
+            <div class="notify-two">
+              <div>
+                <label for="notifyDate" data-en="Date">تاریخ</label>
+                <input id="notifyDate" type="date">
+              </div>
+              <div>
+                <label data-en="Reminders before the due date">یادآوری قبل از موعد</label>
+                <div class="notify-days">
+                  <label class="notify-check"><input type="checkbox" id="notifyRemind0" checked> <span data-en="Same day">همان روز</span></label>
+                  <label class="notify-check"><input type="checkbox" id="notifyRemind1"> <span data-en="1 day before">۱ روز قبل</span></label>
+                  <label class="notify-check"><input type="checkbox" id="notifyRemind3"> <span data-en="3 days before">۳ روز قبل</span></label>
+                  <label class="notify-check"><input type="checkbox" id="notifyRemind7"> <span data-en="7 days before">۷ روز قبل</span></label>
+                </div>
+              </div>
+            </div>
+            <p class="hint" data-en="Each checked box sends a separate Telegram message at the chosen time on that day. For example: 3 days before and on the due date.">برای هر تیک، یک پیام جداگانه در ساعت انتخابی همان روز فرستاده می‌شود؛ مثلاً ۳ روز قبل و روز موعد.</p>
+          </div>
+
+          <div id="notifyWeeklyFields" class="notify-sub" hidden>
+            <label data-en="Days of the week">روزهای هفته</label>
+            <div class="notify-days">
+              <label class="notify-check"><input type="checkbox" id="notifyDay6"> <span data-en="Saturday">شنبه</span></label>
+              <label class="notify-check"><input type="checkbox" id="notifyDay0"> <span data-en="Sunday">یکشنبه</span></label>
+              <label class="notify-check"><input type="checkbox" id="notifyDay1"> <span data-en="Monday">دوشنبه</span></label>
+              <label class="notify-check"><input type="checkbox" id="notifyDay2"> <span data-en="Tuesday">سه‌شنبه</span></label>
+              <label class="notify-check"><input type="checkbox" id="notifyDay3"> <span data-en="Wednesday">چهارشنبه</span></label>
+              <label class="notify-check"><input type="checkbox" id="notifyDay4"> <span data-en="Thursday">پنجشنبه</span></label>
+              <label class="notify-check"><input type="checkbox" id="notifyDay5"> <span data-en="Friday">جمعه</span></label>
+            </div>
+          </div>
+
+          <div id="notifyMonthlyFields" class="notify-sub" hidden>
+            <label for="notifyMonthDay" data-en="Day of the month">روز ماه</label>
+            <select id="notifyMonthDay"></select>
+            <p class="hint" data-en="If a month is shorter than the chosen day (for example day 31 in February), the reminder is sent on the last day of that month.">اگر ماه کوتاه‌تر از روز انتخابی باشد (مثلاً روز ۳۱ در بهمن)، یادآوری در آخرین روز همان ماه فرستاده می‌شود.</p>
+          </div>
+
+          <div id="notifyIntervalFields" class="notify-sub" hidden>
+            <div class="notify-two">
+              <div>
+                <label for="notifyEveryDays" data-en="Every how many days">هر چند روز یک‌بار</label>
+                <input id="notifyEveryDays" type="number" min="1" max="365" step="1" value="7" inputmode="numeric">
+              </div>
+              <div>
+                <label for="notifyStartDate" data-en="Starting from">شروع از</label>
+                <input id="notifyStartDate" type="date">
+              </div>
+            </div>
+          </div>
+
+          <label class="notify-check notify-enable"><input type="checkbox" id="notifyEnabled" checked> <span data-en="Enabled">فعال باشد</span></label>
+          <div class="notify-actions">
+            <button class="btn btn-primary" type="submit" id="notifySaveBtn"><span data-en="Save reminder">ذخیره یادآوری</span></button>
+            <button class="btn" type="button" id="notifyCancelBtn" hidden><span data-en="Cancel">انصراف</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="notify-list-wrap">
+        <div class="notify-list-head">
+          <h2 data-en="My reminders">یادآوری‌های من</h2>
+        </div>
+        <div class="err-box notify-error" id="notifyError" role="alert">
+          <span id="notifyErrorText"></span>
+          <button class="btn btn-sm" type="button" id="notifyRetryBtn"><span data-en="Try again">تلاش دوباره</span></button>
+        </div>
+        <div id="notifyList" class="notify-list" aria-live="polite"></div>
+        <div class="card notify-empty" id="notifyEmpty" hidden>
+          <div class="notify-empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5"/><path d="M10.2 19.5a2 2 0 0 0 3.6 0"/></svg></div>
+          <h3 data-en="No reminders yet">هنوز یادآوری‌ای نداری</h3>
+          <p class="hint" data-en="Use the form to add the first one. A one-time reminder with “3 days before” and “same day” is a good start.">با فرم کنار، اولین یادآوری را اضافه کن. یک یادآوری یک‌باره با «۳ روز قبل» و «همان روز» شروع خوبی است.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card notify-notes">
+    <h2 data-en="How it works">روش کار</h2>
+    <ul>
+      <li data-en="Always on, without your PC: the mcz-api Cloudflare Worker checks due reminders on its 15-minute cron and sends them through the Telegram bot API. Your computer and OpenBot can be off.">همیشه روشن، بدون کامپیوترت: Worker کلادفلر mcz-api در کرون ۱۵ دقیقه‌ای یادآوری‌های رسیده را بررسی می‌کند و از طریق Telegram Bot API می‌فرستد. کامپیوتر و OpenBot می‌توانند خاموش باشند.</li>
+      <li data-en="Tehran time, 15-minute slots: all times are Asia/Tehran (UTC+03:30). Pick a slot such as 09:00 or 09:15; the Worker sends at that slot and does not send a reminder that is more than 20 minutes late.">وقت تهران، بازه‌های ۱۵ دقیقه‌ای: همه ساعت‌ها به وقت Asia/Tehran (UTC+03:30) هستند. ساعتی مثل ۰۹:۰۰ یا ۰۹:۱۵ انتخاب کن؛ Worker در همان بازه می‌فرستد و یادآوری‌ای را که بیش از ۲۰ دقیقه عقب افتاده باشد نمی‌فرستد.</li>
+      <li data-en="Retry: if Telegram rejects a message, it stays unsent and the next cron run (15 minutes later) retries it once. Sent reminders are recorded so the same occurrence never goes out twice.">تلاش دوباره: اگر تلگرام پیام را نپذیرد، پیام «فرستاده‌شده» ثبت نمی‌شود و اجرای بعدی کرون (۱۵ دقیقه بعد) یک‌بار دیگر تلاش می‌کند. یادآوری‌های فرستاده‌شده ثبت می‌شوند تا یک مورد دو بار ارسال نشود.</li>
+      <li data-en="Private and gated: reminder texts live in the Worker's KV store, not in the public site files, and every management action needs the key. Do not share the key or put passwords or card details in reminder texts.">خصوصی و کلیددار: متن یادآوری‌ها در KV مربوط به Worker نگه داشته می‌شود، نه در فایل‌های عمومی سایت، و هر عملیات مدیریتی کلید می‌خواهد. کلید را در اختیار کسی نگذار و رمز یا اطلاعات کارت را در متن یادآوری ننویس.</li>
+      <li data-en="One-time reminders reject dates and times that have already passed. Monthly reminders for days 29–31 fall back to the last day of shorter months.">یادآوری یک‌باره با تاریخ و ساعت گذشته پذیرفته نمی‌شود. یادآوری ماهانه برای روزهای ۲۹ تا ۳۱ در ماه‌های کوتاه‌تر روی آخرین روز ماه می‌نشیند.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year>2026</span> <span data-en="Milad Code Zone">میلاد کد زون</span></span>
+    <div class="fl">
+      <a href="/rahavard/"><span data-en="Rahavard gateway">دروازه رهاورد</span></a>
+      <a href="/" data-en="Home">خانه</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
