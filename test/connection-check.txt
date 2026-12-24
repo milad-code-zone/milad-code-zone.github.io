@@ -1,0 +1,4 @@
+OpenBot GitHub write test
+
+This harmless text file confirms that a repository update can be committed.
+It is not application code and does not change the website behavior.
