@@ -125,6 +125,13 @@
     weather: '<circle cx="8" cy="8.5" r="2.7"/><path d="M8 3.2v1.2M3.4 8.5h1.2M4.7 5.2l.9.9"/><path d="M9.5 19.5h8.2a3.3 3.3 0 0 0 .4-6.6 5 5 0 0 0-9.5-1.3 3.9 3.9 0 0 0 .9 7.9Z"/>',
     reports: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/>',
     memo: '<path d="M5 3.5h10.5L19 7v13.5H5z"/><path d="M15.5 3.5V7H19"/><path d="M8.5 11.5h7M8.5 15h5"/>',
+    status: '<path d="M12 3 20 6v5c0 5.2-3.5 8.4-8 10-4.5-1.6-8-4.8-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/>',
+    research: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8.5 7.5h7M8.5 11h5"/>',
+    bell: '<path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5"/><path d="M10.2 19.5a2 2 0 0 0 3.6 0"/>',
+    sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
+    grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
+    chevron: '<path d="m6 9 6 6 6-6"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
     sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>',
     moon: '<path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/>',
     refresh: '<path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.3L20 15.5"/><path d="M20 20v-4.5h-4.5"/>',
@@ -332,13 +339,236 @@
     return list.slice().sort(function (a, b) { return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.created || 0) - (a.created || 0); });
   }
 
-  /* ---------------- topbar behaviour ---------------- */
+  /* ---------------- shared navigation + topbar ----------------
+     One source of truth for the menu on every page. Each page keeps a small
+     static fallback inside <nav data-site-nav> for no-JS clients; this code
+     replaces it with grouped menus (desktop) and a full menu panel (mobile). */
+  var NAV = [
+    { href: "/", icon: "home", fa: "خانه", en: "Home" },
+    {
+      key: "market", icon: "sliders", fa: "بازار", en: "Market",
+      items: [
+        { href: "/gold/", icon: "gold", tint: "var(--t-gold)", fa: "طلا و دلار", en: "Gold & USD", descFa: "قیمت لحظه‌ای و نمودار روند", descEn: "Live prices and trend charts" },
+        { href: "/weather/", icon: "weather", tint: "var(--t-weather)", fa: "هوای تهران", en: "Tehran weather", descFa: "دمای فعلی، پیش‌بینی و کیفیت هوا", descEn: "Current conditions, forecast and air quality" },
+        { href: "/financial/", icon: "reports", tint: "var(--t-reports)", fa: "گزارش‌های مالی", en: "Financial reports", descFa: "تحلیل بازار مسکن و اقتصاد", descEn: "Housing market and economy analysis" }
+      ]
+    },
+    {
+      key: "system", icon: "status", fa: "سیستم", en: "System",
+      items: [
+        { href: "/status/", icon: "status", tint: "var(--ok)", fa: "وضعیت سیستم", en: "System status", descFa: "سلامت سرویس‌ها و تازگی داده‌ها", descEn: "Service health and data freshness" },
+        { href: "/rahavard/", icon: "globe", tint: "var(--t-research)", fa: "دروازه رهاورد", en: "Rahavard gateway", descFa: "دسترسی امن وقتی VPN محدود است", descEn: "Secure access when VPN is restricted" }
+      ]
+    },
+    {
+      key: "tools", icon: "grid", fa: "ابزارها", en: "Tools",
+      items: [
+        { href: "/memo/", icon: "memo", tint: "var(--t-memo)", fa: "یادداشت‌ها", en: "Notes", descFa: "یادداشت سریع و خصوصی", descEn: "Quick private notes" },
+        { href: "/research/", icon: "research", tint: "var(--t-research)", fa: "پژوهش", en: "Research", descFa: "آرشیو جست‌وجوپذیر تحلیل‌ها", descEn: "Searchable research archive" },
+        { href: "/notify/", icon: "bell", tint: "var(--t-notify)", fa: "یادآورهای تلگرام", en: "Telegram reminders", descFa: "یادآوری‌های زمان‌بندی‌شده", descEn: "Scheduled reminders via Telegram" }
+      ]
+    }
+  ];
+
+  function currentPath() {
+    var p = (location.pathname || "/").replace(/\/index\.html$/i, "/");
+    if (p.charAt(p.length - 1) !== "/" && p.indexOf(".") === -1) p += "/";
+    return p || "/";
+  }
+  function isActiveHref(href) {
+    var p = currentPath();
+    if (href === "/") return p === "/";
+    return p === href || p.indexOf(href) === 0;
+  }
+  function escAttr(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function closeGroup(group) {
+    if (!group) return;
+    group.classList.remove("open");
+    delete group.dataset.pinned;
+    var tr = group.querySelector(".nav-trigger");
+    if (tr) tr.setAttribute("aria-expanded", "false");
+  }
+  function closeAllGroups(except) {
+    document.querySelectorAll(".nav-group.open").forEach(function (g) { if (g !== except) closeGroup(g); });
+  }
+  function openGroup(group, pinned) {
+    if (!group) return;
+    closeAllGroups(group);
+    group.classList.add("open");
+    if (pinned) group.dataset.pinned = "1";
+    var tr = group.querySelector(".nav-trigger");
+    if (tr) tr.setAttribute("aria-expanded", "true");
+  }
+  function closeNavPanel() {
+    var panel = document.getElementById("siteNavPanel");
+    var btn = document.querySelector("[data-nav-toggle]");
+    if (panel) panel.hidden = true;
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  function renderSiteNav() {
+    var nav = document.querySelector("[data-site-nav]");
+    if (!nav) return;
+    var bar = nav.closest(".topbar") || document;
+    var tools = bar.querySelector(".topbar-tools");
+
+    var html = "";
+    NAV.forEach(function (entry) {
+      if (entry.href) {
+        var active = isActiveHref(entry.href);
+        html += '<a class="nav-link' + (active ? " active" : "") + '" href="' + entry.href + '"' + (active ? ' aria-current="page"' : "") + ">" +
+          icon(entry.icon, "nav-svg") + '<span data-en="' + escAttr(entry.en) + '">' + entry.fa + "</span></a>";
+        return;
+      }
+      var groupActive = entry.items.some(function (it) { return isActiveHref(it.href); });
+      var menuId = "nav-menu-" + entry.key;
+      html += '<div class="nav-group' + (groupActive ? " is-active" : "") + '" data-nav-group>' +
+        '<button type="button" class="nav-trigger" aria-expanded="false" aria-controls="' + menuId + '">' +
+        icon(entry.icon, "nav-svg") + '<span data-en="' + escAttr(entry.en) + '">' + entry.fa + "</span>" + icon("chevron", "nav-caret") + "</button>" +
+        '<div class="nav-menu" id="' + menuId + '">' +
+        entry.items.map(function (it) {
+          var act = isActiveHref(it.href);
+          return '<a class="nav-menu-item' + (act ? " active" : "") + '" href="' + it.href + '"' + (act ? ' aria-current="page"' : "") + ' style="--tint:' + it.tint + '">' +
+            '<span class="nav-menu-ico">' + icon(it.icon, "nav-svg") + "</span>" +
+            '<span class="nav-menu-text"><b data-en="' + escAttr(it.en) + '">' + it.fa + '</b><small data-en="' + escAttr(it.descEn) + '">' + it.descFa + "</small></span></a>";
+        }).join("") +
+        "</div></div>";
+    });
+    nav.innerHTML = html;
+
+    // Mobile menu panel (appended once inside the sticky header).
+    var panel = bar.querySelector(".nav-panel");
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.className = "nav-panel";
+      panel.id = "siteNavPanel";
+      panel.hidden = true;
+      bar.appendChild(panel);
+    }
+    var ph = '<div class="container nav-panel-inner">';
+    NAV.forEach(function (entry) {
+      if (entry.href) {
+        var act = isActiveHref(entry.href);
+        ph += '<a class="nav-panel-link' + (act ? " active" : "") + '" href="' + entry.href + '"' + (act ? ' aria-current="page"' : "") + ">" +
+          icon(entry.icon, "nav-svg") + '<span data-en="' + escAttr(entry.en) + '">' + entry.fa + "</span></a>";
+        return;
+      }
+      ph += '<div class="nav-panel-group"><div class="nav-panel-title">' + icon(entry.icon, "nav-svg") + '<span data-en="' + escAttr(entry.en) + '">' + entry.fa + "</span></div>" +
+        '<div class="nav-panel-grid">' +
+        entry.items.map(function (it) {
+          var a = isActiveHref(it.href);
+          return '<a class="nav-panel-item' + (a ? " active" : "") + '" href="' + it.href + '"' + (a ? ' aria-current="page"' : "") + ' style="--tint:' + it.tint + '">' +
+            '<span class="nav-menu-ico">' + icon(it.icon, "nav-svg") + '</span><span data-en="' + escAttr(it.en) + '">' + it.fa + "</span></a>";
+        }).join("") + "</div></div>";
+    });
+    ph += "</div>";
+    panel.innerHTML = ph;
+
+    // Mobile menu button.
+    if (tools && !tools.querySelector("[data-nav-toggle]")) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "iconbtn nav-toggle";
+      btn.setAttribute("data-nav-toggle", "");
+      btn.setAttribute("aria-controls", "siteNavPanel");
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-label", "باز کردن منو");
+      btn.setAttribute("data-en-aria", "Open menu");
+      btn.innerHTML = icon("menu");
+      tools.appendChild(btn);
+    }
+
+    // Open groups on hover (fine pointers) and via click/keyboard.
+    var hoverCapable = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    nav.querySelectorAll("[data-nav-group]").forEach(function (group) {
+      var timer = null;
+      var trigger = group.querySelector(".nav-trigger");
+      group.addEventListener("pointerenter", function () {
+        if (!hoverCapable || window.innerWidth <= 900) return;
+        clearTimeout(timer);
+        if (!group.classList.contains("open")) openGroup(group, false);
+      });
+      group.addEventListener("pointerleave", function () {
+        if (!hoverCapable) return;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          if (!group.dataset.pinned && !group.contains(document.activeElement)) closeGroup(group);
+        }, 160);
+      });
+      group.addEventListener("focusout", function (ev) {
+        if (!group.contains(ev.relatedTarget)) closeGroup(group);
+      });
+      if (trigger) {
+        trigger.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          if (group.classList.contains("open")) {
+            if (group.dataset.pinned) closeGroup(group);
+            else openGroup(group, true);
+          } else {
+            openGroup(group, true);
+          }
+        });
+        trigger.addEventListener("keydown", function (ev) {
+          if (ev.key === "ArrowDown") {
+            ev.preventDefault();
+            openGroup(group, true);
+            var first = group.querySelector(".nav-menu-item");
+            if (first) first.focus();
+          }
+        });
+      }
+    });
+  }
+
   function initTopbar() {
     var bar = document.querySelector(".topbar");
     if (!bar) return;
     var onScroll = function () { bar.classList.toggle("scrolled", window.scrollY > 6); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  // One set of delegated handlers for navigation (works after re-renders).
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("click", function (e) {
+      var toggle = e.target.closest && e.target.closest("[data-nav-toggle]");
+      if (toggle) {
+        var panel = document.getElementById("siteNavPanel");
+        if (!panel) return;
+        var willOpen = panel.hidden;
+        closeAllGroups();
+        panel.hidden = !willOpen;
+        toggle.setAttribute("aria-expanded", String(willOpen));
+        return;
+      }
+      var trigger = e.target.closest && e.target.closest(".nav-trigger");
+      if (trigger) return; // handled by the group listener
+      var inGroup = e.target.closest && e.target.closest(".nav-group");
+      if (!inGroup) closeAllGroups();
+      if (!e.target.closest || !e.target.closest(".topbar")) closeNavPanel();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      var openGroupEl = document.querySelector(".nav-group.open");
+      if (openGroupEl) {
+        var tr = openGroupEl.querySelector(".nav-trigger");
+        closeGroup(openGroupEl);
+        if (tr) tr.focus();
+        return;
+      }
+      var panel = document.getElementById("siteNavPanel");
+      if (panel && !panel.hidden) {
+        closeNavPanel();
+        var btn = document.querySelector("[data-nav-toggle]");
+        if (btn) btn.focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 900) closeNavPanel();
+    });
   }
 
   function initLiveClock() {
@@ -370,6 +600,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initTopbar();
+    renderSiteNav();
     initLiveClock();
     applyLang();
     var y = document.querySelector("[data-year]");
@@ -382,6 +613,6 @@
     icon: icon, wxIcon: wxIcon, wxLabel: wxLabel, aqiLabel: aqiLabel,
     sparkline: sparkline, deltaChip: deltaChip, LineChart: LineChart,
     getMemos: getMemos, setMemos: setMemos, sortedMemos: sortedMemos,
-    applyLang: applyLang, locale: locale
+    applyLang: applyLang, locale: locale, nav: NAV
   };
 })();

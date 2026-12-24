@@ -74,7 +74,8 @@
   }
 
   function addDaysYmd(ymd, delta) {
-    if (!validYmd(ymd)) return "";
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ""));
+    if (!m || !validYmd(ymd)) return "";
     var dt = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + delta));
     return dt.getUTCFullYear() + "-" + pad(dt.getUTCMonth() + 1) + "-" + pad(dt.getUTCDate());
   }
@@ -246,13 +247,17 @@
     renderBusy();
     return callApi({ action: "list" }, opts).then(function (data) {
       state.loading = false;
-      if (data) {
+      if (data && !data.failed) {
         if (els.gate) els.gate.hidden = true;
         if (els.app) els.app.hidden = false;
+        if (els.unlockBtn) els.unlockBtn.disabled = false;
+        if (els.gateStatus) els.gateStatus.textContent = "";
+        if (els.keyInput) els.keyInput.value = "";
         renderAll();
       } else {
         renderBusy();
       }
+      return data;
     });
   }
 
@@ -608,8 +613,15 @@
       else localStorage.removeItem(STORE);
     } catch (e) { /* storage unavailable: still works for this tab */ }
     if (els.gateStatus) els.gateStatus.textContent = t("در حال بررسی کلید…", "Checking the key…");
-    loadList().then(function () {
-      if (state.key && els.gate) els.gate.hidden = true;
+    if (els.unlockBtn) els.unlockBtn.disabled = true;
+    loadList().then(function (data) {
+      if (els.unlockBtn) els.unlockBtn.disabled = false;
+      if (data && !data.failed) return;
+      // Unauthorized is already shown by handleUnauthorized(); other failures
+      // (network, timeout, server config) must be visible on the gate itself.
+      if (state.key && els.gateStatus) {
+        els.gateStatus.textContent = errorText((data && data.error) || "unknown");
+      }
     });
   }
 
@@ -667,10 +679,16 @@
     });
 
     document.addEventListener("mcz:lang", function () {
+      if (!els.gate) return; // ignore the event fired before this script is initialised
       // site.js swaps static [data-en] nodes first; refresh everything dynamic.
       fillMonthDays();
+      if (!els.gate.hidden) {
+        // Still locked: only the status chip needs translating; never overwrite
+        // the gate's own error/checking message or pretend the list is loaded.
+        setChip(els.countChip, "", t("قفل است", "Locked"));
+        return;
+      }
       renderAll();
-      if (state.key && els.gateStatus && !els.gate.hidden) els.gateStatus.textContent = "";
     });
 
     var saved = "";
@@ -679,7 +697,11 @@
       state.key = saved;
       if (els.keyInput) els.keyInput.value = saved;
       if (els.gateStatus) els.gateStatus.textContent = t("در حال بررسی کلید ذخیره‌شده…", "Checking the saved key…");
-      loadList();
+      loadList().then(function (data) {
+        if (data && data.failed && state.key && els.gateStatus) {
+          els.gateStatus.textContent = errorText(data.error || "unknown");
+        }
+      });
     } else {
       showLocked("");
     }
@@ -689,6 +711,7 @@
     apiUrl: API,
     formatTehran: formatTehran,
     tehranToday: tehranToday,
+    addDaysYmd: addDaysYmd,
     scheduleText: scheduleText,
     buildPayloadFromValues: buildPayloadFromValues,
     errorText: errorText

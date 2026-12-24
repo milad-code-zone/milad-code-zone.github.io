@@ -26,6 +26,8 @@ function loadNotify(lang) {
 }
 
 test("notify page is a key-gated, bilingual, theme-aware manager that never embeds the key", () => {
+  assert.match(html, /<script src="\/assets\/site\.js" defer><\/script>/, "notify page must load the shared site script before notify.js");
+  assert.ok(html.indexOf('/assets/site.js') < html.indexOf('/assets/notify.js'), "site.js must run before notify.js");
   assert.match(html, /<script src="\/assets\/notify\.js" defer><\/script>/);
   assert.match(html, /id="notifyKeyInput"[^>]*type="password"/);
   assert.match(html, /id="notifyGateForm"/);
@@ -75,7 +77,12 @@ test("every public page links to /notify/ from its main navigation", async () =>
     const rel = path.relative(SITE, page);
     if (!/<nav[\s\S]*?<\/nav>/.test(text)) continue; // standalone report pages have no shared nav
     const nav = /<nav[\s\S]*?<\/nav>/.exec(text)[0];
+    assert.match(nav, /data-site-nav/, rel + " navigation is not managed by the shared site script");
+    assert.match(text, /<script src="\/assets\/site\.js"(?: defer)?><\/script>/, rel + " does not load the shared site script");
     assert.match(nav, /href="\/notify\/"/, rel + " navigation does not link to /notify/");
+    for (const href of ["/", "/gold/", "/weather/", "/financial/", "/status/", "/memo/", "/research/", "/notify/", "/rahavard/"]) {
+      assert.ok(nav.includes('href="' + href + '"'), rel + " navigation is missing " + href);
+    }
   }
   for (const rel of ["index.html", "status/index.html", "research/index.html", "rahavard/index.html", "gold/index.html", "weather/index.html", "memo/index.html", "financial/index.html"]) {
     const text = await readFile(path.join(SITE, rel), "utf8");
@@ -116,6 +123,10 @@ test("client helpers format Tehran times, schedules, dates and errors in both la
   assert.equal(EN.formatTehran("bogus"), "");
   assert.equal(EN.tehranToday(Date.parse("2026-12-24T20:30:00Z")), "2026-12-25");
   assert.equal(FA.tehranToday(Date.parse("2026-12-24T20:30:00Z")), "2026-12-25");
+  assert.equal(EN.addDaysYmd("2026-12-31", 1), "2027-01-01");
+  assert.equal(EN.addDaysYmd("2026-12-25", 7), "2027-01-01");
+  assert.equal(EN.addDaysYmd("2026-02-28", 1), "2026-03-01");
+  assert.equal(EN.addDaysYmd("bogus", 1), "");
 
   assert.equal(EN.scheduleText({ type: "once", date: "2026-12-27", time: "09:00", reminders: [3, 0] }), "One time · 2026-12-27 · 09:00 · Reminders: 3 days before, same day");
   assert.equal(EN.scheduleText({ type: "daily", time: "09:00" }), "Every day · 09:00");
