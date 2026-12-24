@@ -28,13 +28,26 @@ function healthy(overrides = {}) {
       forecast: { current: { temperature_2m: 4.9 } },
       air: { current: { us_aqi: 150 } },
     },
+    history: {
+      ok: true, days: 7, count: 2,
+      points: [{ t: hoursAgo(0.4), g: 24950000, u: 289500 }, { t: hoursAgo(0.1), g: 24950000, u: 289500 }],
+    },
+    publishedWeather: {
+      fetched_at: hoursAgo(14), stale: false, source: "open-meteo",
+      forecast: { current: { temperature_2m: 5.9 } },
+      air: { current: { us_aqi: 148 } },
+    },
     published: {
       generated_utc: hoursAgo(14), source_time: hoursAgo(14), stale: false,
       gold: { price: 24985000 }, usd: { price: 289500 },
     },
     reports: { updated: hoursAgo(14), reports: [{ url: "/financial/archive/2026-12-22-tehran-house-price.html" }] },
     runtime: { generated_at: hoursAgo(1), agents: [{ name: "Hermes", status: "ready" }], summary: { total: 1 } },
-    live: { rootStatus: 200, statusStatus: 200 },
+    live: {
+      rootStatus: 200, statusStatus: 200, weatherStatus: 200,
+      goldStatus: 200, financialStatus: 200, memoStatus: 200,
+      latestReportPath: "/financial/archive/2026-12-22-tehran-house-price.html", latestReportStatus: 200,
+    },
     ...overrides,
   };
 }
@@ -90,8 +103,48 @@ test("missing or old housing report index is flagged", () => {
 });
 
 test("live page failure is flagged", () => {
-  const r = evaluateHealth(healthy({ live: { rootStatus: 200, statusStatus: 503 } }), NOW);
+  const base = healthy().live;
+  const r = evaluateHealth(healthy({ live: { ...base, statusStatus: 503 } }), NOW);
   assert.ok(r.issues.some((i) => i.id === "live-site"));
+  const weather = evaluateHealth(healthy({ live: { ...base, weatherStatus: 404 } }), NOW);
+  assert.ok(weather.issues.some((i) => i.id === "live-site"));
+});
+
+test("gold, financial, memo and latest report pages are covered by live checks", () => {
+  const base = healthy().live;
+  for (const key of ["goldStatus", "financialStatus", "memoStatus", "latestReportStatus"]) {
+    const r = evaluateHealth(healthy({ live: { ...base, [key]: key === "latestReportStatus" ? 404 : 500 } }), NOW);
+    const issue = r.issues.find((i) => i.id === "live-site");
+    assert.ok(issue, `expected live-site issue for ${key}`);
+  }
+  const withLatestPath = evaluateHealth(healthy({ live: { ...base, latestReportPath: "/financial/tehran-house-price.html", latestReportStatus: 404 } }), NOW);
+  assert.ok(withLatestPath.issues.some((i) => i.id === "live-site" && i.detail.includes("/financial/tehran-house-price.html")));
+  const noReportPath = evaluateHealth(healthy({ live: { ...base, latestReportPath: null, latestReportStatus: null } }), NOW);
+  assert.equal(noReportPath.ok, true);
+});
+
+test("missing, empty or stale history is flagged", () => {
+  const base = healthy();
+  const missing = evaluateHealth(healthy({ history: null }), NOW);
+  assert.ok(missing.issues.some((i) => i.id === "history-down"));
+  const empty = evaluateHealth(healthy({ history: { ok: true, points: [] } }), NOW);
+  assert.ok(empty.issues.some((i) => i.id === "history-empty"));
+  const stale = evaluateHealth(healthy({ history: { ...base.history, points: [{ t: hoursAgo(2), g: 24950000, u: 289500 }] } }), NOW);
+  assert.ok(stale.issues.some((i) => i.id === "history-stale"));
+  const recent = evaluateHealth(healthy({ history: { ...base.history, points: [{ t: hoursAgo(2), g: 1, u: 1 }, { t: hoursAgo(0.5), g: 1, u: 1 }] } }), NOW);
+  assert.equal(recent.ok, true);
+});
+
+test("missing, stale or old published weather snapshot is flagged", () => {
+  const base = healthy();
+  const missing = evaluateHealth(healthy({ publishedWeather: null }), NOW);
+  assert.ok(missing.issues.some((i) => i.id === "published-weather-missing"));
+  const stale = evaluateHealth(healthy({ publishedWeather: { ...base.publishedWeather, stale: true } }), NOW);
+  assert.ok(stale.issues.some((i) => i.id === "published-weather-stale"));
+  const old = evaluateHealth(healthy({ publishedWeather: { ...base.publishedWeather, fetched_at: hoursAgo(27) } }), NOW);
+  assert.ok(old.issues.some((i) => i.id === "published-weather-age"));
+  const invalid = evaluateHealth(healthy({ publishedWeather: { fetched_at: hoursAgo(1), stale: false, forecast: { current: {} }, air: { current: {} } } }), NOW);
+  assert.ok(invalid.issues.some((i) => i.id === "published-weather-values"));
 });
 
 test("missing, invalid or stale XAU/crypto is flagged", () => {

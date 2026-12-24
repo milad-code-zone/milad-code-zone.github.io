@@ -1,6 +1,6 @@
 {
     "schema_version":  1,
-    "generated_at":  "2026-12-23T11:04:21.8613061Z",
+    "generated_at":  "2026-12-24T09:31:39.1059478Z",
     "source":  "OpenBot list_agents snapshot + publishing host egress check",
     "agents":  [
                    {
@@ -16,12 +16,12 @@
                    {
                        "name":  "Hermes",
                        "status":  "working",
-                       "last_activity_at":  "2026-12-23T11:03:50.2430000+00:00"
+                       "last_activity_at":  "2026-12-24T09:31:03.7600000+00:00"
                    },
                    {
                        "name":  "financial agent",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-23T08:29:33.6180000+00:00"
+                       "status":  "working",
+                       "last_activity_at":  "2026-12-24T09:31:01.7920000+00:00"
                    },
                    {
                        "name":  "CTO - Software Engineer",
@@ -65,8 +65,8 @@
                    },
                    {
                        "name":  "assistant 1",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-23T11:00:54.8580000+00:00"
+                       "status":  "working",
+                       "last_activity_at":  "2026-12-24T09:31:05.2190000+00:00"
                    },
                    {
                        "name":  "tiny-agent",
@@ -86,11 +86,11 @@
                ],
     "summary":  {
                     "total":  16,
-                    "ready":  15,
-                    "working":  1,
+                    "ready":  13,
+                    "working":  3,
                     "other":  0
                 },
     "token_usage_today":  null,
     "token_usage_note":  "No verified OpenBot daily token counter is exposed to this local publisher.",
-    "publisher_host_public_ip":  "164.92.179.127"
+    "publisher_host_public_ip":  "193.187.150.69"
 }

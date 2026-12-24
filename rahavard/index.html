@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Rahavard Gateway · Milad Code Zone">دروازه رهاورد · میلاد کد زون</title>
+<meta name="description" content="دروازه دسترسی به rahavard365.com از طریق یک Cloudflare Worker واسط؛ برای وقتی که VPN شرکت جلوی دسترسی مستقیم را گرفته است.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("mcz-theme")==="dark"?"dark":"light",l=localStorage.getItem("mcz-lang")==="en"?"en":"fa";var r=document.documentElement;r.dataset.theme=t;r.lang=l;r.dir=l==="en"?"ltr":"rtl";}catch(e){}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/rahavard.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="/" aria-label="Milad Code Zone">
+      <span class="mark">M</span>
+      <span><span class="bname" data-en="Milad Code Zone">میلاد کد زون</span><small>MILAD CODE ZONE</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-5.5h4V21"/></svg><span data-en="Home">خانه</span></a>
+      <a href="/gold/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 8.6h4.8M9.6 11.6h4.8M12 8.6v7.2"/><path d="M9 15.6h6"/></svg><span data-en="Gold">طلا</span></a>
+      <a href="/weather/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="2.7"/><path d="M8 3.2v1.2M3.4 8.5h1.2M4.7 5.2l.9.9"/><path d="M9.5 19.5h8.2a3.3 3.3 0 0 0 .4-6.6 5 5 0 0 0-9.5-1.3 3.9 3.9 0 0 0 .9 7.9Z"/></svg><span data-en="Weather">هوا</span></a>
+      <a href="/financial/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></svg><span data-en="Reports">گزارش‌ها</span></a>
+      <a href="/memo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h10.5L19 7v13.5H5z"/><path d="M15.5 3.5V7H19"/><path d="M8.5 11.5h7M8.5 15h5"/></svg><span data-en="Memo">یادداشت</span></a>
+      <a href="/research/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8.5 7.5h7M8.5 11h5"/></svg><span data-en="Research">پژوهش</span></a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="seg seg-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="fa" aria-pressed="true">FA</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="تغییر تم"></button>
+    </div>
+  </div>
+</header>
+
+<main class="container rahavard-main">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6.5v5.2c0 4.6 3.2 7.6 8 9.3 4.8-1.7 8-4.7 8-9.3V6.5z"/><path d="M9.5 12.2 11.3 14l3.6-4"/></svg></span><span data-en="Personal gateway · Cloudflare Worker">دروازه شخصی · Cloudflare Worker</span></div>
+      <h1 data-en="Rahavard gateway">دروازه رهاورد</h1>
+      <p class="sub" data-en="Opens rahavard365.com through a reverse-proxy Worker on its own address, so you can sign in with your own account from a connection where direct access is blocked. Enter the access key once; this browser remembers it for next time.">رهاورد را از طریق یک Worker واسط روی آدرس مستقل خودش باز می‌کند تا وقتی دسترسی مستقیم مسدود است بتوانی با حساب خودت وارد شوی. کلید دسترسی را یک‌بار وارد کن؛ همین مرورگر برای بارهای بعد به خاطر می‌سپارد.</p>
+    </div>
+  </section>
+
+  <section class="card rahavard-card">
+    <form id="rahavardForm" class="rahavard-form" method="GET" action="https://mcz-rahavard.miladcodezone.workers.dev/" target="_blank" rel="noopener" novalidate>
+      <label for="rahavardKey" data-en="Access key">کلید دسترسی</label>
+      <div class="rahavard-row">
+        <input id="rahavardKey" name="key" type="password" autocomplete="off" spellcheck="false" maxlength="200" data-en-ph="Paste the gateway access key…" placeholder="کلید دسترسی دروازه را اینجا بگذار…">
+        <button class="btn btn-primary" type="submit" id="rahavardOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M10 6H5.5A1.5 1.5 0 0 0 4 7.5v11A1.5 1.5 0 0 0 5.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg><span data-en="Open Rahavard">باز کردن رهاورد</span></button>
+      </div>
+      <div class="rahavard-actions">
+        <label class="rahavard-check"><input type="checkbox" id="rahavardRemember" checked> <span data-en="Remember the key in this browser only">ذخیره کلید فقط در همین مرورگر</span></label>
+        <button class="btn btn-sm" type="button" id="rahavardForget" hidden><span data-en="Forget saved key">فراموش کردن کلید ذخیره‌شده</span></button>
+      </div>
+      <p class="rahavard-status" id="rahavardStatus" role="status" aria-live="polite"></p>
+    </form>
+    <div class="rahavard-alt">
+      <a href="https://mcz-rahavard.miladcodezone.workers.dev/" target="_blank" rel="noopener"><span data-en="Open the gateway page without a key (enter it there)">باز کردن صفحه دروازه بدون کلید (آن‌جا واردش کن)</span></a>
+    </div>
+  </section>
+
+  <section class="card rahavard-notes">
+    <h2 data-en="Read this first">قبل از استفاده بخوان</h2>
+    <ul>
+      <li data-en="How it works: /rahavard/ only opens the gateway. The gateway is a Cloudflare Worker that forwards requests to rahavard365.com and keeps the login cookies on its own address. It is separate from the main mcz-api Worker.">روش کار: صفحه /rahavard/ فقط دروازه را باز می‌کند. خود دروازه یک Cloudflare Worker است که درخواست‌ها را به rahavard365.com می‌فرستد و کوکی‌های ورود را روی آدرس خودش نگه می‌دارد. این Worker جدای از mcz-api است.</li>
+      <li data-en="Origin country: traffic leaves from Cloudflare's network, not from Iran. Rahavard's own IP check through this gateway reports is_domestic_ip: false (a Cloudflare address), so this is not an Iran-origin connection. It is only useful if your VPN's country is what gets blocked.">کشور مبدأ: ترافیک از شبکه Cloudflare خارج می‌شود، نه از ایران. بررسی IP خود رهاورد از پشت این دروازه is_domestic_ip: false (یک آدرس Cloudflare) نشان می‌دهد؛ پس این اتصال ایرانی نیست. فقط وقتی به کار می‌آید که کشور VPN تو عامل مسدودسازی باشد.</li>
+      <li data-en="Privacy and rules: your login details and session pass through the Worker, and the access key travels once in the address bar (then only an HttpOnly cookie is used). Bypassing a company network policy or a site's terms is your own responsibility.">حریم خصوصی و قوانین: اطلاعات ورود و نشست تو از این Worker عبور می‌کند و کلید دسترسی یک‌بار در نوار آدرس می‌آید (بعد از آن فقط یک کوکی HttpOnly استفاده می‌شود). دور زدن سیاست شبکه شرکت یا قوانین سایت بر عهده خودت است.</li>
+      <li data-en="Not tested with a real account: the gateway's reachability (home page, assets, ip-check, login endpoint and WebSocket handshake) is verified, but an actual login has not been performed by the maintainer. If the site still blocks the Cloudflare IP, the gateway cannot fix that.">با حساب واقعی آزمایش نشده: دسترسی دروازه (صفحه اصلی، دارایی‌ها، ip-check، مسیر ورود و دست‌دادن WebSocket) بررسی شده، ولی ورود واقعی توسط نگه‌دارنده انجام نشده است. اگر سایت همچنان IP کلادفلر را مسدود کند، این دروازه کاری نمی‌تواند بکند.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year>2026</span> <span data-en="Milad Code Zone">میلاد کد زون</span></span>
+    <div class="fl">
+      <a href="/" data-en="Home">خانه</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

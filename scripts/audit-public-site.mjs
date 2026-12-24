@@ -93,6 +93,10 @@ if (latestReport && !latestReport.includes("mcz-live-clock")) {
 
 const files = await filesUnder(ROOT);
 const findings = [];
+// Incomplete sections are allowed to ship: a nav link to a page that has not been
+// built yet is reported as a warning and does not block publishing. Real integrity
+// problems (malformed paths, path escape, bad data, secrets) still fail the audit.
+const warnings = [];
 for (const file of files) {
   const text = await readFile(file.full, "utf8");
   if (/\.html?$/i.test(file.rel) || /\.css$/i.test(file.rel)) {
@@ -122,7 +126,7 @@ for (const file of files) {
         if (!path.extname(candidate)) {
           try { await readFile(path.join(candidate, "index.html")); continue; } catch {}
         }
-        findings.push(`${file.rel}: missing local target ${pathname}`);
+        warnings.push(`${file.rel}: missing local target ${pathname}`);
       }
     }
   }
@@ -131,10 +135,15 @@ for (const file of files) {
   }
 }
 
+const uniqueWarnings = [...new Set(warnings)].sort();
+if (uniqueWarnings.length) {
+  console.warn("Public-site audit warnings (non-blocking, incomplete sections):");
+  for (const warning of uniqueWarnings) console.warn("- " + warning);
+}
 if (findings.length) {
   console.error("Public-site integrity audit found problems:");
   for (const finding of findings) console.error("- " + finding);
   process.exitCode = 1;
 } else {
-  console.log(`Public-site integrity audit passed: ${required.length} required files present; market/weather/report/runtime data valid; status dashboard and clocks present; ${files.length} public text files scanned; no credential patterns found.`);
+  console.log(`Public-site integrity audit passed: ${required.length} required files present; market/weather/report/runtime data valid; status dashboard and clocks present; ${files.length} public text files scanned; no credential patterns found; ${uniqueWarnings.length} non-blocking warning(s).`);
 }

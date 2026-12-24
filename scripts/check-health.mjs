@@ -1,6 +1,6 @@
 // check-health.mjs - read-only health watch for the personal site data pipeline.
-// It only GETs public read-only endpoints (Worker /health, /api/prices, published JSON,
-// and two live pages). It never calls /api/refresh, runs collectors, or publishes.
+// It only GETs public read-only endpoints (Worker /health, /api/prices, /api/history,
+// published JSON, and every public page plus the latest housing report). It never calls /api/refresh, runs collectors, or publishes.
 //
 // Exit code 0 = all checks healthy. Exit code 1 = one or more issues found.
 // Usage: node check-health.mjs [--json]
@@ -15,6 +15,8 @@ const THRESHOLDS = {
   publishedAgeHours: 26, // Daily publish at 13:00 Tehran; tolerate 26h before alerting
   housingAgeHours: 30,   // Housing routine at 10:00 Tehran; tolerate 30h before alerting
   weatherAgeMin: 120,    // Worker refreshes weather every 30 min; stale after 2h
+  historyAgeMin: 90,     // History gets a point every 15 min; latest point stale after 90 min
+  publishedWeatherAgeHours: 26, // Site uses static weather.json fallback up to 26h
   runtimeAgeHours: 36,   // Local Agent snapshot is refreshed before each daily publish
 };
 
@@ -37,7 +39,7 @@ const round1 = (n) => Math.round(n * 10) / 10;
 export function evaluateHealth(inputs, nowMs = Date.now()) {
   const issues = [];
   const add = (id, detail) => issues.push({ id, detail });
-  const { workerHealth, prices, weather, published, reports, runtime, live } = inputs || {};
+  const { workerHealth, prices, weather, history, publishedWeather, published, reports, runtime, live } = inputs || {};
 
   // 1. Worker health and collection freshness
   if (!workerHealth || workerHealth.ok !== true) {
@@ -99,6 +101,42 @@ export function evaluateHealth(inputs, nowMs = Date.now()) {
     }
   }
 
+  // 2d. Public history API (feeds the gold page chart and sync-market history sync)
+  if (!history || history.ok !== true) {
+    add("history-down", "Worker /api/history did not return ok=true");
+  } else {
+    const pts = Array.isArray(history.points) ? history.points : [];
+    if (!pts.length) {
+      add("history-empty", "Worker /api/history returned no points");
+    } else {
+      let latest = null;
+      for (const p of pts) {
+        const t = p && typeof p.t === "string" ? Date.parse(p.t) : NaN;
+        if (Number.isFinite(t) && (latest === null || t > latest)) latest = t;
+      }
+      const ageMin = latest === null ? null : Math.max(0, (nowMs - latest) / 60000);
+      if (ageMin === null || ageMin > THRESHOLDS.historyAgeMin) {
+        add("history-stale", `Worker history latest point age is ${ageMin === null ? "unknown" : round1(ageMin) + " min"} (limit ${THRESHOLDS.historyAgeMin} min)`);
+      }
+    }
+  }
+
+  // 2c. Published static weather snapshot (visitor fallback when the Worker is unreachable)
+  if (!publishedWeather || typeof publishedWeather !== "object" || publishedWeather.__httpStatus || publishedWeather.__error) {
+    add("published-weather-missing", "Published data/weather.json unavailable");
+  } else {
+    const ageH = hoursSince(publishedWeather.fetched_at, nowMs);
+    if (publishedWeather.stale === true) add("published-weather-stale", "Published weather.json marks data stale");
+    if (ageH === null || ageH > THRESHOLDS.publishedWeatherAgeHours) {
+      add("published-weather-age", `Published weather snapshot age is ${ageH === null ? "unknown" : round1(ageH) + "h"} (limit ${THRESHOLDS.publishedWeatherAgeHours}h)`);
+    }
+    const fc = publishedWeather.forecast && publishedWeather.forecast.current;
+    const air = publishedWeather.air && publishedWeather.air.current;
+    if (!fc || !isNum(fc.temperature_2m) || !air || air.us_aqi === undefined || air.us_aqi === null) {
+      add("published-weather-values", "Published weather.json lacks current temperature or air quality");
+    }
+  }
+
   // 3. Published static market snapshot freshness (daily publisher must keep it under limit)
   if (!published || typeof published !== "object") {
     add("published-missing", "Published data/gold.json unavailable");
@@ -137,9 +175,24 @@ export function evaluateHealth(inputs, nowMs = Date.now()) {
     }
   }
 
-  // 5. Live public pages reachable
-  if (!live || live.rootStatus !== 200 || live.statusStatus !== 200) {
-    add("live-site", `Live Pages check failed (home ${live ? live.rootStatus : "ERR"}, status ${live ? live.statusStatus : "ERR"})`);
+  // 5. Every live public page, plus the latest housing report linked by reports.json
+  const livePages = [
+    ["rootStatus", "home", "/"],
+    ["statusStatus", "status", "/status/"],
+    ["weatherStatus", "weather", "/weather/"],
+    ["goldStatus", "gold", "/gold/"],
+    ["financialStatus", "financial", "/financial/"],
+    ["memoStatus", "memo", "/memo/"],
+  ];
+  const failedLive = live ? livePages.filter(([key]) => live[key] !== 200) : [];
+  if (live && live.latestReportPath && live.latestReportStatus !== 200) {
+    failedLive.push(["latestReportStatus", "latest report", live.latestReportPath]);
+  }
+  if (!live || failedLive.length) {
+    const detail = live
+      ? failedLive.map(([key, label, path]) => `${label} ${path} (${live[key] ?? "ERR"})`).join(", ")
+      : "no live page results";
+    add("live-site", `Live Pages check failed: ${detail}`);
   }
 
   return { ok: issues.length === 0, checkedAt: new Date(nowMs).toISOString(), issues };
@@ -172,26 +225,48 @@ async function fetchStatus(url) {
   }
 }
 
+function latestReportPathFrom(reports) {
+  const url = reports && Array.isArray(reports.reports) && reports.reports[0] && reports.reports[0].url;
+  if (typeof url !== "string" || url.length > 300 || !url.startsWith("/financial/")) return null;
+  if (/[\\?#\s]/.test(url) || url.split("/").includes("..")) return null;
+  return url;
+}
+
 export async function runChecks() {
-  const [workerHealth, prices, weather, published, reports, runtime, rootStatus, statusStatus] = await Promise.all([
+  const reportsPromise = fetchJson(SITE + "/financial/reports.json");
+  const [workerHealth, prices, weather, history, publishedWeather, published, runtime, rootStatus, statusStatus, weatherStatus, goldStatus, financialStatus, memoStatus] = await Promise.all([
     fetchJson(WORKER + "/health"),
     fetchJson(WORKER + "/api/prices"),
     fetchJson(WORKER + "/api/weather"),
+    fetchJson(WORKER + "/api/history?days=7"),
+    fetchJson(SITE + "/data/weather.json"),
     fetchJson(SITE + "/data/gold.json"),
-    fetchJson(SITE + "/financial/reports.json"),
     fetchJson(SITE + "/data/openbot-runtime.json"),
     fetchStatus(SITE + "/"),
     fetchStatus(SITE + "/status/"),
+    fetchStatus(SITE + "/weather/"),
+    fetchStatus(SITE + "/gold/"),
+    fetchStatus(SITE + "/financial/"),
+    fetchStatus(SITE + "/memo/"),
   ]);
+  const reports = await reportsPromise;
   const clean = (v) => (v && !v.__error && !v.__httpStatus ? v : null);
+  const cleanReports = clean(reports);
+  const latestReportPath = latestReportPathFrom(cleanReports);
+  const latestReportStatus = latestReportPath ? await fetchStatus(SITE + latestReportPath) : null;
   return evaluateHealth({
     workerHealth: clean(workerHealth),
     prices: clean(prices),
     weather: clean(weather),
+    history: clean(history),
+    publishedWeather: clean(publishedWeather),
     published: clean(published),
-    reports: clean(reports),
+    reports: cleanReports,
     runtime: clean(runtime),
-    live: { rootStatus, statusStatus },
+    live: {
+      rootStatus, statusStatus, weatherStatus, goldStatus, financialStatus, memoStatus,
+      latestReportPath, latestReportStatus,
+    },
   });
 }
 
@@ -200,7 +275,7 @@ async function main() {
   if (process.argv.includes("--json")) {
     console.log(JSON.stringify(result, null, 2));
   } else if (result.ok) {
-    console.log("HEALTHY: Worker, market snapshot, housing report and live pages are all current.");
+    console.log("HEALTHY: Worker, market, weather, housing and all public pages are current.");
   } else {
     console.log(`ISSUES FOUND (${result.issues.length}):`);
     for (const issue of result.issues) console.log(`- [${issue.id}] ${issue.detail}`);
