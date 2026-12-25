@@ -28,7 +28,8 @@ function loadNotify(lang) {
 test("notify page is a key-gated, bilingual, theme-aware manager that never embeds the key", () => {
   assert.match(html, /<script src="\/assets\/site\.js" defer><\/script>/, "notify page must load the shared site script before notify.js");
   assert.ok(html.indexOf('/assets/site.js') < html.indexOf('/assets/notify.js'), "site.js must run before notify.js");
-  assert.match(html, /<script src="\/assets\/notify\.js" defer><\/script>/);
+  assert.match(html, /<script src="\/assets\/notify\.js\?v=\d+" defer><\/script>/, "notify.js must be cache-busted so new controls work without a hard refresh");
+  assert.match(html, /<link rel="stylesheet" href="\/assets\/site\.css\?v=\d+">/, "notify page CSS is cache-busted too");
   assert.match(html, /id="notifyKeyInput"[^>]*type="password"/);
   assert.match(html, /id="notifyGateForm"/);
   assert.match(html, /data-lang="en"/);
