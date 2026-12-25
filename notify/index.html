@@ -47,7 +47,7 @@
     <div>
       <div class="eyebrow"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5"/><path d="M10.2 19.5a2 2 0 0 0 3.6 0"/></svg></span><span data-en="Personal reminders · Cloudflare Worker cron">یادآور شخصی · کرون Cloudflare Worker</span></div>
       <h1 data-en="Telegram reminders">یادآورهای تلگرام</h1>
-      <p class="sub" data-en="Define a reminder once (an installment, a recurring asset purchase, any dated task) and the Cloudflare Worker sends it to your Telegram at the chosen Tehran time, even when your computer is off. Times are 15-minute slots because the Worker cron runs every 15 minutes.">یک یادآوری را یک‌بار تعریف کن (قسط، خرید دوره‌ای دارایی یا هر کار زمان‌دار) تا Cloudflare Worker در ساعت انتخابی به وقت تهران آن را به تلگرامت بفرستد، حتی وقتی کامپیوترت خاموش است. ساعت‌ها ۱۵ دقیقه‌ای هستند چون کرون Worker هر ۱۵ دقیقه اجرا می‌شود.</p>
+      <p class="sub" data-en="Define a reminder once (an installment, a recurring asset purchase, any dated task) and the Cloudflare Worker sends it to your Telegram at the chosen Tehran time, even when your computer is off. Jalali dates, building and managing reminders inside the Telegram bot with buttons, and optional follow-ups until you press “Done” are all supported. Times are 15-minute slots because the Worker cron runs every 15 minutes.">یک یادآوری را یک‌بار تعریف کن (قسط، خرید دوره‌ای دارایی یا هر کار زمان‌دار) تا Cloudflare Worker در ساعت انتخابی به وقت تهران آن را به تلگرامت بفرستد، حتی وقتی کامپیوترت خاموش است. تاریخ شمسی، ساخت و مدیریت از خود تلگرام با دکمه‌ها، و پیگیری اختیاری تا زدن دکمهٔ «انجام دادم» هم پشتیبانی می‌شود. ساعت‌ها ۱۵ دقیقه‌ای هستند چون کرون Worker هر ۱۵ دقیقه اجرا می‌شود.</p>
     </div>
     <div class="head-side">
       <span class="chip" id="notifyCountChip"><span class="dot"></span><span data-en="Loading…">در حال بارگذاری…</span></span>
@@ -101,7 +101,9 @@
                 <option value="once" data-en="One time (specific date)">یک‌بار (تاریخ مشخص)</option>
                 <option value="daily" data-en="Every day">هر روز</option>
                 <option value="weekly" data-en="Weekly (days of week)">هفتگی (روزهای هفته)</option>
-                <option value="monthly" data-en="Monthly (day of month)">ماهانه (روز ماه)</option>
+                <option value="monthly" data-en="Monthly (day of month)">ماهانه (روز ماه میلادی)</option>
+                <option value="jalali_monthly" data-en="Monthly by Jalali day">ماهانه شمسی (روز ماه شمسی)</option>
+                <option value="jalali_yearly" data-en="Yearly on a Jalali date">سالانه شمسی (تاریخ ثابت شمسی)</option>
                 <option value="interval" data-en="Every N days">هر چند روز یک‌بار</option>
               </select>
             </div>
@@ -114,8 +116,14 @@
           <div id="notifyOnceFields" class="notify-sub">
             <div class="notify-two">
               <div>
-                <label for="notifyDate" data-en="Date">تاریخ</label>
-                <input id="notifyDate" type="date">
+                <label for="notifyDateJalali" data-en="Jalali date (Persian calendar)">تاریخ شمسی</label>
+                <div class="notify-jdate-row">
+                  <input id="notifyDateJalali" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="۱۴۰۵/۱۰/۱۰" data-en-ph="1405/10/10" aria-describedby="notifyDatePreview">
+                  <button class="btn btn-sm" type="button" id="notifyCalBtn" aria-expanded="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span data-en="Calendar">تقویم</span></button>
+                </div>
+                <input id="notifyDate" type="date" class="notify-date-hidden" tabindex="-1" aria-hidden="true">
+                <div class="notify-cal" id="notifyCal" hidden></div>
+                <p class="hint notify-date-preview" id="notifyDatePreview" role="status"></p>
               </div>
               <div>
                 <label data-en="Reminders before the due date">یادآوری قبل از موعد</label>
@@ -127,7 +135,7 @@
                 </div>
               </div>
             </div>
-            <p class="hint" data-en="Each checked box sends a separate Telegram message at the chosen time on that day. For example: 3 days before and on the due date.">برای هر تیک، یک پیام جداگانه در ساعت انتخابی همان روز فرستاده می‌شود؛ مثلاً ۳ روز قبل و روز موعد.</p>
+            <p class="hint" data-en="Pick the Jalali date from the calendar or type it (e.g. 1405/10/10); a Gregorian date such as 2026-12-31 is accepted too and converted automatically. Each checked reminder sends a separate Telegram message at the chosen time on that day.">تاریخ شمسی را از تقویم انتخاب کن یا بنویس (مثلاً ۱۴۰۵/۱۰/۱۰)؛ تاریخ میلادی مثل 2026-12-31 هم قبول است و خودکار تبدیل می‌شود. برای هر تیک، یک پیام جداگانه در ساعت انتخابی همان روز به تلگرام فرستاده می‌شود.</p>
           </div>
 
           <div id="notifyWeeklyFields" class="notify-sub" hidden>
@@ -147,6 +155,59 @@
             <label for="notifyMonthDay" data-en="Day of the month">روز ماه</label>
             <select id="notifyMonthDay"></select>
             <p class="hint" data-en="If a month is shorter than the chosen day (for example day 31 in February), the reminder is sent on the last day of that month.">اگر ماه کوتاه‌تر از روز انتخابی باشد (مثلاً روز ۳۱ در بهمن)، یادآوری در آخرین روز همان ماه فرستاده می‌شود.</p>
+          </div>
+
+          <div id="notifyJMonthlyFields" class="notify-sub" hidden>
+            <label for="notifyJday" data-en="Day of the Jalali month">روز ماه شمسی</label>
+            <select id="notifyJday"></select>
+            <p class="hint" data-en="Runs every Jalali month on this day at the chosen time. Days 29–31 fall back to the last day of shorter Jalali months.">هر ماه شمسی در این روز و ساعت انتخابی اجرا می‌شود. روزهای ۲۹ تا ۳۱ در ماه‌های کوتاه‌تر شمسی روی آخرین روز ماه می‌نشینند.</p>
+          </div>
+
+          <div id="notifyJYearlyFields" class="notify-sub" hidden>
+            <div class="notify-two">
+              <div>
+                <label for="notifyJmonth" data-en="Jalali month">ماه شمسی</label>
+                <select id="notifyJmonth"></select>
+              </div>
+              <div>
+                <label for="notifyJdayY" data-en="Day">روز</label>
+                <select id="notifyJdayY"></select>
+              </div>
+            </div>
+            <p class="hint" data-en="Repeats every year on the same Jalali date (for example 10 Dey). Esfand 30 falls back to Esfand 29 in non-leap years.">هر سال در همان تاریخ شمسی تکرار می‌شود (مثلاً ۱۰ دی). ۳۰ اسفند در سال‌های غیرکبیسه روی ۲۹ اسفند می‌نشیند.</p>
+          </div>
+
+          <div id="notifyFollowUpFields" class="notify-sub notify-followup">
+            <label class="notify-check notify-fu-toggle"><input type="checkbox" id="notifyFollowUpEnabled"> <span data-en="Follow up until done (adds a “Done” button to the Telegram message)">پیگیری تا انجام شدن (دکمهٔ «انجام دادم» زیر پیام تلگرام)</span></label>
+            <div id="notifyFollowUpOptions" class="notify-fu-options" hidden>
+              <div class="notify-two">
+                <div>
+                  <label for="notifyFollowUpInterval" data-en="Follow-up every">فاصلهٔ پیگیری</label>
+                  <select id="notifyFollowUpInterval">
+                    <option value="15" data-en="15 minutes">۱۵ دقیقه</option>
+                    <option value="30" data-en="30 minutes">۳۰ دقیقه</option>
+                    <option value="60" selected data-en="1 hour">۱ ساعت</option>
+                    <option value="120" data-en="2 hours">۲ ساعت</option>
+                    <option value="180" data-en="3 hours">۳ ساعت</option>
+                    <option value="360" data-en="6 hours">۶ ساعت</option>
+                    <option value="720" data-en="12 hours">۱۲ ساعت</option>
+                    <option value="1440" data-en="24 hours">۲۴ ساعت</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="notifyFollowUpMax" data-en="Maximum follow-ups">حداکثر تعداد پیگیری</label>
+                  <select id="notifyFollowUpMax">
+                    <option value="1" data-en="1 time">۱ بار</option>
+                    <option value="2" data-en="2 times">۲ بار</option>
+                    <option value="3" selected data-en="3 times">۳ بار</option>
+                    <option value="4" data-en="4 times">۴ بار</option>
+                    <option value="5" data-en="5 times">۵ بار</option>
+                    <option value="10" data-en="10 times">۱۰ بار</option>
+                  </select>
+                </div>
+              </div>
+              <p class="hint" data-en="The main message and each follow-up carry an “✅ Done” button. Until you press it, Telegram gets a follow-up at this interval, up to the maximum count. Press Done when the task is finished to stop the follow-ups.">پیام اصلی و هر پیگیری دکمهٔ «✅ انجام دادم» دارند. تا وقتی آن را نزنی، هر بار با این فاصله پیگیری می‌آید تا به سقف تعداد برسد. بعد از انجام کار دکمه را بزن تا پیگیری متوقف شود.</p>
+            </div>
           </div>
 
           <div id="notifyIntervalFields" class="notify-sub" hidden>
@@ -191,11 +252,13 @@
   <section class="card notify-notes">
     <h2 data-en="How it works">روش کار</h2>
     <ul>
-      <li data-en="Always on, without your PC: the mcz-api Cloudflare Worker checks due reminders on its 15-minute cron and sends them through the Telegram bot API. Your computer and OpenBot can be off.">همیشه روشن، بدون کامپیوترت: Worker کلادفلر mcz-api در کرون ۱۵ دقیقه‌ای یادآوری‌های رسیده را بررسی می‌کند و از طریق Telegram Bot API می‌فرستد. کامپیوتر و OpenBot می‌توانند خاموش باشند.</li>
+      <li data-en="Always on, without your PC: the standalone mcz-notify Cloudflare Worker checks due reminders on its 15-minute cron and sends them through the Telegram Bot API. Your computer and OpenBot can be off.">همیشه روشن، بدون کامپیوترت: Worker مستقل mcz-notify روی Cloudflare در کرون ۱۵ دقیقه‌ای یادآوری‌های رسیده را بررسی می‌کند و از طریق Telegram Bot API می‌فرستد. کامپیوتر و OpenBot می‌توانند خاموش باشند.</li>
       <li data-en="Tehran time, 15-minute slots: all times are Asia/Tehran (UTC+03:30). Pick a slot such as 09:00 or 09:15; the Worker sends at that slot and does not send a reminder that is more than 20 minutes late.">وقت تهران، بازه‌های ۱۵ دقیقه‌ای: همه ساعت‌ها به وقت Asia/Tehran (UTC+03:30) هستند. ساعتی مثل ۰۹:۰۰ یا ۰۹:۱۵ انتخاب کن؛ Worker در همان بازه می‌فرستد و یادآوری‌ای را که بیش از ۲۰ دقیقه عقب افتاده باشد نمی‌فرستد.</li>
-      <li data-en="Retry: if Telegram rejects a message, it stays unsent and the next cron run (15 minutes later) retries it once. Sent reminders are recorded so the same occurrence never goes out twice.">تلاش دوباره: اگر تلگرام پیام را نپذیرد، پیام «فرستاده‌شده» ثبت نمی‌شود و اجرای بعدی کرون (۱۵ دقیقه بعد) یک‌بار دیگر تلاش می‌کند. یادآوری‌های فرستاده‌شده ثبت می‌شوند تا یک مورد دو بار ارسال نشود.</li>
+      <li data-en="Jalali calendar: one-time dates use a Jalali date picker, and reminders can repeat monthly by Jalali day or yearly on a fixed Jalali date (e.g. 10 Dey). Day 29–31 falls back to the last day of shorter Jalali months, and Esfand 30 falls back to Esfand 29 in non-leap years. Telegram messages show the Jalali date next to the Gregorian one.">تقویم شمسی: تاریخ یادآور یک‌باره با تقویم شمسی انتخاب می‌شود و می‌توانی یادآور را ماهانه در یک روز شمسی یا سالانه در یک تاریخ ثابت شمسی (مثلاً ۱۰ دی) تکرار کنی. روز ۲۹ تا ۳۱ در ماه‌های کوتاه‌تر روی آخرین روز ماه می‌نشیند و ۳۰ اسفند در سال غیرکبیسه ۲۹ اسفند می‌شود. پیام‌های تلگرام تاریخ شمسی را کنار میلادی نشان می‌دهند.</li>
+      <li data-en="Follow-up (optional): tick “Follow up until done” when defining a reminder. Every Telegram message then has a “✅ Done” button. Until you press it, the Worker re-sends a follow-up at the chosen interval (15 minutes to 24 hours) up to the maximum count. Pressing Done stops the follow-ups for that occurrence; the next occurrence (for repeating reminders) starts fresh. Reminders without the option stay a single plain message.">پیگیری (اختیاری): وقتی یادآور را تعریف می‌کنی تیک «پیگیری تا انجام شدن» را بزن. آن‌وقت زیر هر پیام تلگرام دکمهٔ «✅ انجام دادم» می‌آید. تا وقتی آن را نزنی، Worker با فاصلهٔ انتخابی (۱۵ دقیقه تا ۲۴ ساعت) پیگیری می‌فرستد تا به سقف تعداد برسد. با زدن دکمه، پیگیری همان مورد متوقف می‌شود و برای یادآور تکرارشونده، دفعهٔ بعدی از نو شروع می‌شود. یادآور بدون این گزینه فقط یک پیام ساده می‌ماند.</li>
+      <li data-en="Manage from Telegram too: open the bot chat (MiladPAV_Notifier_bot). /add builds a reminder step by step with buttons (schedule type, Jalali date, time, follow-up); /list shows reminders with buttons to turn each on/off or delete it; /cancel stops a draft; /help shows the guide. Only your own chat is accepted.">از خود تلگرام هم مدیریت کن: چت ربات (MiladPAV_Notifier_bot) را باز کن. دستور /add یادآور را دکمه‌به‌دکمه می‌سازد (نوع زمان‌بندی، تاریخ شمسی، ساعت، متن، پیگیری)؛ /list فهرست را با دکمه‌های روشن/خاموش و حذف نشان می‌دهد؛ /cancel ساخت را لغو می‌کند؛ /help راهنماست. فقط چت خودت پذیرفته می‌شود.</li>
       <li data-en="Private and gated: reminder texts live in the Worker's KV store, not in the public site files, and every management action needs the key. Do not share the key or put passwords or card details in reminder texts.">خصوصی و کلیددار: متن یادآوری‌ها در KV مربوط به Worker نگه داشته می‌شود، نه در فایل‌های عمومی سایت، و هر عملیات مدیریتی کلید می‌خواهد. کلید را در اختیار کسی نگذار و رمز یا اطلاعات کارت را در متن یادآوری ننویس.</li>
-      <li data-en="One-time reminders reject dates and times that have already passed. Monthly reminders for days 29–31 fall back to the last day of shorter months.">یادآوری یک‌باره با تاریخ و ساعت گذشته پذیرفته نمی‌شود. یادآوری ماهانه برای روزهای ۲۹ تا ۳۱ در ماه‌های کوتاه‌تر روی آخرین روز ماه می‌نشیند.</li>
+      <li data-en="Retry: if Telegram rejects a message, it stays unsent and the next cron run (15 minutes later) retries it once. Sent reminders are recorded so the same occurrence never goes out twice.">تلاش دوباره: اگر تلگرام پیام را نپذیرد، پیام «فرستاده‌شده» ثبت نمی‌شود و اجرای بعدی کرون (۱۵ دقیقه بعد) یک‌بار دیگر تلاش می‌کند. یادآوری‌های فرستاده‌شده ثبت می‌شوند تا یک مورد دو بار ارسال نشود.</li>
     </ul>
   </section>
 </main>

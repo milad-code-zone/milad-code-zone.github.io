@@ -13,8 +13,16 @@
   var STORE = "mcz-notify-key";
   var TIMEOUT_MS = 15000;
   var TZ_MIN = 210; // Asia/Tehran is UTC+03:30 all year.
-  var TYPES = ["once", "daily", "weekly", "monthly", "interval"];
+  var TYPES = ["once", "daily", "weekly", "monthly", "interval", "jalali_monthly", "jalali_yearly"];
   var REMINDER_CHOICES = [0, 1, 3, 7];
+  var FOLLOWUP_INTERVALS = [15, 30, 60, 120, 180, 360, 720, 1440];
+  var FOLLOWUP_MAX = 10;
+  var FOLLOWUP_LABELS_FA = { 15: "۱۵ دقیقه", 30: "۳۰ دقیقه", 60: "۱ ساعت", 120: "۲ ساعت", 180: "۳ ساعت", 360: "۶ ساعت", 720: "۱۲ ساعت", 1440: "۲۴ ساعت" };
+  var FOLLOWUP_LABELS_EN = { 15: "15 min", 30: "30 min", 60: "1 hour", 120: "2 hours", 180: "3 hours", 360: "6 hours", 720: "12 hours", 1440: "24 hours" };
+  var JALALI_MONTHS_FA = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+  var JALALI_MONTHS_EN = ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"];
+  var JALALI_WEEK_FA = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
+  var JALALI_WEEK_EN = ["Sa", "Su", "Mo", "Tu", "We", "Th", "Fr"];
   var WEEK_FA = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"];
   var WEEK_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -49,6 +57,119 @@
   }
 
   /* ---------------- pure helpers (also exported for tests) ---------------- */
+
+  function normalizeDigits(value) {
+    return String(value == null ? "" : value)
+      .replace(/[۰-۹]/g, function (d) { return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)); })
+      .replace(/[٠-٩]/g, function (d) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); });
+  }
+
+  /* Jalali (Persian / Solar Hijri) calendar — jalaali-js algorithm (MIT),
+     inlined so the site stays dependency-free and matches the Worker exactly. */
+  var JALALI_BREAKS = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+  function jDiv(a, b) { return Math.trunc(a / b); }
+  function jMod(a, b) { return a - Math.trunc(a / b) * b; }
+  function jalCal(jy) {
+    var bl = JALALI_BREAKS.length, gy = jy + 621, leapJ = -14, jp = JALALI_BREAKS[0], jm = 0, jump = 0;
+    if (jy < jp || jy >= JALALI_BREAKS[bl - 1]) throw new Error("invalid_jalali_year");
+    for (var i = 1; i < bl; i += 1) {
+      jm = JALALI_BREAKS[i];
+      jump = jm - jp;
+      if (jy < jm) break;
+      leapJ = leapJ + jDiv(jump, 33) * 8 + jDiv(jMod(jump, 33), 4);
+      jp = jm;
+    }
+    var n = jy - jp;
+    leapJ = leapJ + jDiv(n, 33) * 8 + jDiv(jMod(n, 33) + 3, 4);
+    if (jMod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+    var leapG = jDiv(gy, 4) - jDiv((jDiv(gy, 100) + 1) * 3, 4) - 150;
+    var march = 20 + leapJ - leapG;
+    if (jump - n < 6) n = n - jump + jDiv(jump + 4, 33) * 33;
+    var leap = jMod(jMod(n + 1, 33) - 1, 4);
+    if (leap === -1) leap = 4;
+    return { leap: leap, gy: gy, march: march };
+  }
+  function g2d(gy, gm, gd) {
+    var d = jDiv((gy + jDiv(gm - 8, 6) + 100100) * 1461, 4) +
+      jDiv(153 * jMod(gm + 9, 12) + 2, 5) + gd - 34840408;
+    d = d - jDiv(jDiv(gy + 100100 + jDiv(gm - 8, 6), 100) * 3, 4) + 752;
+    return d;
+  }
+  function d2g(jdn) {
+    var j = 4 * jdn + 139361631;
+    j = j + jDiv(jDiv(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+    var i = jDiv(jMod(j, 1461), 4) * 5 + 308;
+    var gd = jDiv(jMod(i, 153), 5) + 1;
+    var gm = jMod(jDiv(i, 153), 12) + 1;
+    var gy = jDiv(j, 1461) - 100100 + jDiv(8 - gm, 6);
+    return { gy: gy, gm: gm, gd: gd };
+  }
+  function j2d(jy, jm, jd) {
+    var r = jalCal(jy);
+    return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - jDiv(jm, 7) * (jm - 7) + jd - 1;
+  }
+  function d2j(jdn) {
+    var gy = d2g(jdn).gy, jy = gy - 621, r = jalCal(jy);
+    var jdn1f = g2d(gy, 3, r.march), k = jdn - jdn1f;
+    if (k >= 0) {
+      if (k <= 185) return { jy: jy, jm: 1 + jDiv(k, 31), jd: jMod(k, 31) + 1 };
+      k -= 186;
+    } else {
+      jy -= 1;
+      k += 179;
+      if (r.leap === 1) k += 1;
+    }
+    return { jy: jy, jm: 7 + jDiv(k, 30), jd: jMod(k, 30) + 1 };
+  }
+  function jalaliMonthLength(jy, jm) {
+    if (jm <= 6) return 31;
+    if (jm <= 11) return 30;
+    return jalCal(jy).leap === 0 ? 30 : 29;
+  }
+  function toJalali(gy, gm, gd) { return d2j(g2d(gy, gm, gd)); }
+  function toGregorian(jy, jm, jd) {
+    var g = d2g(j2d(jy, jm, jd));
+    return { gy: g.gy, gm: g.gm, gd: g.gd };
+  }
+  function formatJalali(jy, jm, jd) {
+    return String(jy).padStart(4, "0") + "/" + pad(jm) + "/" + pad(jd);
+  }
+  function formatJalaliFa(jy, jm, jd) { return faDigits(formatJalali(jy, jm, jd)); }
+  function parseJalaliDate(value) {
+    var m = /^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/.exec(normalizeDigits(value).trim());
+    if (!m) return null;
+    var jy = +m[1], jm = +m[2], jd = +m[3];
+    if (jy < 1300 || jy > 1500 || jm < 1 || jm > 12) return null;
+    if (jd < 1 || jd > jalaliMonthLength(jy, jm)) return null;
+    var g = toGregorian(jy, jm, jd);
+    return { jy: jy, jm: jm, jd: jd, gy: g.gy, gm: g.gm, gd: g.gd, canonical: formatJalali(jy, jm, jd) };
+  }
+  // Parses the "Jalali date" field: Jalali (1405/10/10) or Gregorian (2026-12-31).
+  function parseDateInput(value) {
+    var raw = normalizeDigits(value).trim();
+    // Jalali first: Jalali years are 1300–1500, Gregorian input is 2020–2100.
+    var j = parseJalaliDate(raw);
+    if (j) return j;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw) && validYmd(raw)) {
+      var g = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+      var jg = toJalali(+g[1], +g[2], +g[3]);
+      return { jy: jg.jy, jm: jg.jm, jd: jg.jd, gy: +g[1], gm: +g[2], gd: +g[3], canonical: formatJalali(jg.jy, jg.jm, jg.jd) };
+    }
+    return null;
+  }
+  function jalaliOfYmd(ymd) {
+    if (!validYmd(ymd)) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd);
+    return toJalali(+m[1], +m[2], +m[3]);
+  }
+  function jalaliLabelOfYmd(ymd) {
+    var j = jalaliOfYmd(ymd);
+    return j ? formatJalali(j.jy, j.jm, j.jd) : "";
+  }
+  function ymdOfJalali(jy, jm, jd) {
+    var g = toGregorian(jy, jm, jd);
+    return g.gy + "-" + pad(g.gm) + "-" + pad(g.gd);
+  }
 
   function formatTehran(iso) {
     if (!iso) return "";
@@ -95,25 +216,59 @@
 
   function scheduleText(item) {
     if (!item) return "";
+    var en = lang() === "en";
     var time = item.time || "";
     if (item.type === "once") {
       var rem = reminderList(item.reminders);
-      return t("یک‌بار", "One time") + " · " + (item.date || "") + " · " + time +
+      var jl = item.dateJalali || jalaliLabelOfYmd(item.date);
+      var datePart = (item.date || "") + (jl ? " (" + faDigits(jl) + ")" : "");
+      return t("یک‌بار", "One time") + " · " + datePart + " · " + time +
         (rem ? " · " + t("یادآوری: ", "Reminders: ") + rem : "");
     }
     if (item.type === "daily") return t("هر روز", "Every day") + " · " + time;
     if (item.type === "weekly") {
       var days = (Array.isArray(item.days) ? item.days : []).map(weekdayName);
-      return t("هفتگی", "Weekly") + " · " + days.join(lang() === "en" ? ", " : "، ") + " · " + time;
+      return t("هفتگی", "Weekly") + " · " + days.join(en ? ", " : "، ") + " · " + time;
     }
     if (item.type === "monthly") {
       return t("ماهانه", "Monthly") + " · " + faDigits(item.day) + " " + t("ماه", "of month") + " · " + time;
+    }
+    if (item.type === "jalali_monthly") {
+      return t("ماهانه شمسی", "Monthly (Jalali)") + " · " +
+        (en ? "day " + faDigits(item.jday) + " of each month" : "روز " + faDigits(item.jday) + " هر ماه") +
+        " · " + time;
+    }
+    if (item.type === "jalali_yearly") {
+      var mi = Math.min(12, Math.max(1, Number(item.jm) || 1)) - 1;
+      var monthName = en ? JALALI_MONTHS_EN[mi] : JALALI_MONTHS_FA[mi];
+      return t("سالانه شمسی", "Yearly (Jalali)") + " · " + faDigits(item.jd) + " " + monthName + " · " + time;
     }
     if (item.type === "interval") {
       return t("هر ", "Every ") + faDigits(item.everyDays) + t(" روز", " days") +
         " · " + t("شروع ", "from ") + (item.startDate || "") + " · " + time;
     }
     return time;
+  }
+
+  function followUpOf(item) {
+    var f = item && item.followUp;
+    if (!f || typeof f !== "object" || f.enabled !== true) return null;
+    var interval = Number(f.intervalMinutes);
+    if (FOLLOWUP_INTERVALS.indexOf(interval) < 0) interval = 60;
+    var max = Number(f.maxCount);
+    if (!Number.isInteger(max) || max < 1 || max > FOLLOWUP_MAX) max = 3;
+    return { intervalMinutes: interval, maxCount: max };
+  }
+
+  function followUpText(item) {
+    var f = followUpOf(item);
+    if (!f) return "";
+    if (lang() === "en") {
+      return "🔔 Follow-up every " + (FOLLOWUP_LABELS_EN[f.intervalMinutes] || f.intervalMinutes + " min") +
+        " · up to " + f.maxCount + (f.maxCount === 1 ? " time" : " times");
+    }
+    return "🔔 پیگیری هر " + (FOLLOWUP_LABELS_FA[f.intervalMinutes] || faDigits(f.intervalMinutes) + " دقیقه") +
+      " تا " + faDigits(f.maxCount) + " بار";
   }
 
   // Turn raw form values into an API item, or return a validation error code.
@@ -131,11 +286,19 @@
       enabled: v.enabled !== false
     };
     if (type === "once") {
-      if (!validYmd(v.date)) return { ok: false, error: "invalid_date" };
+      var jdText = v.dateJalali == null ? "" : String(v.dateJalali).trim();
+      var jp = jdText ? parseDateInput(jdText) : null;
       var rem = (Array.isArray(v.reminders) ? v.reminders : []).map(Number).filter(function (n) {
         return REMINDER_CHOICES.indexOf(n) >= 0;
       });
-      item.date = String(v.date);
+      if (jdText) {
+        if (!jp) return { ok: false, error: "invalid_date" };
+        item.date = ymdOfJalali(jp.jy, jp.jm, jp.jd);
+        item.dateJalali = jp.canonical;
+      } else {
+        if (!validYmd(v.date)) return { ok: false, error: "invalid_date" };
+        item.date = String(v.date);
+      }
       item.reminders = rem.length ? rem : [0];
     } else if (type === "weekly") {
       var days = (Array.isArray(v.days) ? v.days : []).map(Number).filter(function (n) {
@@ -147,12 +310,34 @@
       var day = Number(v.day);
       if (!Number.isInteger(day) || day < 1 || day > 31) return { ok: false, error: "invalid_month_day" };
       item.day = day;
+    } else if (type === "jalali_monthly") {
+      var jday = Number(v.jday);
+      if (!Number.isInteger(jday) || jday < 1 || jday > 31) return { ok: false, error: "invalid_jalali_day" };
+      item.jday = jday;
+    } else if (type === "jalali_yearly") {
+      var jm = Number(v.jm);
+      if (!Number.isInteger(jm) || jm < 1 || jm > 12) return { ok: false, error: "invalid_jalali_month" };
+      var jyDay = Number(v.jd);
+      var maxJyDay = jm <= 6 ? 31 : 30;
+      if (!Number.isInteger(jyDay) || jyDay < 1 || jyDay > maxJyDay) return { ok: false, error: "invalid_jalali_day" };
+      item.jm = jm;
+      item.jd = jyDay;
     } else if (type === "interval") {
       var every = Number(v.everyDays);
       if (!Number.isInteger(every) || every < 1 || every > 365) return { ok: false, error: "invalid_interval" };
       if (!validYmd(v.startDate)) return { ok: false, error: "invalid_start_date" };
       item.everyDays = every;
       item.startDate = String(v.startDate);
+    }
+    // Follow-up is opt-in. `false` is sent explicitly so editing can turn it off.
+    if (v.followUpEnabled === true) {
+      var fi = Number(v.followUpInterval);
+      if (FOLLOWUP_INTERVALS.indexOf(fi) < 0) return { ok: false, error: "invalid_followup_interval" };
+      var fm = Number(v.followUpMax);
+      if (!Number.isInteger(fm) || fm < 1 || fm > FOLLOWUP_MAX) return { ok: false, error: "invalid_followup_max" };
+      item.followUp = { enabled: true, intervalMinutes: fi, maxCount: fm };
+    } else if (v.followUpEnabled === false) {
+      item.followUp = { enabled: false };
     }
     return { ok: true, item: item };
   }
@@ -167,6 +352,10 @@
     invalid_month_day: ["روز ماه باید بین ۱ تا ۳۱ باشد.", "Day of month must be between 1 and 31."],
     invalid_interval: ["تعداد روزها باید بین ۱ تا ۳۶۵ باشد.", "Number of days must be between 1 and 365."],
     invalid_start_date: ["تاریخ شروع معتبر نیست.", "Enter a valid start date."],
+    invalid_jalali_day: ["روز ماه شمسی باید بین ۱ تا ۳۱ (برای نیمهٔ دوم سال تا ۳۰) باشد.", "Day of the Jalali month must be 1–31 (1–30 in the second half of the year)."],
+    invalid_jalali_month: ["ماه شمسی باید بین ۱ تا ۱۲ باشد.", "Jalali month must be between 1 and 12."],
+    invalid_followup_interval: ["فاصلهٔ پیگیری معتبر نیست.", "Choose a valid follow-up interval."],
+    invalid_followup_max: ["تعداد پیگیری باید بین ۱ تا ۱۰ باشد.", "Follow-up count must be between 1 and 10."],
     limit_reached: ["حداکثر ۱۰۰ یادآوری مجاز است.", "You can keep at most 100 reminders."],
     not_found: ["این یادآوری پیدا نشد؛ فهرست را به‌روزرسانی کن.", "Reminder not found; refresh the list."],
     unauthorized: ["کلید مدیریت درست نیست.", "The management key is not correct."],
@@ -348,6 +537,24 @@
       meta.appendChild(sched);
       card.appendChild(meta);
 
+      if (followUpOf(item)) {
+        var fuRow = document.createElement("div");
+        fuRow.className = "notify-item-fu";
+        var fuText = document.createElement("span");
+        fuText.className = "notify-item-fu-text";
+        fuText.textContent = followUpText(item);
+        fuRow.appendChild(fuText);
+        var pending = Number(item.pendingFollowUps) || 0;
+        if (pending > 0) {
+          var fuPending = document.createElement("span");
+          fuPending.className = "notify-item-fu-pending";
+          fuPending.textContent = t("⏳ " + faDigits(pending) + " در انتظار «انجام دادم»",
+            "⏳ " + pending + (pending === 1 ? " waiting for Done" : " waiting for Done"));
+          fuRow.appendChild(fuPending);
+        }
+        card.appendChild(fuRow);
+      }
+
       var times = document.createElement("div");
       times.className = "notify-item-times";
       var next = document.createElement("span");
@@ -429,11 +636,52 @@
 
   function fillMonthDays() {
     if (!els.monthDay || els.monthDay.options.length) return;
-    for (var d = 1; d <= 31; d++) {
-      var o = document.createElement("option");
-      o.value = String(d);
-      o.textContent = faDigits(d);
-      els.monthDay.appendChild(o);
+    for (var d = 1; d <= 31; d++) addOption(els.monthDay, String(d), faDigits(d));
+  }
+
+  function addOption(select, value, label) {
+    var o = document.createElement("option");
+    o.value = value;
+    o.textContent = label;
+    select.appendChild(o);
+  }
+
+  function fillJalaliDaySelect(select, max, keep) {
+    if (!select) return;
+    var prev = keep == null ? select.value : String(keep);
+    while (select.firstChild) select.removeChild(select.firstChild);
+    for (var d = 1; d <= max; d++) addOption(select, String(d), faDigits(d));
+    var want = Number(prev);
+    // Keep the chosen day when possible; clamp to the last day of shorter months.
+    select.value = String(Number.isInteger(want) && want >= 1 ? Math.min(want, max) : 1);
+  }
+
+  function fillJalaliMonthSelect(keep) {
+    if (!els.jmonth) return;
+    var en = lang() === "en";
+    var prev = keep == null ? els.jmonth.value : String(keep);
+    while (els.jmonth.firstChild) els.jmonth.removeChild(els.jmonth.firstChild);
+    for (var m = 1; m <= 12; m++) addOption(els.jmonth, String(m), (en ? JALALI_MONTHS_EN : JALALI_MONTHS_FA)[m - 1]);
+    var want = Number(prev);
+    els.jmonth.value = String(Number.isInteger(want) && want >= 1 && want <= 12 ? want : 1);
+  }
+
+  function fillJalaliSelects(rebuild) {
+    if (els.jday && (rebuild || !els.jday.options.length)) fillJalaliDaySelect(els.jday, 31);
+    if (els.jmonth && (rebuild || !els.jmonth.options.length)) fillJalaliMonthSelect();
+    if (els.jdayY && (rebuild || !els.jdayY.options.length)) {
+      syncJalaliYearDay(els.jdayY.value || undefined, true);
+    } else {
+      syncJalaliYearDay();
+    }
+  }
+
+  function syncJalaliYearDay(keepValue, force) {
+    if (!els.jmonth || !els.jdayY) return;
+    var jm = Math.min(12, Math.max(1, Number(els.jmonth.value) || 1));
+    var max = jm <= 6 ? 31 : 30;
+    if (force || els.jdayY.options.length !== max || keepValue != null) {
+      fillJalaliDaySelect(els.jdayY, max, keepValue != null ? keepValue : els.jdayY.value);
     }
   }
 
@@ -441,26 +689,209 @@
     if (els.onceFields) els.onceFields.hidden = type !== "once";
     if (els.weeklyFields) els.weeklyFields.hidden = type !== "weekly";
     if (els.monthlyFields) els.monthlyFields.hidden = type !== "monthly";
+    if (els.jmonthlyFields) els.jmonthlyFields.hidden = type !== "jalali_monthly";
+    if (els.jyearlyFields) els.jyearlyFields.hidden = type !== "jalali_yearly";
     if (els.intervalFields) els.intervalFields.hidden = type !== "interval";
+  }
+
+  function toggleFollowUpFields() {
+    if (!els.followUpOptions) return;
+    els.followUpOptions.hidden = !(els.followUpEnabled && els.followUpEnabled.checked);
+  }
+
+  /* ---------------- Jalali date field + inline calendar ---------------- */
+
+  function closeCalendar() {
+    state.calOpen = false;
+    if (els.cal) els.cal.hidden = true;
+    if (els.calBtn) els.calBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function updateDatePreview() {
+    if (!els.datePreview) return;
+    var raw = els.dateJalali ? String(els.dateJalali.value || "").trim() : "";
+    if (!raw) { els.datePreview.textContent = ""; return; }
+    var parsed = parseDateInput(raw);
+    if (!parsed) {
+      els.datePreview.textContent = t("تاریخ معتبر نیست؛ مثل ۱۴۰۵/۱۰/۱۰ یا 2026-12-31 بنویس.",
+        "That date is not valid; type one like 1405/10/10 or 2026-12-31.");
+      return;
+    }
+    var ymd = ymdOfJalali(parsed.jy, parsed.jm, parsed.jd);
+    els.datePreview.textContent = t("میلادی: ", "Gregorian: ") + ymd;
+  }
+
+  function syncDateFromInput() {
+    if (!els.dateJalali) return;
+    var raw = String(els.dateJalali.value || "").trim();
+    var parsed = raw ? parseDateInput(raw) : null;
+    if (els.date) els.date.value = parsed ? ymdOfJalali(parsed.jy, parsed.jm, parsed.jd) : "";
+    updateDatePreview();
+    if (parsed) state.calView = { jy: parsed.jy, jm: parsed.jm };
+  }
+
+  function currentJalaliSelection() {
+    var parsed = els.dateJalali ? parseDateInput(els.dateJalali.value) : null;
+    if (parsed) return parsed;
+    var j = jalaliOfYmd(tehranToday()) || toJalali(2026, 12, 25);
+    return { jy: j.jy, jm: j.jm, jd: j.jd };
+  }
+
+  function selectJalaliDate(jy, jm, jd) {
+    if (els.dateJalali) els.dateJalali.value = formatJalaliFa(jy, jm, jd);
+    syncDateFromInput();
+    state.calView = { jy: jy, jm: jm };
+    if (state.calOpen) renderCalendar(jy, jm);
+  }
+
+  function renderCalendar(jy, jm) {
+    if (!els.cal) return;
+    state.calView = { jy: jy, jm: jm };
+    while (els.cal.firstChild) els.cal.removeChild(els.cal.firstChild);
+
+    var head = document.createElement("div");
+    head.className = "notify-cal-head";
+    var prev = document.createElement("button");
+    prev.type = "button";
+    prev.className = "notify-cal-nav";
+    prev.setAttribute("data-cal-nav", "-1");
+    prev.setAttribute("aria-label", t("ماه قبل", "Previous month"));
+    prev.textContent = "‹";
+    var title = document.createElement("strong");
+    title.className = "notify-cal-title";
+    title.textContent = lang() === "en"
+      ? JALALI_MONTHS_EN[jm - 1] + " " + jy
+      : JALALI_MONTHS_FA[jm - 1] + " " + faDigits(jy);
+    var next = document.createElement("button");
+    next.type = "button";
+    next.className = "notify-cal-nav";
+    next.setAttribute("data-cal-nav", "1");
+    next.setAttribute("aria-label", t("ماه بعد", "Next month"));
+    next.textContent = "›";
+    head.appendChild(prev);
+    head.appendChild(title);
+    head.appendChild(next);
+    els.cal.appendChild(head);
+
+    var grid = document.createElement("div");
+    grid.className = "notify-cal-grid";
+    var wd = lang() === "en" ? JALALI_WEEK_EN : JALALI_WEEK_FA;
+    wd.forEach(function (label, i) {
+      var cell = document.createElement("span");
+      cell.className = "notify-cal-wd";
+      cell.setAttribute("aria-hidden", "true");
+      cell.textContent = label;
+      grid.appendChild(cell);
+    });
+
+    var first = toGregorian(jy, jm, 1);
+    var firstDow = new Date(Date.UTC(first.gy, first.gm - 1, first.gd)).getUTCDay();
+    var lead = (firstDow + 1) % 7; // Saturday is the first column
+    for (var b = 0; b < lead; b++) {
+      var blank = document.createElement("span");
+      blank.className = "notify-cal-blank";
+      grid.appendChild(blank);
+    }
+    var len = jalaliMonthLength(jy, jm);
+    var sel = currentJalaliSelection();
+    var todayYmd = tehranToday();
+    var tj = jalaliOfYmd(todayYmd);
+    for (var d = 1; d <= len; d++) {
+      var day = document.createElement("button");
+      day.type = "button";
+      day.className = "notify-cal-day";
+      day.textContent = faDigits(d);
+      day.setAttribute("data-jy", String(jy));
+      day.setAttribute("data-jm", String(jm));
+      day.setAttribute("data-jd", String(d));
+      if (tj && tj.jy === jy && tj.jm === jm && tj.jd === d) day.className += " is-today";
+      if (sel && sel.jy === jy && sel.jm === jm && sel.jd === d) {
+        day.className += " is-selected";
+        day.setAttribute("aria-pressed", "true");
+      }
+      grid.appendChild(day);
+    }
+    els.cal.appendChild(grid);
+
+    var foot = document.createElement("div");
+    foot.className = "notify-cal-foot";
+    var todayBtn = document.createElement("button");
+    todayBtn.type = "button";
+    todayBtn.className = "btn btn-sm";
+    todayBtn.setAttribute("data-cal-today", "1");
+    todayBtn.textContent = t("امروز", "Today");
+    foot.appendChild(todayBtn);
+    els.cal.appendChild(foot);
+  }
+
+  function stepCalendar(delta) {
+    var view = state.calView || currentJalaliSelection();
+    var idx = (view.jy * 12 + (view.jm - 1)) + delta;
+    var jy = Math.floor(idx / 12);
+    var jm = (idx % 12 + 12) % 12 + 1;
+    renderCalendar(jy, jm);
+  }
+
+  function openCalendar() {
+    var sel = currentJalaliSelection();
+    var view = state.calView && !parseDateInput(els.dateJalali && els.dateJalali.value) ? state.calView : sel;
+    renderCalendar(view.jy, view.jm);
+    state.calOpen = true;
+    if (els.cal) els.cal.hidden = false;
+    if (els.calBtn) els.calBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function onCalendarClick(ev) {
+    var target = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+    if (!target || !els.cal || !els.cal.contains(target)) return;
+    if (target.hasAttribute("data-cal-nav")) {
+      stepCalendar(Number(target.getAttribute("data-cal-nav")) || 1);
+      return;
+    }
+    if (target.hasAttribute("data-cal-today")) {
+      var j = jalaliOfYmd(tehranToday());
+      if (j) selectJalaliDate(j.jy, j.jm, j.jd);
+      return;
+    }
+    var jy = Number(target.getAttribute("data-jy"));
+    var jm = Number(target.getAttribute("data-jm"));
+    var jd = Number(target.getAttribute("data-jd"));
+    if (jy && jm && jd) selectJalaliDate(jy, jm, jd);
   }
 
   function setDefaultDates() {
     var today = tehranToday();
-    if (els.date && !els.date.value) els.date.value = addDaysYmd(today, 1);
     if (els.startDate && !els.startDate.value) els.startDate.value = today;
-    if (els.date) els.date.min = today;
+    if (els.date) {
+      if (!els.date.value) els.date.value = addDaysYmd(today, 1);
+      els.date.min = today;
+    }
+    if (els.dateJalali && !els.dateJalali.value) {
+      var def = els.date.value ? jalaliLabelOfYmd(els.date.value) : "";
+      els.dateJalali.value = def ? (lang() === "en" ? def : faDigits(def)) : "";
+    }
+    updateDatePreview();
   }
 
   function resetForm() {
     state.editingId = null;
     state.extraReminders = [];
+    closeCalendar();
     if (els.form) els.form.reset();
     if (els.enabled) els.enabled.checked = true;
     if (els.time) els.time.value = "09:00";
     if (els.date) els.date.value = "";
+    if (els.dateJalali) els.dateJalali.value = "";
     if (els.startDate) els.startDate.value = "";
     if (els.everyDays) els.everyDays.value = "7";
     if (els.monthDay) els.monthDay.value = "1";
+    if (els.jday) els.jday.value = "1";
+    if (els.jmonth) els.jmonth.value = "1";
+    syncJalaliYearDay(1);
+    if (els.followUpEnabled) els.followUpEnabled.checked = false;
+    if (els.followUpInterval) els.followUpInterval.value = "60";
+    if (els.followUpMax) els.followUpMax.value = "3";
+    toggleFollowUpFields();
     if (els.remind0) els.remind0.checked = true;
     if (els.remind1) els.remind1.checked = false;
     if (els.remind3) els.remind3.checked = false;
@@ -483,6 +914,12 @@
     if (els.time) els.time.value = item.time || "09:00";
     if (els.enabled) els.enabled.checked = item.enabled !== false;
     if (els.date) els.date.value = item.type === "once" ? item.date : (els.date.value || "");
+    if (els.dateJalali) {
+      var jl = item.type === "once" ? (item.dateJalali || jalaliLabelOfYmd(item.date)) : "";
+      els.dateJalali.value = jl ? (lang() === "en" ? jl : faDigits(jl)) : "";
+    }
+    closeCalendar();
+    updateDatePreview();
     if (item.type === "once") {
       var rem = Array.isArray(item.reminders) ? item.reminders : [0];
       var known = [0, 1, 3, 7];
@@ -497,8 +934,16 @@
       if (c) c.checked = item.type === "weekly" && Array.isArray(item.days) && item.days.indexOf(d) >= 0;
     });
     if (els.monthDay) els.monthDay.value = item.type === "monthly" ? String(item.day) : (els.monthDay.value || "1");
+    if (els.jday) els.jday.value = item.type === "jalali_monthly" && item.jday ? String(item.jday) : (els.jday.value || "1");
+    if (els.jmonth) els.jmonth.value = item.type === "jalali_yearly" && item.jm ? String(item.jm) : (els.jmonth.value || "1");
+    syncJalaliYearDay(item.type === "jalali_yearly" && item.jd ? item.jd : els.jdayY ? els.jdayY.value : undefined, true);
     if (els.everyDays) els.everyDays.value = item.type === "interval" ? String(item.everyDays) : "7";
     if (els.startDate) els.startDate.value = item.type === "interval" ? item.startDate : (els.startDate.value || tehranToday());
+    var fu = followUpOf(item);
+    if (els.followUpEnabled) els.followUpEnabled.checked = !!fu;
+    if (els.followUpInterval) els.followUpInterval.value = String(fu ? fu.intervalMinutes : 60);
+    if (els.followUpMax) els.followUpMax.value = String(fu ? fu.maxCount : 3);
+    toggleFollowUpFields();
     toggleTypeFields(item.type);
     if (els.formTitle) els.formTitle.textContent = t("ویرایش یادآوری", "Edit reminder");
     if (els.cancelBtn) els.cancelBtn.hidden = false;
@@ -520,6 +965,7 @@
     };
     if (type === "once") {
       v.date = els.date ? els.date.value : "";
+      v.dateJalali = els.dateJalali ? els.dateJalali.value : "";
       var rem = [];
       if (els.remind0 && els.remind0.checked) rem.push(0);
       if (els.remind1 && els.remind1.checked) rem.push(1);
@@ -534,10 +980,18 @@
       });
     } else if (type === "monthly") {
       v.day = els.monthDay ? els.monthDay.value : "";
+    } else if (type === "jalali_monthly") {
+      v.jday = els.jday ? els.jday.value : "";
+    } else if (type === "jalali_yearly") {
+      v.jm = els.jmonth ? els.jmonth.value : "";
+      v.jd = els.jdayY ? els.jdayY.value : "";
     } else if (type === "interval") {
       v.everyDays = els.everyDays ? els.everyDays.value : "";
       v.startDate = els.startDate ? els.startDate.value : "";
     }
+    v.followUpEnabled = !!(els.followUpEnabled && els.followUpEnabled.checked);
+    v.followUpInterval = els.followUpInterval ? els.followUpInterval.value : "60";
+    v.followUpMax = els.followUpMax ? els.followUpMax.value : "3";
     return buildPayloadFromValues(v);
   }
 
@@ -650,6 +1104,11 @@
       weeklyFields: $("notifyWeeklyFields"), day0: $("notifyDay0"), day1: $("notifyDay1"), day2: $("notifyDay2"),
       day3: $("notifyDay3"), day4: $("notifyDay4"), day5: $("notifyDay5"), day6: $("notifyDay6"),
       monthlyFields: $("notifyMonthlyFields"), monthDay: $("notifyMonthDay"),
+      jmonthlyFields: $("notifyJMonthlyFields"), jday: $("notifyJday"),
+      jyearlyFields: $("notifyJYearlyFields"), jmonth: $("notifyJmonth"), jdayY: $("notifyJdayY"),
+      dateJalali: $("notifyDateJalali"), calBtn: $("notifyCalBtn"), cal: $("notifyCal"), datePreview: $("notifyDatePreview"),
+      followUpFields: $("notifyFollowUpFields"), followUpEnabled: $("notifyFollowUpEnabled"),
+      followUpOptions: $("notifyFollowUpOptions"), followUpInterval: $("notifyFollowUpInterval"), followUpMax: $("notifyFollowUpMax"),
       intervalFields: $("notifyIntervalFields"), everyDays: $("notifyEveryDays"), startDate: $("notifyStartDate"),
       enabled: $("notifyEnabled"), saveBtn: $("notifySaveBtn"), cancelBtn: $("notifyCancelBtn"),
       list: $("notifyList"), empty: $("notifyEmpty")
@@ -657,6 +1116,7 @@
 
     fillTimeOptions();
     fillMonthDays();
+    fillJalaliSelects();
     resetForm();
     setChip(els.countChip, "", t("در حال بارگذاری…", "Loading…"));
     if (els.app) els.app.hidden = true;
@@ -664,6 +1124,33 @@
     on(els.gateForm, "submit", unlockFromGate);
     on(els.form, "submit", submitForm);
     on(els.type, "change", function () { toggleTypeFields(els.type.value); });
+    on(els.jmonth, "change", function () { syncJalaliYearDay(); });
+    on(els.followUpEnabled, "change", toggleFollowUpFields);
+    on(els.dateJalali, "input", function () {
+      syncDateFromInput();
+      if (state.calOpen) {
+        var sel = parseDateInput(els.dateJalali.value);
+        var view = sel || state.calView || currentJalaliSelection();
+        renderCalendar(view.jy, view.jm);
+      }
+    });
+    on(els.dateJalali, "blur", function () {
+      // Normalise a valid Jalali date to its canonical form (e.g. ۱۴۰۵/۱/۵ → ۱۴۰۵/۰۱/۰۵).
+      if (lang() !== "fa") return;
+      var parsed = parseDateInput(els.dateJalali.value);
+      if (parsed) els.dateJalali.value = formatJalaliFa(parsed.jy, parsed.jm, parsed.jd);
+    });
+    on(els.calBtn, "click", function () {
+      if (state.calOpen) closeCalendar();
+      else openCalendar();
+    });
+    on(els.cal, "click", onCalendarClick);
+    on(document, "click", function (ev) {
+      if (!state.calOpen) return;
+      if (els.cal && ev.target && els.cal.contains(ev.target)) return;
+      if (els.calBtn && ev.target && (ev.target === els.calBtn || els.calBtn.contains(ev.target))) return;
+      closeCalendar();
+    });
     on(els.cancelBtn, "click", function () { resetForm(); renderAll(); showNotice("ok", t("ویرایش لغو شد.", "Edit cancelled.")); });
     on(els.refreshBtn, "click", function () {
       if (!state.key) return;
@@ -682,6 +1169,12 @@
       if (!els.gate) return; // ignore the event fired before this script is initialised
       // site.js swaps static [data-en] nodes first; refresh everything dynamic.
       fillMonthDays();
+      fillJalaliSelects(true);
+      updateDatePreview();
+      if (state.calOpen) {
+        var view = state.calView || currentJalaliSelection();
+        renderCalendar(view.jy, view.jm);
+      }
       if (!els.gate.hidden) {
         // Still locked: only the status chip needs translating; never overwrite
         // the gate's own error/checking message or pretend the list is loaded.
@@ -713,8 +1206,19 @@
     tehranToday: tehranToday,
     addDaysYmd: addDaysYmd,
     scheduleText: scheduleText,
+    followUpText: followUpText,
+    followUpOf: followUpOf,
+    toJalali: toJalali,
+    toGregorian: toGregorian,
+    jalaliMonthLength: jalaliMonthLength,
+    formatJalali: formatJalali,
+    formatJalaliFa: formatJalaliFa,
+    parseJalaliDate: parseJalaliDate,
+    parseDateInput: parseDateInput,
+    ymdOfJalali: ymdOfJalali,
     buildPayloadFromValues: buildPayloadFromValues,
-    errorText: errorText
+    errorText: errorText,
+    FOLLOWUP_INTERVALS: FOLLOWUP_INTERVALS
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
