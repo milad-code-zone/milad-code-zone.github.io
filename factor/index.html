@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فاکتورساز آنلاین | ساخت فاکتور فروش رایگان و بدون ثبت‌نام</title>
+  <meta name="description" content="ساخت فاکتور فروش فارسی به‌صورت آنلاین و رایگان. فاکتور را پر کن، مبلغ به حروف را ببین و مستقیم چاپ یا PDF کن. بدون ثبت‌نام؛ همه‌چیز در مرورگر خودت ذخیره می‌شود.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="فاکتورساز آنلاین | ساخت فاکتور فروش رایگان">
+  <meta property="og:description" content="فاکتور فروش فارسی، مبلغ به حروف، چاپ و PDF بدون ثبت‌نام.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23fff' font-family='Tahoma'%3E%D9%81%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar no-print">
+  <a class="brand" href="/" title="بازگشت به میلاد کد زون"><span class="logo-mark">ف</span><span>فاکتورساز <small>میلاد کد زون · رایگان و بدون ثبت‌نام</small></span></a>
+  <div class="actions">
+    <button id="btn-new" class="btn ghost" type="button">فاکتور جدید</button>
+    <button id="btn-save" class="btn ghost" type="button">ذخیره</button>
+    <button id="btn-print" class="btn primary" type="button">چاپ / PDF</button>
+  </div>
+</header>
+
+<main>
+  <article class="sheet" id="sheet">
+
+    <section class="head">
+      <div class="head-right">
+        <div class="logo-box">
+          <img id="logo-img" alt="لوگوی فروشنده" hidden>
+          <div id="logo-empty" class="no-print">
+            <label class="logo-pick" for="logo-input">+ افزودن لوگو</label>
+            <input id="logo-input" type="file" accept="image/*" hidden>
+          </div>
+          <div id="logo-tools" class="no-print" hidden>
+            <label class="mini-btn" for="logo-input">تغییر</label>
+            <input id="logo-input2" type="file" accept="image/*" hidden>
+            <button id="logo-remove" class="mini-btn" type="button">حذف</button>
+          </div>
+        </div>
+        <div class="seller-name" data-print="seller-name">نام کسب‌وکار شما</div>
+      </div>
+      <div class="head-left">
+        <h1>فاکتور فروش</h1>
+        <div class="meta-line"><span>شماره:</span><input data-bind="number" class="w-num" inputmode="numeric" aria-label="شماره فاکتور"></div>
+        <div class="meta-line"><span>تاریخ:</span><input data-bind="date" class="w-date" inputmode="numeric" placeholder="۱۴۰۵/۱۰/۰۴" aria-label="تاریخ فاکتور"></div>
+        <div class="meta-line"><span>وضعیت:</span>
+          <select data-bind="status" aria-label="وضعیت پرداخت">
+            <option value="unpaid">پرداخت نشده</option>
+            <option value="paid">تسویه شده</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="parties">
+      <div class="box">
+        <h2>فروشنده</h2>
+        <label class="field"><span>نام / نام کسب‌وکار</span><input data-bind="seller.name" placeholder="مثلاً فروشگاه میلاد"></label>
+        <label class="field"><span>تلفن</span><input data-bind="seller.phone" inputmode="tel" placeholder="۰۹۱۲…"></label>
+        <label class="field"><span>نشانی</span><textarea data-bind="seller.address" rows="2" placeholder="آدرس فروشنده"></textarea></label>
+        <label class="field"><span>کد اقتصادی / ملی (اختیاری)</span><input data-bind="seller.code" inputmode="numeric"></label>
+      </div>
+      <div class="box">
+        <h2>خریدار</h2>
+        <label class="field"><span>نام / نام شرکت</span><input data-bind="buyer.name" placeholder="نام خریدار"></label>
+        <label class="field"><span>تلفن</span><input data-bind="buyer.phone" inputmode="tel"></label>
+        <label class="field"><span>نشانی</span><textarea data-bind="buyer.address" rows="2" placeholder="آدرس خریدار"></textarea></label>
+        <label class="field"><span>کد اقتصادی / ملی (اختیاری)</span><input data-bind="buyer.code" inputmode="numeric"></label>
+      </div>
+    </section>
+
+    <section class="items-wrap">
+      <table class="items">
+        <thead>
+          <tr>
+            <th class="col-row">ردیف</th>
+            <th>شرح کالا یا خدمات</th>
+            <th class="col-qty">تعداد</th>
+            <th class="col-price">قیمت واحد (تومان)</th>
+            <th class="col-disc">تخفیف (تومان)</th>
+            <th class="col-total">جمع (تومان)</th>
+            <th class="no-print col-x"></th>
+          </tr>
+        </thead>
+        <tbody id="items-body"></tbody>
+      </table>
+      <button id="btn-add-row" class="add-row no-print" type="button">+ افزودن ردیف</button>
+    </section>
+
+    <section class="bottom">
+      <div class="notes-col">
+        <label class="field"><span>توضیحات</span><textarea data-bind="notes" rows="4" placeholder="مثلاً: پرداخت به حساب ۶۰۳۷… به نام … / کالای فروخته‌شده تا ۷ روز قابل تعویض است."></textarea></label>
+        <p class="hint no-print">همه‌چیز فقط در همین مرورگر ذخیره می‌شود؛ هیچ اطلاعاتی به سروری فرستاده نمی‌شود. برای PDF، در پنجره چاپ «ذخیره به‌عنوان PDF» را انتخاب کن.</p>
+      </div>
+      <div class="totals">
+        <div class="t-row"><span>جمع اقلام</span><b id="t-sub">۰</b></div>
+        <div class="t-row"><span>جمع تخفیف</span><b id="t-disc">۰</b></div>
+        <div class="t-row">
+          <span>مالیات بر ارزش افزوده (<input id="vat" class="inline-num" data-bind="vat" inputmode="decimal" aria-label="درصد مالیات">٪)</span>
+          <b id="t-vat">۰</b>
+        </div>
+        <div class="t-row">
+          <span>هزینه حمل / سایر (تومان)</span>
+          <b><input id="shipping" class="money-input" data-bind="shipping" inputmode="numeric" aria-label="هزینه حمل یا سایر"></b>
+        </div>
+        <div class="t-row grand"><span>مبلغ قابل پرداخت</span><b id="t-total">۰ تومان</b></div>
+      </div>
+    </section>
+
+    <div class="words"><span>مبلغ به حروف:</span> <b id="t-words">—</b></div>
+
+    <footer class="brand-foot">ساخته‌شده با فاکتورساز آنلاین</footer>
+  </article>
+</main>
+
+<div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

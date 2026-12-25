@@ -28,6 +28,7 @@
   --t-research: #0d8e7b;
   --t-notify: #1d93d8;
   --t-rahavard: #0d8e7b;
+  --t-factor: #0d8e7b;
   --ok: #12924a;
   --bad: #d9343c;
 
@@ -478,6 +479,7 @@ html[lang="fa"] .intro .kicker { letter-spacing: 0; }
 .tile--weather { --tint: var(--t-weather); }
 .tile--reports { --tint: var(--t-reports); grid-column: span 2; }
 .tile--memo { --tint: var(--t-memo); }
+.tile--factor { --tint: var(--t-factor); grid-column: span 3; }
 
 .tile-top, .tile-body, .tile-foot { position: relative; z-index: 1; }
 .tile-top { display: flex; align-items: center; gap: 12px; }
@@ -787,6 +789,7 @@ table.tbl td.num, table.tbl th.num { font-variant-numeric: tabular-nums; }
   .bento { grid-template-columns: 1fr 1fr; }
   .tile--gold, .tile--reports { grid-column: span 2; }
   .tile--weather, .tile--memo { grid-column: span 1; }
+  .tile--factor { grid-column: span 2; }
   .kpis { grid-template-columns: 1fr 1fr; }
   .kpi.span-2 { grid-column: span 2; }
   .wx-now { grid-template-columns: 1fr; }
@@ -827,7 +830,7 @@ table.tbl td.num, table.tbl th.num { font-variant-numeric: tabular-nums; }
   .intro h1 { font-size: clamp(32px, 9vw, 44px); margin-top: 12px; }
   .intro .today { padding-bottom: 2px; }
   .bento { grid-template-columns: 1fr; gap: 14px; padding-top: 20px; }
-  .tile--gold, .tile--weather, .tile--reports, .tile--memo { grid-column: span 1; }
+  .tile--gold, .tile--weather, .tile--reports, .tile--memo, .tile--factor { grid-column: span 1; }
   .tile { min-height: 208px; padding: 20px; }
   .tile-body { padding-top: 20px; }
   .tile-big .v { font-size: clamp(32px, 9vw, 46px); }
