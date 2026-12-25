@@ -1,27 +1,27 @@
 {
     "schema_version":  1,
-    "generated_at":  "2026-12-24T09:31:39.1059478Z",
+    "generated_at":  "2026-12-25T17:32:57.7316024Z",
     "source":  "OpenBot list_agents snapshot + publishing host egress check",
     "agents":  [
                    {
-                       "name":  "once test agent",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-22T16:30:13.8800000+00:00"
+                       "name":  "MilaD Core",
+                       "status":  "working",
+                       "last_activity_at":  "2026-12-25T17:32:29.9860000+00:00"
                    },
                    {
                        "name":  "Telegram Orchestrator",
                        "status":  "ready",
-                       "last_activity_at":  "2026-12-22T12:38:58.2510000+00:00"
+                       "last_activity_at":  "2026-12-24T18:28:39.9320000+00:00"
                    },
                    {
                        "name":  "Hermes",
-                       "status":  "working",
-                       "last_activity_at":  "2026-12-24T09:31:03.7600000+00:00"
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-25T16:30:02.0140000+00:00"
                    },
                    {
                        "name":  "financial agent",
-                       "status":  "working",
-                       "last_activity_at":  "2026-12-24T09:31:01.7920000+00:00"
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-25T17:31:34.0180000+00:00"
                    },
                    {
                        "name":  "CTO - Software Engineer",
@@ -46,7 +46,7 @@
                    {
                        "name":  "devops-engineer",
                        "status":  "ready",
-                       "last_activity_at":  "2026-12-18T07:19:32.7930000+00:00"
+                       "last_activity_at":  "2026-12-24T18:48:08.7210000+00:00"
                    },
                    {
                        "name":  "frontend-developer",
@@ -65,32 +65,22 @@
                    },
                    {
                        "name":  "assistant 1",
-                       "status":  "working",
-                       "last_activity_at":  "2026-12-24T09:31:05.2190000+00:00"
-                   },
-                   {
-                       "name":  "tiny-agent",
                        "status":  "ready",
-                       "last_activity_at":  "2026-12-17T11:41:29.9180000+00:00"
+                       "last_activity_at":  "2026-12-25T13:35:56.7830000+00:00"
                    },
                    {
                        "name":  "Personal Organizer",
                        "status":  "ready",
                        "last_activity_at":  "2026-12-17T10:07:03.1930000+00:00"
-                   },
-                   {
-                       "name":  "dseekv4.1-flash-agent",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-17T11:03:45.9330000+00:00"
                    }
                ],
     "summary":  {
-                    "total":  16,
+                    "total":  14,
                     "ready":  13,
-                    "working":  3,
+                    "working":  1,
                     "other":  0
                 },
     "token_usage_today":  null,
     "token_usage_note":  "No verified OpenBot daily token counter is exposed to this local publisher.",
-    "publisher_host_public_ip":  "193.187.150.69"
+    "publisher_host_public_ip":  null
 }
