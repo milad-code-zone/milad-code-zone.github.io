@@ -143,6 +143,10 @@ body.status-console .footer { border-top-color:#202a35; background:#0b0e13; }
   .telemetry-grid { grid-template-columns:1fr; }
   .telemetry-cell,.telemetry-cell:nth-child(2) { border-inline-end:0; border-top:1px solid var(--line); }
   .telemetry-cell:first-child { border-top:0; }
+  .sk-foot { flex-wrap:wrap; gap:4px 8px; }
+  .sk-value { max-width:100%; white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; text-align:end; }
+  .pipeline-copy small { white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; }
+  .pipeline-row time { white-space:nowrap; }
 }
 @media (prefers-reduced-motion:reduce) {
   .status-pulse { animation:none; }

@@ -46,6 +46,7 @@ function healthy(overrides = {}) {
     live: {
       rootStatus: 200, statusStatus: 200, weatherStatus: 200,
       goldStatus: 200, financialStatus: 200, memoStatus: 200,
+      researchStatus: 200, rahavardStatus: 200, notifyStatus: 200,
       latestReportPath: "/financial/archive/2026-12-22-tehran-house-price.html", latestReportStatus: 200,
     },
     ...overrides,
@@ -112,7 +113,7 @@ test("live page failure is flagged", () => {
 
 test("gold, financial, memo and latest report pages are covered by live checks", () => {
   const base = healthy().live;
-  for (const key of ["goldStatus", "financialStatus", "memoStatus", "latestReportStatus"]) {
+  for (const key of ["goldStatus", "financialStatus", "memoStatus", "researchStatus", "rahavardStatus", "notifyStatus", "latestReportStatus"]) {
     const r = evaluateHealth(healthy({ live: { ...base, [key]: key === "latestReportStatus" ? 404 : 500 } }), NOW);
     const issue = r.issues.find((i) => i.id === "live-site");
     assert.ok(issue, `expected live-site issue for ${key}`);

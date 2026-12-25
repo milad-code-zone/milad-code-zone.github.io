@@ -46,6 +46,9 @@
     document.querySelectorAll(".seg-lang button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang));
     });
+    document.querySelectorAll(".site-clock").forEach(function (c) {
+      if (c._mczRefresh) c._mczRefresh();
+    });
     document.dispatchEvent(new CustomEvent("mcz:lang", { detail: state.lang }));
   }
 
@@ -578,21 +581,30 @@
       clock.className = "site-clock";
       clock.setAttribute("role", "timer");
       clock.setAttribute("aria-label", t("ساعت و تاریخ تهران", "Tehran date and time"));
-      clock.innerHTML = '<span class="site-clock-live"><i></i>LIVE</span><time></time>';
+      clock.innerHTML = '<span class="site-clock-live" aria-hidden="true"><i></i><span class="site-clock-city"></span></span>' +
+        '<span class="site-clock-main"><time class="site-clock-time"></time><span class="site-clock-date"></span></span>';
       tools.insertBefore(clock, tools.firstChild);
-      var time = clock.querySelector("time");
+      var city = clock.querySelector(".site-clock-city");
+      var time = clock.querySelector(".site-clock-time");
+      var dateEl = clock.querySelector(".site-clock-date");
       function update() {
         var date = new Date();
-        var localeId = state.lang === "en" ? "en-GB" : "fa-IR-u-ca-persian";
-        var formatted = new Intl.DateTimeFormat(localeId, {
+        var en = state.lang === "en";
+        var localeId = en ? "en-GB" : "fa-IR-u-ca-persian";
+        clock.setAttribute("aria-label", en ? "Tehran date and time" : "ساعت و تاریخ تهران");
+        city.textContent = en ? "Tehran" : "تهران";
+        time.textContent = new Intl.DateTimeFormat(localeId, {
           timeZone: "Asia/Tehran",
-          year: "numeric", month: "2-digit", day: "2-digit",
           hour: "2-digit", minute: "2-digit", second: "2-digit",
           hourCycle: "h23"
         }).format(date);
-        time.textContent = formatted;
         time.dateTime = date.toISOString();
+        dateEl.textContent = new Intl.DateTimeFormat(localeId, {
+          timeZone: "Asia/Tehran",
+          weekday: "short", day: "numeric", month: "long", year: "numeric"
+        }).format(date);
       }
+      clock._mczRefresh = update;
       update();
       window.setInterval(update, 1000);
     });
