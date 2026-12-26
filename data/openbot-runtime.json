@@ -1,12 +1,12 @@
 {
     "schema_version":  1,
-    "generated_at":  "2026-12-25T17:32:57.7316024Z",
+    "generated_at":  "2026-12-26T13:23:42.9231769Z",
     "source":  "OpenBot list_agents snapshot + publishing host egress check",
     "agents":  [
                    {
                        "name":  "MilaD Core",
                        "status":  "working",
-                       "last_activity_at":  "2026-12-25T17:32:29.9860000+00:00"
+                       "last_activity_at":  "2026-12-26T13:23:25.3580000+00:00"
                    },
                    {
                        "name":  "Telegram Orchestrator",
@@ -16,12 +16,12 @@
                    {
                        "name":  "Hermes",
                        "status":  "ready",
-                       "last_activity_at":  "2026-12-25T16:30:02.0140000+00:00"
+                       "last_activity_at":  "2026-12-26T13:10:04.2390000+00:00"
                    },
                    {
                        "name":  "financial agent",
-                       "status":  "ready",
-                       "last_activity_at":  "2026-12-25T17:31:34.0180000+00:00"
+                       "status":  "working",
+                       "last_activity_at":  "2026-12-26T13:23:08.0150000+00:00"
                    },
                    {
                        "name":  "CTO - Software Engineer",
@@ -76,8 +76,8 @@
                ],
     "summary":  {
                     "total":  14,
-                    "ready":  13,
-                    "working":  1,
+                    "ready":  12,
+                    "working":  2,
                     "other":  0
                 },
     "token_usage_today":  null,

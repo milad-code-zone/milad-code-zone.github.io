@@ -14,7 +14,6 @@ Everything is plain HTML/CSS/JS; the only "backend" is a scheduled local script 
 | `/financial/tehran-house-price.html` | Latest Tehran housing report (always this URL) | copied from the financial agent's `reports/latest.html` |
 | `/memo/` | "My Memo": notes saved in this browser's `localStorage` (`mcz-memo-v1`), pin/copy/delete, JSON export/import | client-side only; no server, never leaves the browser |
 | `/notify/` | Telegram reminder manager: unlock with the management key, send a test, create/edit/toggle/delete one-time, daily, weekly, monthly or every-N-days reminders | browser calls the standalone `mcz-notify` Worker (`POST https://mcz-notify.miladcodezone.workers.dev/api/notify`); reminders stay in that Worker's KV namespace, never in GitHub Pages |
-| `/factor/` | Invoice maker: Persian sales invoice with seller/buyer info, line items, discount, VAT, amount in words, logo, A4 print/PDF; autosaves in this browser's `localStorage` (`factorsaz.v1`), "new invoice" keeps seller info and increments the number | client-side only; static files in `factor/` |
 | `/404.html` | Not-found page | static |
 
 Shared assets: `assets/site.css` (design system, light/dark, RTL/LTR), `assets/site.js` (theme, FA/EN toggle, formatting, icons, SVG charts, memo store), `assets/weather.js` (Open-Meteo data layer, copied from the Tehran weather app), `assets/home.js` (home tiles and Worker health card), `assets/report-bar.css` (bar injected into standalone report pages).
