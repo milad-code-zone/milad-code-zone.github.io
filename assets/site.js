@@ -128,6 +128,7 @@
     weather: '<circle cx="8" cy="8.5" r="2.7"/><path d="M8 3.2v1.2M3.4 8.5h1.2M4.7 5.2l.9.9"/><path d="M9.5 19.5h8.2a3.3 3.3 0 0 0 .4-6.6 5 5 0 0 0-9.5-1.3 3.9 3.9 0 0 0 .9 7.9Z"/>',
     reports: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/>',
     memo: '<path d="M5 3.5h10.5L19 7v13.5H5z"/><path d="M15.5 3.5V7H19"/><path d="M8.5 11.5h7M8.5 15h5"/>',
+    receipt: '<path d="M6 3h12v18l-2.5-1.6L13 21l-2.5-1.6L8 21l-2-1.6z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
     status: '<path d="M12 3 20 6v5c0 5.2-3.5 8.4-8 10-4.5-1.6-8-4.8-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/>',
     research: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8.5 7.5h7M8.5 11h5"/>',
     bell: '<path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5"/><path d="M10.2 19.5a2 2 0 0 0 3.6 0"/>',
@@ -368,7 +369,8 @@
       items: [
         { href: "/memo/", icon: "memo", tint: "var(--t-memo)", fa: "یادداشت‌ها", en: "Notes", descFa: "یادداشت سریع و خصوصی", descEn: "Quick private notes" },
         { href: "/research/", icon: "research", tint: "var(--t-research)", fa: "پژوهش", en: "Research", descFa: "آرشیو جست‌وجوپذیر تحلیل‌ها", descEn: "Searchable research archive" },
-        { href: "/notify/", icon: "bell", tint: "var(--t-notify)", fa: "یادآورهای تلگرام", en: "Telegram reminders", descFa: "یادآوری‌های زمان‌بندی‌شده", descEn: "Scheduled reminders via Telegram" }
+        { href: "/notify/", icon: "bell", tint: "var(--t-notify)", fa: "یادآورهای تلگرام", en: "Telegram reminders", descFa: "یادآوری‌های زمان‌بندی‌شده", descEn: "Scheduled reminders via Telegram" },
+        { href: "/factor/", icon: "receipt", tint: "var(--t-factor)", fa: "فاکتورساز", en: "Invoice maker", descFa: "ساخت فاکتور فروش فارسی با مبلغ به حروف", descEn: "Persian invoice generator with amount in words" }
       ]
     }
   ];
