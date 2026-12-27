@@ -121,8 +121,11 @@
   }
 
   function loadGold() {
-    fetch("/data/gold.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("gold"); return r.json(); })
+    var req = window.MCZMarket && typeof window.MCZMarket.load === "function"
+      ? window.MCZMarket.load()
+      : fetch("/data/gold.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error("gold"); return r.json(); });
+    req
       .then(function (j) { cache.gold = j; renderGold(); })
       .catch(function () { $("homeGoldTime").textContent = M.t("داده در دسترس نیست", "Data unavailable"); });
   }

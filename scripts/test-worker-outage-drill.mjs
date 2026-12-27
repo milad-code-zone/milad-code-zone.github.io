@@ -140,6 +140,6 @@ test("outage drill: home tile renders gold, USD, XAU, BTC, report and weather fr
 test("outage drill: only the Worker health request fails; public static routes never point at the Worker", async () => {
   const homeHtml = await read("../index.html");
   const goldHtml = await read("../gold/index.html");
-  assert.ok(!/fetch\(["']https:\/\/mcz-api/.test(homeHtml), "home static data is not Worker-dependent");
-  assert.ok(!/fetch\(["']https:\/\/mcz-api/.test(goldHtml), "gold page reads only static gold.json");
+  assert.ok(!/fetch\(["']https:\/\/mcz-api/.test(homeHtml), "home data fetch is delegated to the shared loader with static fallback");
+  assert.ok(!/fetch\(["']https:\/\/mcz-api/.test(goldHtml), "gold page data fetch is delegated to the shared loader with static fallback");
 });

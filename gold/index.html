@@ -126,6 +126,7 @@
 
 </div>
 <script src="/assets/site.js"></script>
+<script src="/assets/market-live.js"></script>
 <script>
 (function () {
   "use strict";
@@ -185,8 +186,8 @@
     var srcG = src.gold === "goldprice.ir" ? "goldprice.ir" : (src.gold || "goldprice.ir");
     var srcU = src.usd === "tgju-usd" || src.usd === "tgju-usd-alt" ? "tgju.org" : (src.usd || "tgju.org");
     $("goldFoot").textContent = M.t(
-      "منبع: " + srcG + " (طلای ۱۸ عیار) و " + srcU + " (دلار) · زمان آخرین خوانش: " + M.dateTime(data.source_time) + " · فایل داده: /data/gold.json",
-      "Sources: " + srcG + " (18K gold) and " + srcU + " (USD) · Last reading: " + M.dateTime(data.source_time) + " · Data file: /data/gold.json"
+      "منبع: " + srcG + " (طلای ۱۸ عیار) و " + srcU + " (دلار) · زمان آخرین خوانش: " + M.dateTime(data.source_time) + " · داده: mcz-api (پشتیبان: /data/gold.json)",
+      "Sources: " + srcG + " (18K gold) and " + srcU + " (USD) · Last reading: " + M.dateTime(data.source_time) + " · Data: mcz-api (fallback: /data/gold.json)"
     );
     var nowMs = Date.now();
     function extraPart(sec, value) {
@@ -215,8 +216,11 @@
   function load(manual) {
     var btn = $("goldRefresh");
     btn.disabled = true; btn.querySelector("svg").classList.add("spin");
-    fetch("/data/gold.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("gold"); return r.json(); })
+    var req = window.MCZMarket && typeof window.MCZMarket.load === "function"
+      ? window.MCZMarket.load()
+      : fetch("/data/gold.json?t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error("gold"); return r.json(); });
+    req
       .then(function (j) { data = j; $("goldErr").classList.remove("show"); render(); })
       .catch(function () {
         var e = $("goldErr");

@@ -12,6 +12,7 @@ const required = [
   "assets/status.css",
   "assets/status.js",
   "assets/weather.js",
+  "assets/market-live.js",
   "data/gold.json",
   "data/weather.json",
   "data/openbot-runtime.json",

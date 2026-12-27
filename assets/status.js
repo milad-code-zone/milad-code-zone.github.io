@@ -71,7 +71,9 @@
     setText("statusChecked", t("در حال بررسی…", "Checking…"));
     var settled = await Promise.allSettled([
       getJson("https://mcz-api.miladcodezone.workers.dev/health"),
-      getJson(base + "/data/gold.json"),
+      window.MCZMarket && typeof window.MCZMarket.load === "function"
+        ? window.MCZMarket.load()
+        : getJson(base + "/data/gold.json"),
       getJson(base + "/financial/reports.json"),
       getJson(weatherUrl),
       getJson(base + "/data/openbot-runtime.json")
