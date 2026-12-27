@@ -116,6 +116,21 @@ test("failing XAU or crypto source marks Worker as an issue", async () => {
   assert.equal(h.nodes.snapshotDot.className, "sk-dot up");
 });
 
+test("a source with a working fallback provider keeps the Worker healthy", async () => {
+  const fallback = structuredClone(healthyResponses);
+  fallback.health.sources.xau = [
+    { name: "gold-api", ok: false, ms: 20 },
+    { name: "swissquote", ok: true, ms: 230 },
+  ];
+  const h = harness({ responses: fallback });
+  await h.refresh();
+  assert.equal(h.nodes.workerDot.className, "sk-dot up");
+  assert.equal(h.nodes.workerState.textContent, "Healthy");
+  assert.equal(h.nodes.workerLatency.textContent, "all sources OK");
+  assert.equal(h.nodes.xauSource.textContent, "swissquote");
+  assert.equal(h.nodes.xauMs.textContent, "230");
+});
+
 test("failed endpoint is isolated and rendered as an issue", async () => {
   const h = harness({ responses: healthyResponses, fail: ["/health"] });
   await h.refresh();

@@ -87,11 +87,16 @@
 
     var workerAge = h ? ageMinutes(h.lastUpdated || h.sources && h.sources.ts) : null;
     var sourceRows = h && h.sources || {};
-    var gs = sourceRows.gold && sourceRows.gold[0];
-    var us = sourceRows.usd && sourceRows.usd[0];
-    var xs = sourceRows.xau && sourceRows.xau[0];
-    var cs = sourceRows.crypto && sourceRows.crypto[0];
-    var feedOk = !!(gs && gs.ok && us && us.ok && xs && xs.ok && cs && cs.ok);
+    function pickSource(list) {
+      if (!Array.isArray(list)) return undefined;
+      var okRow = list.find(function (row) { return row && row.ok; });
+      return okRow || list[0];
+    }
+    var gs = pickSource(sourceRows.gold);
+    var us = pickSource(sourceRows.usd);
+    var xs = pickSource(sourceRows.xau);
+    var cs = pickSource(sourceRows.crypto);
+    var feedOk = [gs, us, xs, cs].every(function (row) { return !!(row && row.ok); });
     var workerState = stateFor(!!(h && h.ok && h.hasData && feedOk), workerAge, 30, 60);
     var words = stateWords(workerState);
     setState("workerDot", workerState, "", "");
