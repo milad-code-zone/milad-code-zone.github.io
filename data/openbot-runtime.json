@@ -1,12 +1,12 @@
 {
     "schema_version":  1,
-    "generated_at":  "2026-12-26T13:23:42.9231769Z",
+    "generated_at":  "2026-12-28T15:29:36.9124337Z",
     "source":  "OpenBot list_agents snapshot + publishing host egress check",
     "agents":  [
                    {
                        "name":  "MilaD Core",
                        "status":  "working",
-                       "last_activity_at":  "2026-12-26T13:23:25.3580000+00:00"
+                       "last_activity_at":  "2026-12-28T15:29:26.8030000+00:00"
                    },
                    {
                        "name":  "Telegram Orchestrator",
@@ -16,12 +16,12 @@
                    {
                        "name":  "Hermes",
                        "status":  "ready",
-                       "last_activity_at":  "2026-12-26T13:10:04.2390000+00:00"
+                       "last_activity_at":  "2026-12-28T14:30:11.7340000+00:00"
                    },
                    {
                        "name":  "financial agent",
-                       "status":  "working",
-                       "last_activity_at":  "2026-12-26T13:23:08.0150000+00:00"
+                       "status":  "ready",
+                       "last_activity_at":  "2026-12-28T14:37:03.9130000+00:00"
                    },
                    {
                        "name":  "CTO - Software Engineer",
@@ -76,11 +76,11 @@
                ],
     "summary":  {
                     "total":  14,
-                    "ready":  12,
-                    "working":  2,
+                    "ready":  13,
+                    "working":  1,
                     "other":  0
                 },
     "token_usage_today":  null,
     "token_usage_note":  "No verified OpenBot daily token counter is exposed to this local publisher.",
-    "publisher_host_public_ip":  null
+    "publisher_host_public_ip":  "57.129.25.93"
 }

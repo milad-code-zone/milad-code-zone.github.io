@@ -1,6 +1,19 @@
 {
-    "updated":  "2026-12-27T15:09:32Z",
+    "updated":  "2026-12-28T15:29:35Z",
     "reports":  [
+                    {
+                        "slug":  "tehran-house-price",
+                        "title":  "قیمت مسکن تهران",
+                        "date":  "2026-12-28",
+                        "date_fa":  "1405/10/07",
+                        "url":  "/financial/archive/2026-12-28-tehran-house-price.html",
+                        "stats":  {
+                                      "median":  360000000,
+                                      "mean":  393642769,
+                                      "trimmed_mean":  379613533,
+                                      "n":  934
+                                  }
+                    },
                     {
                         "slug":  "tehran-house-price",
                         "title":  "قیمت مسکن تهران",
