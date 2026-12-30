@@ -1,5 +1,5 @@
 {
-    "updated":  "2026-12-30T05:59:42Z",
+    "updated":  "2026-12-30T09:30:27Z",
     "reports":  [
                     {
                         "slug":  "tehran-house-price",
@@ -8,10 +8,10 @@
                         "date_fa":  "1405/10/09",
                         "url":  "/financial/archive/2026-12-30-tehran-house-price.html",
                         "stats":  {
-                                      "median":  385964912,
-                                      "mean":  416344638,
-                                      "trimmed_mean":  399215295,
-                                      "n":  919
+                                      "median":  370000000,
+                                      "mean":  412605197,
+                                      "trimmed_mean":  395779708,
+                                      "n":  923
                                   }
                     },
                     {
