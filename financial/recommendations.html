@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Housing buy picks · Milad Code Zone">پیشنهادهای خرید مسکن · میلاد کد زون</title>
+<meta name="description" content="پیشنهادهای خرید مسکن که ایجنت مالی از داده آگهی‌های فروش تهران استخراج کرده است.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("mcz-theme")==="dark"?"dark":"light",l=localStorage.getItem("mcz-lang")==="en"?"en":"fa";var r=document.documentElement;r.dataset.theme=t;r.lang=l;r.dir=l==="en"?"ltr":"rtl";}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/Estedad-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .rec-note{display:flex;gap:10px;align-items:flex-start;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.35);border-radius:14px;padding:12px 14px;color:var(--mut);font-size:.9rem;line-height:1.8;margin:0 0 16px}
+  .rec-note b{color:var(--ink)}
+  .rec-list{display:grid;gap:14px}
+  .rec-card{background:var(--card,var(--surface));border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  .rec-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:6px}
+  .rec-title{font-size:1.08rem;font-weight:800;margin:0;line-height:1.6}
+  .rec-loc{color:var(--mut);font-size:.88rem;margin-top:2px}
+  .rec-reason{font-size:.93rem;line-height:1.9;margin:10px 0 0}
+  .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+  .rec-stat{background:rgba(148,163,184,.10);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.82rem;color:var(--mut)}
+  .rec-stat b{display:block;color:var(--ink);font-size:.98rem;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+  .rec-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px;font-size:.8rem;color:var(--mut)}
+  .rec-foot a{color:var(--accent,inherit);text-decoration:underline;text-underline-offset:2px}
+  .rec-empty{color:var(--mut);font-size:.95rem;line-height:1.9;padding:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="/" aria-label="Milad Code Zone">
+      <span class="mark">M</span>
+      <span><span class="bname" data-en="Milad Code Zone">میلاد کد زون</span><small>MILAD CODE ZONE</small></span>
+    </a>
+    <nav class="nav" data-site-nav aria-label="منوی اصلی" data-en-aria="Main menu">
+      <a href="/">خانه</a>
+      <a href="/gold/">طلا</a>
+      <a href="/weather/">هوا</a>
+      <a href="/financial/" class="active" aria-current="page">گزارش‌ها</a>
+      <a href="/status/">وضعیت</a>
+      <a href="/memo/">یادداشت</a>
+      <a href="/research/">پژوهش</a>
+      <a href="/notify/">یادآورها</a>
+      <a href="/rahavard/">رهاورد</a>
+      <a href="/factor/">فاکتورساز</a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="seg seg-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="fa" aria-pressed="true">FA</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="تغییر تم"></button>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="--tint: var(--t-reports)">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow"><span class="ico" style="--tint: var(--t-reports)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg></span><span data-en="Housing buy picks · financial agent">پیشنهادهای خرید مسکن · ایجنت مالی</span></div>
+      <h1 data-en="Housing buy picks">پیشنهادهای خرید مسکن</h1>
+      <p class="sub" data-en="Picks the financial agent extracted from Tehran sale-listing data. Each pick shows its reason, price, and confidence level.">پیشنهادهایی که ایجنت مالی از داده آگهی‌های فروش تهران بیرون کشیده است. هر مورد دلیل، قیمت و سطح اطمینان خودش را نشان می‌دهد.</p>
+    </div>
+    <div class="head-side">
+      <span class="chip" id="recUpdated"><span class="dot"></span><span data-en="Loading…">در حال بارگذاری…</span></span>
+    </div>
+  </section>
+
+  <div class="rec-note" role="note">
+    <span>⚠️</span>
+    <span><b>این‌ها سیگنال تحلیلی‌اند، نه توصیه قطعی خرید.</b> داده‌ها از آگهی‌های عمومی می‌آیند، ممکن است قدیمی یا ناقص باشند و قیمت واقعی معامله فرق کند. پیش از هر تصمیم، بازدید حضوری، استعلام سند و مشورت حقوقی/مالی لازم است.</span>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+    <a class="btn" href="/financial/"><span data-en="Back to reports">بازگشت به گزارش‌ها</span></a>
+    <a class="btn" href="/financial/tehran-house-price.html"><span data-en="Latest housing report">آخرین گزارش مسکن</span></a>
+    <a class="btn" href="/financial/recommendations.json" target="_blank" rel="noopener">recommendations.json</a>
+  </div>
+
+  <div class="err-box" id="recErr" role="alert"></div>
+
+  <section class="card" style="padding:16px 18px">
+    <div class="card-head" style="margin-bottom:12px">
+      <h2 data-en="Current picks">پیشنهادهای فعلی</h2>
+      <span class="hint" id="recCount" data-en="Automatic analysis · not investment advice">تحلیل خودکار · توصیه سرمایه‌گذاری نیست</span>
+    </div>
+    <div class="rec-list" id="recList">
+      <div class="rec-empty" data-en="Loading picks…">در حال خواندن پیشنهادها…</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year>2026</span> <span data-en="Milad Code Zone">میلاد کد زون</span></span>
+    <div class="fl">
+      <a href="/financial/recommendations.json" target="_blank" rel="noopener">recommendations.json</a>
+      <a href="/financial/reports.json" target="_blank" rel="noopener">reports.json</a>
+      <a href="/" data-en="Home">خانه</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+<script src="/assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var M = window.MCZ, data = null;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toman(n) {
+    return (typeof n === "number" && isFinite(n)) ? M.fmt(Math.round(n)) + " " + M.t("تومان", "Toman") : "—";
+  }
+  function confidenceLabel(c) {
+    var v = String(c == null ? "" : c).toLowerCase();
+    if (v === "high" || v === "بالا") return M.t("اطمینان بالا", "High confidence");
+    if (v === "medium" || v === "متوسط") return M.t("اطمینان متوسط", "Medium confidence");
+    if (v === "low" || v === "پایین") return M.t("اطمینان پایین", "Low confidence");
+    return c ? String(c) : M.t("نامشخص", "Unspecified");
+  }
+  function render() {
+    if (!data || !Array.isArray(data.items) || !data.items.length) {
+      $("recList").innerHTML = '<div class="rec-empty">' + esc(M.t("هنوز پیشنهاد مشخصی ثبت نشده است.", "No buy picks have been recorded yet.")) + "</div>";
+      $("recCount").textContent = M.t("فهرست فعلاً خالی است", "No picks yet");
+      $("recUpdated").innerHTML = '<span class="dot"></span><span>' + esc(M.t("به‌روزرسانی‌نشده", "Not updated yet")) + "</span>";
+      return;
+    }
+    var items = data.items.slice();
+    $("recList").innerHTML = items.map(function (it) {
+      var stats = "";
+      function stat(label, value) { if (value != null && value !== "") stats += '<div class="rec-stat">' + esc(label) + "<b>" + esc(value) + "</b></div>"; }
+      stat(M.t("قیمت کل", "Total price"), typeof it.price_total === "number" ? toman(it.price_total) : (it.price_total || ""));
+      stat(M.t("قیمت هر متر", "Price per m²"), typeof it.price_per_m2 === "number" ? toman(it.price_per_m2) : (it.price_per_m2 || ""));
+      if (it.area_m2 != null) stat(M.t("متراژ", "Area"), M.fmt(it.area_m2) + " " + M.t("متر", "m²"));
+      if (it.district) stat(M.t("منطقه", "District"), it.district);
+      if (it.property_type) stat(M.t("نوع ملک", "Property type"), it.property_type);
+      var source = "";
+      if (it.source_url) {
+        source = '<a href="' + esc(it.source_url) + '" target="_blank" rel="noopener">' + esc(M.t("منبع آگهی", "Listing source")) + "</a>";
+      } else if (it.source) {
+        source = esc(it.source);
+      }
+      return '<article class="rec-card">' +
+        '<div class="rec-head"><div><h3 class="rec-title">' + esc(it.title || M.t("پیشنهاد خرید", "Buy pick")) + "</h3>" +
+        (it.location ? '<div class="rec-loc">' + esc(it.location) + "</div>" : "") + "</div>" +
+        '<span class="chip live"><span class="dot"></span>' + esc(confidenceLabel(it.confidence)) + "</span></div>" +
+        (it.reason ? '<p class="rec-reason">' + esc(it.reason) + "</p>" : "") +
+        (stats ? '<div class="rec-grid">' + stats + "</div>" : "") +
+        '<div class="rec-foot"><span>' + (it.source_date ? esc(M.t("تاریخ داده: ", "Data date: ")) + esc(it.source_date) : "") + "</span><span>" + source + "</span></div>" +
+        "</article>";
+    }).join("");
+    $("recCount").textContent = M.fmt(items.length) + " " + M.t("مورد", "picks");
+    if (data.updated) $("recUpdated").innerHTML = '<span class="dot"></span><span>' + esc(M.t("به‌روزرسانی " + M.ago(data.updated), "Updated " + M.ago(data.updated))) + "</span>";
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("mcz:lang", render);
+    fetch("/financial/recommendations.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("recommendations"); return r.json(); })
+      .then(function (j) { data = j; render(); })
+      .catch(function () {
+        var e = $("recErr");
+        e.textContent = M.t("فهرست پیشنهادها در دسترس نیست.", "Buy picks are unavailable.");
+        e.classList.add("show");
+        $("recList").innerHTML = "";
+      });
+  });
+})();
+</script>
+</body>
+</html>

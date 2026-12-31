@@ -71,6 +71,26 @@
     <div class="feat-visual" id="repStats"></div>
   </section>
 
+  <section id="buyPicks" style="margin-top:16px">
+    <a class="card report-feature" href="/financial/recommendations.html" style="text-decoration:none;color:inherit">
+      <div>
+        <div class="feat-meta" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <span class="chip live"><span class="dot"></span><span data-en="Separate section">بخش جداگانه</span></span>
+          <span class="chip" id="hubRecUpdated"><span data-en="Financial agent picks">پیشنهادهای ایجنت مالی</span></span>
+        </div>
+        <h2 data-en="Housing buy picks">پیشنهادهای خرید مسکن</h2>
+        <p data-en="Buy signals the financial agent extracted from Tehran sale listings, with price, reason, and confidence for each pick.">سیگنال‌های خریدی که ایجنت مالی از آگهی‌های فروش تهران استخراج کرده است؛ با قیمت، دلیل و سطح اطمینان هر مورد.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <span class="btn btn-primary"><span data-en="See buy picks">مشاهده پیشنهادها</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div class="fv-row"><span data-en="Picks">تعداد پیشنهادها</span><b class="num" id="hubRecCount">—</b></div>
+        <div class="fv-row"><span data-en="Source">منبع</span><b>ایجنت مالی</b></div>
+      </div>
+    </a>
+  </section>
+
   <section id="archive" style="margin-top:16px">
     <div class="card">
       <div class="card-head">
@@ -143,6 +163,16 @@
       .then(function (r) { if (!r.ok) throw new Error("reports"); return r.json(); })
       .then(function (j) { cache = j; render(); })
       .catch(function () { var e = $("repErr"); e.textContent = M.t("فهرست گزارش‌ها در دسترس نیست.", "Reports index is unavailable."); e.classList.add("show"); });
+
+    fetch("/financial/recommendations.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("recommendations"); return r.json(); })
+      .then(function (j) {
+        var n = (j && Array.isArray(j.items)) ? j.items.length : 0;
+        var c = $("hubRecCount"); if (c) c.textContent = n ? M.fmt(n) + " " + M.t("مورد", "picks") : M.t("به‌زودی", "Soon");
+        var u = $("hubRecUpdated");
+        if (u && j && j.updated) u.innerHTML = '<span class="dot"></span><span>' + M.t("به‌روزرسانی " + M.ago(j.updated), "Updated " + M.ago(j.updated)) + "</span>";
+      })
+      .catch(function () {});
   });
 })();
 </script>
