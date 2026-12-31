@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-en="Housing buy picks · Milad Code Zone">پیشنهادهای خرید مسکن · میلاد کد زون</title>
-<meta name="description" content="پیشنهادهای خرید مسکن که ایجنت مالی از داده آگهی‌های فروش تهران استخراج کرده است.">
+<meta name="description" content="پیشنهادهای خرید مسکن که ایجنت مالی از آگهی‌های زنده فروش تهران (دیوار) استخراج کرده است: قیمت، دلیل، سطح اطمینان و ریسک هر مورد.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem("mcz-theme")==="dark"?"dark":"light",l=localStorage.getItem("mcz-lang")==="en"?"en":"fa";var r=document.documentElement;r.dataset.theme=t;r.lang=l;r.dir=l==="en"?"ltr":"rtl";}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/Estedad-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,18 +12,40 @@
 <style>
   .rec-note{display:flex;gap:10px;align-items:flex-start;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.35);border-radius:14px;padding:12px 14px;color:var(--mut);font-size:.9rem;line-height:1.8;margin:0 0 16px}
   .rec-note b{color:var(--ink)}
+  .rec-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+  .rec-kpi{background:var(--card,var(--surface));border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  .rec-kpi span{display:block;color:var(--mut);font-size:.8rem;margin-bottom:4px}
+  .rec-kpi b{display:block;font-size:1.02rem;font-weight:800;line-height:1.6;font-variant-numeric:tabular-nums}
+  .rec-kpi small{display:block;color:var(--mut);font-size:.76rem;margin-top:3px;line-height:1.6}
+  .rec-snaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:18px}
+  .rec-snap{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(148,163,184,.09);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.85rem;color:var(--mut)}
+  .rec-snap b{color:var(--ink);font-size:.98rem;display:block}
+  .rec-group-title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 10px}
+  .rec-group-title h2{font-size:1.12rem;margin:0}
   .rec-list{display:grid;gap:14px}
   .rec-card{background:var(--card,var(--surface));border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  .rec-card.risk{border-color:rgba(245,158,11,.35)}
   .rec-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:6px}
   .rec-title{font-size:1.08rem;font-weight:800;margin:0;line-height:1.6}
   .rec-loc{color:var(--mut);font-size:.88rem;margin-top:2px}
+  .rec-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
   .rec-reason{font-size:.93rem;line-height:1.9;margin:10px 0 0}
-  .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+  .rec-risks{font-size:.88rem;line-height:1.85;margin:8px 0 0;color:#b45309;background:rgba(245,158,11,.08);border-radius:10px;padding:7px 10px}
+  .rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
   .rec-stat{background:rgba(148,163,184,.10);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.82rem;color:var(--mut)}
-  .rec-stat b{display:block;color:var(--ink);font-size:.98rem;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+  .rec-stat b{display:block;color:var(--ink);font-size:.97rem;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.5}
   .rec-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:12px;font-size:.8rem;color:var(--mut)}
   .rec-foot a{color:var(--accent,inherit);text-decoration:underline;text-underline-offset:2px}
   .rec-empty{color:var(--mut);font-size:.95rem;line-height:1.9;padding:8px 0}
+  .rec-details{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--card,var(--surface))}
+  .rec-details summary{cursor:pointer;font-weight:800;font-size:.98rem;line-height:1.8}
+  .rec-details .rec-list{margin-top:12px}
+  .rec-mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+  .rec-mini{background:rgba(148,163,184,.08);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.86rem;line-height:1.8}
+  .rec-mini b{display:block;font-size:.94rem;margin-bottom:2px}
+  .rec-mini span{color:var(--mut)}
+  .rec-mini a{color:var(--accent,inherit)}
+  .rec-badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:8px;background:var(--t-reports,#0f766e);color:#fff;font-size:.8rem;font-weight:800;padding:0 6px;margin-inline-end:6px}
 </style>
 </head>
 <body>
@@ -62,7 +84,7 @@
     <div>
       <div class="eyebrow"><span class="ico" style="--tint: var(--t-reports)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg></span><span data-en="Housing buy picks · financial agent">پیشنهادهای خرید مسکن · ایجنت مالی</span></div>
       <h1 data-en="Housing buy picks">پیشنهادهای خرید مسکن</h1>
-      <p class="sub" data-en="Picks the financial agent extracted from Tehran sale-listing data. Each pick shows its reason, price, and confidence level.">پیشنهادهایی که ایجنت مالی از داده آگهی‌های فروش تهران بیرون کشیده است. هر مورد دلیل، قیمت و سطح اطمینان خودش را نشان می‌دهد.</p>
+      <p class="sub" data-en="Picks the financial agent extracted from live Tehran sale listings (Divar), with price, reason, confidence and risk for each pick.">پیشنهادهایی که ایجنت مالی از آگهی‌های زنده فروش تهران (دیوار) بیرون کشیده است؛ با قیمت، دلیل، سطح اطمینان و ریسک هر مورد.</p>
     </div>
     <div class="head-side">
       <span class="chip" id="recUpdated"><span class="dot"></span><span data-en="Loading…">در حال بارگذاری…</span></span>
@@ -71,10 +93,13 @@
 
   <div class="rec-note" role="note">
     <span>⚠️</span>
-    <span><b>این‌ها سیگنال تحلیلی‌اند، نه توصیه قطعی خرید.</b> داده‌ها از آگهی‌های عمومی می‌آیند، ممکن است قدیمی یا ناقص باشند و قیمت واقعی معامله فرق کند. پیش از هر تصمیم، بازدید حضوری، استعلام سند و مشورت حقوقی/مالی لازم است.</span>
+    <span id="recDisclaimer"><b>این‌ها سیگنال تحلیلی‌اند، نه توصیه قطعی خرید.</b> قیمت‌ها درخواستی آگهی‌اند، نه قیمت معامله. پیش از هر تصمیم، بازدید حضوری و استعلام سند در دفترخانه لازم است.</span>
   </div>
 
-  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+  <div class="rec-summary" id="recSummary"></div>
+  <div class="rec-snaps" id="recSnaps"></div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px">
     <a class="btn" href="/financial/"><span data-en="Back to reports">بازگشت به گزارش‌ها</span></a>
     <a class="btn" href="/financial/tehran-house-price.html"><span data-en="Latest housing report">آخرین گزارش مسکن</span></a>
     <a class="btn" href="/financial/recommendations.json" target="_blank" rel="noopener">recommendations.json</a>
@@ -83,13 +108,12 @@
   <div class="err-box" id="recErr" role="alert"></div>
 
   <section class="card" style="padding:16px 18px">
-    <div class="card-head" style="margin-bottom:12px">
-      <h2 data-en="Current picks">پیشنهادهای فعلی</h2>
+    <div class="card-head" style="margin-bottom:6px">
+      <h2 data-en="Main picks">پیشنهادهای اصلی</h2>
       <span class="hint" id="recCount" data-en="Automatic analysis · not investment advice">تحلیل خودکار · توصیه سرمایه‌گذاری نیست</span>
     </div>
-    <div class="rec-list" id="recList">
-      <div class="rec-empty" data-en="Loading picks…">در حال خواندن پیشنهادها…</div>
-    </div>
+    <div id="recMain"><div class="rec-empty" data-en="Loading picks…">در حال خواندن پیشنهادها…</div></div>
+    <div id="recOther"></div>
   </section>
 </main>
 
@@ -117,48 +141,120 @@
     });
   }
   function toman(n) {
-    return (typeof n === "number" && isFinite(n)) ? M.fmt(Math.round(n)) + " " + M.t("تومان", "Toman") : "—";
+    if (typeof n !== "number" || !isFinite(n)) return "—";
+    if (Math.abs(n) >= 1e9) return M.fmt(n / 1e9, 2) + " " + M.t("میلیارد تومان", "B toman");
+    if (Math.abs(n) >= 1e6) return M.fmt(n / 1e6, 1) + " " + M.t("میلیون تومان", "M toman");
+    return M.fmt(Math.round(n)) + " " + M.t("تومان", "Toman");
   }
-  function confidenceLabel(c) {
-    var v = String(c == null ? "" : c).toLowerCase();
-    if (v === "high" || v === "بالا") return M.t("اطمینان بالا", "High confidence");
-    if (v === "medium" || v === "متوسط") return M.t("اطمینان متوسط", "Medium confidence");
-    if (v === "low" || v === "پایین") return M.t("اطمینان پایین", "Low confidence");
-    return c ? String(c) : M.t("نامشخص", "Unspecified");
+  function perMeter(n) {
+    if (typeof n !== "number" || !isFinite(n)) return "—";
+    return M.fmt(n / 1e6, 1) + " " + M.t("میلیون/متر", "M/m²");
+  }
+  function year(v) {
+    if (v == null || v === "") return "";
+    var n = Number(v);
+    return isFinite(n) ? M.fmt(n) : String(v);
+  }
+  function confClass(c) {
+    var v = String(c == null ? "" : c);
+    if (/بالا|high/i.test(v)) return "chip live";
+    if (/پایین|low/i.test(v)) return "chip";
+    return "chip";
+  }
+  function chip(text, cls) { return '<span class="' + (cls || "chip") + '">' + esc(text) + "</span>"; }
+  function card(p, opts) {
+    opts = opts || {};
+    var pct = p.value_vs_area_median_pct;
+    var pctChip = "";
+    if (typeof pct === "number" && isFinite(pct)) {
+      pctChip = pct > 0 ? chip(M.fmt(pct, 1) + "٪ " + M.t("زیر میانه", "below median")) :
+        pct < 0 ? chip(M.fmt(Math.abs(pct), 1) + "٪ " + M.t("بالاتر از میانه", "above median")) : chip(M.t("برابر میانه", "at median"));
+    }
+    var stats = "";
+    function stat(label, value) { if (value != null && value !== "" && value !== "—") stats += '<div class="rec-stat">' + esc(label) + "<b>" + esc(value) + "</b></div>"; }
+    if (!opts.compact) {
+      stat(M.t("قیمت کل", "Total price"), toman(p.price_total_toman));
+      stat(M.t("قیمت هر متر", "Price per m²"), perMeter(p.price_per_m2_toman));
+      if (p.size_m2 != null) stat(M.t("متراژ", "Area"), M.fmt(p.size_m2) + " " + M.t("متر", "m²"));
+      if (p.rooms) stat(M.t("اتاق", "Rooms"), p.rooms);
+      if (p.year_built_fa) stat(M.t("سال ساخت", "Year built"), year(p.year_built_fa));
+      if (p.floor) stat(M.t("طبقه", "Floor"), p.floor);
+      if (p.amenities && p.amenities.length) stat(M.t("امکانات", "Amenities"), p.amenities.join("، "));
+    }
+    var risks = p.risks_fa ? '<div class="rec-risks">⚠ ' + esc(M.t("ریسک: ", "Risk: ")) + esc(p.risks_fa) + "</div>" : "";
+    var reason = p.reason_fa ? '<p class="rec-reason">' + esc(p.reason_fa) + "</p>" : "";
+    var source = p.source_url ? '<a href="' + esc(p.source_url) + '" target="_blank" rel="noopener">' + esc(M.t("منبع آگهی (دیوار)", "Listing source (Divar)")) + "</a>" : esc(p.source_name || "");
+    var badge = (p.rank != null && !opts.compact) ? '<span class="rec-badge">' + esc(M.fmt(p.rank)) + "</span>" : "";
+    if (opts.compact) {
+      return '<div class="rec-mini"><b>' + badge + esc(p.title) + "</b><span>" + esc(p.area || "") +
+        (p.price_total_toman ? " · " + toman(p.price_total_toman) : "") +
+        (p.size_m2 ? " · " + M.fmt(p.size_m2) + " " + M.t("متر", "m²") : "") +
+        "</span>" + (p.reason_fa ? "<div>" + esc(p.reason_fa) + "</div>" : "") +
+        (p.risks_fa ? '<div style="color:#b45309">⚠ ' + esc(p.risks_fa) + "</div>" : "") +
+        (p.source_url ? '<div><a href="' + esc(p.source_url) + '" target="_blank" rel="noopener">' + esc(M.t("منبع", "Source")) + "</a></div>" : "") + "</div>";
+    }
+    return '<article class="rec-card' + (opts.risk ? " risk" : "") + '">' +
+      '<div class="rec-head"><div><h3 class="rec-title">' + badge + esc(p.title) + "</h3>" +
+      '<div class="rec-loc">' + esc(p.area || "") + (p.city ? " · " + esc(p.city) : "") + "</div></div>" +
+      (p.confidence_fa && p.confidence_fa !== "-" ? chip(M.t("اطمینان ", "Confidence ") + p.confidence_fa, confClass(p.confidence_fa)) : "") + "</div>" +
+      '<div class="rec-chips">' + (p.status && p.status !== "پیشنهاد اصلی" ? chip(p.status) : "") + pctChip + "</div>" +
+      reason + risks + (stats ? '<div class="rec-grid">' + stats + "</div>" : "") +
+      '<div class="rec-foot"><span>' + (p.data_date ? esc(M.t("تاریخ داده: ", "Data date: ")) + esc(p.data_date) : "") + "</span><span>" + source + "</span></div>" +
+      "</article>";
+  }
+  function groupTitle(title, hint) {
+    return '<div class="rec-group-title"><h2>' + esc(title) + "</h2>" + (hint ? chip(hint) : "") + "</div>";
+  }
+  function details(title, inner, open) {
+    return '<details class="rec-details"' + (open ? " open" : "") + "><summary>" + esc(title) + "</summary>" + inner + "</details>";
   }
   function render() {
-    if (!data || !Array.isArray(data.items) || !data.items.length) {
-      $("recList").innerHTML = '<div class="rec-empty">' + esc(M.t("هنوز پیشنهاد مشخصی ثبت نشده است.", "No buy picks have been recorded yet.")) + "</div>";
+    if (!data || !Array.isArray(data.proposals) || !data.proposals.length) {
+      $("recMain").innerHTML = '<div class="rec-empty">' + esc(M.t("هنوز پیشنهاد مشخصی ثبت نشده است.", "No buy picks have been recorded yet.")) + "</div>";
       $("recCount").textContent = M.t("فهرست فعلاً خالی است", "No picks yet");
       $("recUpdated").innerHTML = '<span class="dot"></span><span>' + esc(M.t("به‌روزرسانی‌نشده", "Not updated yet")) + "</span>";
       return;
     }
-    var items = data.items.slice();
-    $("recList").innerHTML = items.map(function (it) {
-      var stats = "";
-      function stat(label, value) { if (value != null && value !== "") stats += '<div class="rec-stat">' + esc(label) + "<b>" + esc(value) + "</b></div>"; }
-      stat(M.t("قیمت کل", "Total price"), typeof it.price_total === "number" ? toman(it.price_total) : (it.price_total || ""));
-      stat(M.t("قیمت هر متر", "Price per m²"), typeof it.price_per_m2 === "number" ? toman(it.price_per_m2) : (it.price_per_m2 || ""));
-      if (it.area_m2 != null) stat(M.t("متراژ", "Area"), M.fmt(it.area_m2) + " " + M.t("متر", "m²"));
-      if (it.district) stat(M.t("منطقه", "District"), it.district);
-      if (it.property_type) stat(M.t("نوع ملک", "Property type"), it.property_type);
-      var source = "";
-      if (it.source_url) {
-        source = '<a href="' + esc(it.source_url) + '" target="_blank" rel="noopener">' + esc(M.t("منبع آگهی", "Listing source")) + "</a>";
-      } else if (it.source) {
-        source = esc(it.source);
-      }
-      return '<article class="rec-card">' +
-        '<div class="rec-head"><div><h3 class="rec-title">' + esc(it.title || M.t("پیشنهاد خرید", "Buy pick")) + "</h3>" +
-        (it.location ? '<div class="rec-loc">' + esc(it.location) + "</div>" : "") + "</div>" +
-        '<span class="chip live"><span class="dot"></span>' + esc(confidenceLabel(it.confidence)) + "</span></div>" +
-        (it.reason ? '<p class="rec-reason">' + esc(it.reason) + "</p>" : "") +
-        (stats ? '<div class="rec-grid">' + stats + "</div>" : "") +
-        '<div class="rec-foot"><span>' + (it.source_date ? esc(M.t("تاریخ داده: ", "Data date: ")) + esc(it.source_date) : "") + "</span><span>" + source + "</span></div>" +
-        "</article>";
+    var b = data.buyer_budget || {};
+    $("recSummary").innerHTML =
+      '<div class="rec-kpi"><span>' + esc(M.t("قدرت خرید کل", "Total purchasing power")) + "</span><b>" + esc(toman(b.total_purchasing_power_toman_min).replace(" تومان", "")) + " تا " + esc(toman(b.total_purchasing_power_toman_max)) + '</b><small>' + esc(M.t("دارایی خود + رهن مستأجر", "Own assets + tenant deposit")) + "</small></div>" +
+      '<div class="rec-kpi"><span>' + esc(M.t("سقف امن قیمت ملک", "Safe property price cap")) + "</span><b>" + esc(toman(b.safe_property_price_cap_toman)) + '</b><small>' + esc(M.t("برای نیازهای احتیاطی بودجه", "Leaves a cash buffer")) + "</small></div>" +
+      '<div class="rec-kpi"><span>' + esc(M.t("دارایی نقدی/سرمایه", "Own assets")) + "</span><b>" + esc(toman(b.own_assets_toman_min).replace(" تومان", "") + " تا " + toman(b.own_assets_toman_max)) + '</b><small>' + esc(M.t("به‌علاوه رهن ", "Plus deposit ")) + esc(toman(b.tenant_rahn_toman)) + "</small></div>";
+
+    var snaps = data.market_snapshots || [];
+    $("recSnaps").innerHTML = snaps.map(function (s) {
+      return '<div class="rec-snap"><div><b>' + esc(s.area) + "</b><span>" + esc(M.t("میانه ", "Median ")) + esc(perMeter(s.area_median_per_m2_toman)) + "</span></div><div>" + chip(M.t("آگهی معتبر: ", "Valid ads: ") + M.fmt(s.valid_ranked || s.valid_ranked === 0 ? s.valid_ranked : 0)) + "</div></div>";
     }).join("");
-    $("recCount").textContent = M.fmt(items.length) + " " + M.t("مورد", "picks");
-    if (data.updated) $("recUpdated").innerHTML = '<span class="dot"></span><span>' + esc(M.t("به‌روزرسانی " + M.ago(data.updated), "Updated " + M.ago(data.updated))) + "</span>";
+
+    var all = data.proposals || [];
+    var main = all.filter(function (p) { return p.status === "پیشنهاد اصلی"; });
+    var alt = all.filter(function (p) { return p.status === "گزینه جایگزین"; });
+    var risky = all.filter(function (p) { return String(p.status || "").indexOf("پرریسک") === 0; });
+    var expensive = all.filter(function (p) { return String(p.status || "").indexOf("گران") === 0; });
+
+    var areas = [];
+    main.forEach(function (p) { if (areas.indexOf(p.area) < 0) areas.push(p.area); });
+    var mainHtml = areas.map(function (area) {
+      var list = main.filter(function (p) { return p.area === area; }).sort(function (a, b) { return (a.rank || 99) - (b.rank || 99); });
+      var snap = snaps.filter(function (s) { return s.area === area; })[0];
+      var hint = snap ? M.t("میانه محله: ", "Area median: ") + perMeter(snap.area_median_per_m2_toman) : "";
+      return groupTitle(area, hint) + '<div class="rec-list">' + list.map(function (p) { return card(p, {}); }).join("") + "</div>";
+    }).join("");
+    $("recMain").innerHTML = mainHtml;
+    $("recCount").textContent = M.fmt(main.length) + " " + M.t("پیشنهاد اصلی در ", "main picks in ") + M.fmt(areas.length) + " " + M.t("محله", "areas");
+
+    var other = "";
+    if (alt.length) other += details(M.t("گزینه‌های جایگزین", "Alternatives") + " (" + M.fmt(alt.length) + ")", '<div class="rec-list">' + alt.map(function (p) { return card(p, {}); }).join("") + "</div>");
+    if (risky.length) other += details(M.t("پرریسک — نیازمند بررسی", "High-risk — needs review") + " (" + M.fmt(risky.length) + ")", '<div class="rec-list">' + risky.map(function (p) { return card(p, { risk: true }); }).join("") + "</div>");
+    if (expensive.length) other += details(M.t("گران — پیشنهاد نمی‌شود", "Expensive — not recommended") + " (" + M.fmt(expensive.length) + ")", '<div class="rec-list">' + expensive.map(function (p) { return card(p, { risk: true }); }).join("") + "</div>");
+    if (data.excluded && data.excluded.length) other += details(M.t("آگهی‌های حذف‌شده", "Excluded listings") + " (" + M.fmt(data.excluded.length) + ")", '<div class="rec-mini-grid">' + data.excluded.map(function (p) { return card(p, { compact: true, risk: true }); }).join("") + "</div>");
+    if (data.over_budget && data.over_budget.length) other += details(M.t("بالای بودجه", "Over budget") + " (" + M.fmt(data.over_budget.length) + ")", '<div class="rec-mini-grid">' + data.over_budget.map(function (p) {
+      return '<div class="rec-mini"><b>' + esc(p.title) + "</b><span>" + esc(p.reason_fa || "") + "</span>" + (p.source_url ? '<div><a href="' + esc(p.source_url) + '" target="_blank" rel="noopener">' + esc(M.t("منبع", "Source")) + "</a></div>" : "") + "</div>";
+    }).join("") + "</div>");
+    $("recOther").innerHTML = other;
+
+    if (data.disclaimer) $("recDisclaimer").innerHTML = "<b>" + esc(M.t("این‌ها سیگنال تحلیلی‌اند، نه توصیه قطعی خرید.", "These are analytical signals, not firm buying advice.")) + "</b> " + esc(data.disclaimer);
+    if (data.generated_at_tehran) $("recUpdated").innerHTML = '<span class="dot"></span><span>' + esc(M.t("داده " + (data.data_date || "") + " · به‌روزرسانی " + M.ago(data.generated_at_tehran), "Data " + (data.data_date || "") + " · updated " + M.ago(data.generated_at_tehran))) + "</span>";
   }
   document.addEventListener("DOMContentLoaded", function () {
     document.addEventListener("mcz:lang", render);
@@ -169,7 +265,7 @@
         var e = $("recErr");
         e.textContent = M.t("فهرست پیشنهادها در دسترس نیست.", "Buy picks are unavailable.");
         e.classList.add("show");
-        $("recList").innerHTML = "";
+        $("recMain").innerHTML = "";
       });
   });
 })();

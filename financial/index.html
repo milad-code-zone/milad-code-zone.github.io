@@ -167,10 +167,11 @@
     fetch("/financial/recommendations.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("recommendations"); return r.json(); })
       .then(function (j) {
-        var n = (j && Array.isArray(j.items)) ? j.items.length : 0;
-        var c = $("hubRecCount"); if (c) c.textContent = n ? M.fmt(n) + " " + M.t("مورد", "picks") : M.t("به‌زودی", "Soon");
+        var n = (j && Array.isArray(j.proposals)) ? j.proposals.filter(function (p) { return p.status === "پیشنهاد اصلی"; }).length : 0;
+        var c = $("hubRecCount"); if (c) c.textContent = n ? M.fmt(n) + " " + M.t("پیشنهاد اصلی", "main picks") : M.t("به‌زودی", "Soon");
         var u = $("hubRecUpdated");
-        if (u && j && j.updated) u.innerHTML = '<span class="dot"></span><span>' + M.t("به‌روزرسانی " + M.ago(j.updated), "Updated " + M.ago(j.updated)) + "</span>";
+        var ts = j && (j.generated_at_tehran || j.updated);
+        if (u && ts) u.innerHTML = '<span class="dot"></span><span>' + M.t("به‌روزرسانی " + M.ago(ts), "Updated " + M.ago(ts)) + "</span>";
       })
       .catch(function () {});
   });
