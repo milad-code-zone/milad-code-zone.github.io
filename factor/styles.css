@@ -323,3 +323,18 @@ table.items td:nth-child(2) input { text-align: right; }
   table.items tr { break-inside: avoid; }
   .items-wrap { overflow: visible; }
 }
+
+
+/* ---------- shared site section links (no-print) ---------- */
+.mcz-site-links {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
+  padding: 8px 20px; background: rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid var(--line); font-size: 13px;
+}
+.mcz-site-links a {
+  color: var(--muted); text-decoration: none; padding: 4px 9px; border-radius: 8px;
+  transition: color .2s, background .2s;
+}
+.mcz-site-links a:hover { color: var(--ink); background: rgba(13, 142, 123, 0.10); }
+.mcz-site-links a.cur { color: #fff; background: var(--accent); }
+@media print { .mcz-site-links { display: none; } }

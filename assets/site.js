@@ -1,5 +1,5 @@
-﻿/* ==========================================================================
-   Milad Code Zone â€” shared site behaviour (v2)
+/* ==========================================================================
+   Milad Code Zone — shared site behaviour (v2)
    theme, FA/EN language, icons, formatting, small SVG charts. No dependencies.
    ========================================================================== */
 (function () {
@@ -18,7 +18,7 @@
   function themeIcon() {
     var dark = state.theme === "dark";
     document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
-      b.setAttribute("aria-label", dark ? "Ø­Ø§Ù„Øª Ø±ÙˆØ´Ù†" : "Ø­Ø§Ù„Øª ØªØ§Ø±ÛŒÚ©");
+      b.setAttribute("aria-label", dark ? "حالت روشن" : "حالت تاریک");
       b.innerHTML = dark
         ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z"/></svg>';
@@ -73,19 +73,19 @@
   function locale() { return state.lang === "en" ? "en-US" : "fa-IR"; }
   function t(fa, en) { return state.lang === "en" ? en : fa; }
   function fmt(n, digits) {
-    if (n === null || n === undefined || isNaN(n)) return "â€”";
+    if (n === null || n === undefined || isNaN(n)) return "—";
     return new Intl.NumberFormat(locale(), { maximumFractionDigits: digits === undefined ? 0 : digits, minimumFractionDigits: digits === undefined ? 0 : digits }).format(n);
   }
   function compactMillion(n) {
-    if (n === null || n === undefined || isNaN(n)) return "â€”";
-    return t(fmt(n / 1e6, 2) + " Ù…ÛŒÙ„ÛŒÙˆÙ†", fmt(n / 1e6, 2) + "M");
+    if (n === null || n === undefined || isNaN(n)) return "—";
+    return t(fmt(n / 1e6, 2) + " میلیون", fmt(n / 1e6, 2) + "M");
   }
   function pct(n) {
-    if (n === null || n === undefined || isNaN(n)) return "â€”";
+    if (n === null || n === undefined || isNaN(n)) return "—";
     var s = Math.abs(n) < 0.005 ? "0" : Math.abs(n).toFixed(Math.abs(n) < 1 ? 2 : 1);
-    return (n > 0 ? "+" : n < 0 ? "âˆ’" : "") + s + "Ùª";
+    return (n > 0 ? "+" : n < 0 ? "−" : "") + s + "٪";
   }
-  function jsNum(n) { return state.lang === "en" ? pct(n).replace("Ùª", "%") : pct(n); }
+  function jsNum(n) { return state.lang === "en" ? pct(n).replace("٪", "%") : pct(n); }
   function dateTime(value) {
     try {
       var d = value instanceof Date ? value : new Date(value);
@@ -114,14 +114,14 @@
     var ms = Date.now() - new Date(iso).getTime();
     if (isNaN(ms)) return "";
     var m = Math.max(0, Math.round(ms / 60000));
-    if (m < 1) return t("Ù‡Ù…ÛŒÙ† Ø­Ø§Ù„Ø§", "just now");
-    if (m < 60) return t(fmt(m) + " Ø¯Ù‚ÛŒÙ‚Ù‡ Ù¾ÛŒØ´", fmt(m) + " min ago");
+    if (m < 1) return t("همین حالا", "just now");
+    if (m < 60) return t(fmt(m) + " دقیقه پیش", fmt(m) + " min ago");
     var h = Math.floor(m / 60);
-    if (h < 24) return t(fmt(h) + " Ø³Ø§Ø¹Øª Ù¾ÛŒØ´", fmt(h) + " h ago");
-    return t(fmt(Math.floor(h / 24)) + " Ø±ÙˆØ² Ù¾ÛŒØ´", fmt(Math.floor(h / 24)) + " d ago");
+    if (h < 24) return t(fmt(h) + " ساعت پیش", fmt(h) + " h ago");
+    return t(fmt(Math.floor(h / 24)) + " روز پیش", fmt(Math.floor(h / 24)) + " d ago");
   }
 
-  /* ---------------- icons (24Ã—24 stroke) ---------------- */
+  /* ---------------- icons (24×24 stroke) ---------------- */
   var P = {
     home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-5.5h4V21"/>',
     gold: '<circle cx="12" cy="12" r="8.6"/><path d="M9.6 8.6h4.8M9.6 11.6h4.8M12 8.6v7.2"/><path d="M9 15.6h6"/>',
@@ -159,7 +159,7 @@
     check: '<path d="M5 12.5 10 17.5 19 7"/>'
   };
 
-  /* weather icons, 48Ã—48, drawn with currentColor */
+  /* weather icons, 48×48, drawn with currentColor */
   var W = {
     sun: '<circle cx="24" cy="24" r="8.5" fill="currentColor" opacity=".92"/><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M24 6v4M24 38v4M6 24h4M38 24h4M11.3 11.3l2.8 2.8M33.9 33.9l2.8 2.8M36.7 11.3l-2.8 2.8M14.1 33.9l-2.8 2.8"/></g>',
     moon: '<path d="M36.5 29.5A15 15 0 1 1 18.5 11.5a12 12 0 0 0 18 18Z" fill="currentColor" opacity=".92"/>',
@@ -191,27 +191,27 @@
   }
   function wxLabel(code) {
     var map = {
-      0: ["ØµØ§Ù", "Clear"], 1: ["ØªÙ‚Ø±ÛŒØ¨Ø§Ù‹ ØµØ§Ù", "Mainly clear"], 2: ["Ù†ÛŒÙ…Ù‡â€ŒØ§Ø¨Ø±ÛŒ", "Partly cloudy"], 3: ["Ø§Ø¨Ø±ÛŒ", "Overcast"],
-      45: ["Ù…Ù‡", "Fog"], 48: ["Ù…Ù‡ ÛŒØ®â€ŒØ²Ø¯Ù‡", "Rime fog"],
-      51: ["Ù†Ù…â€ŒÙ†Ù… Ø¨Ø§Ø±Ø§Ù† Ø³Ø¨Ú©", "Light drizzle"], 53: ["Ù†Ù…â€ŒÙ†Ù… Ø¨Ø§Ø±Ø§Ù†", "Drizzle"], 55: ["Ù†Ù…â€ŒÙ†Ù… Ø¨Ø§Ø±Ø§Ù† Ø´Ø¯ÛŒØ¯", "Dense drizzle"],
-      56: ["Ù†Ù…â€ŒÙ†Ù… Ø¨Ø§Ø±Ø§Ù† ÛŒØ®â€ŒØ²Ø¯Ù‡", "Freezing drizzle"], 57: ["Ù†Ù…â€ŒÙ†Ù… Ø¨Ø§Ø±Ø§Ù† ÛŒØ®â€ŒØ²Ø¯Ù‡", "Freezing drizzle"],
-      61: ["Ø¨Ø§Ø±Ø§Ù† Ø³Ø¨Ú©", "Light rain"], 63: ["Ø¨Ø§Ø±Ø§Ù†", "Rain"], 65: ["Ø¨Ø§Ø±Ø§Ù† Ø´Ø¯ÛŒØ¯", "Heavy rain"],
-      66: ["Ø¨Ø§Ø±Ø§Ù† ÛŒØ®â€ŒØ²Ø¯Ù‡", "Freezing rain"], 67: ["Ø¨Ø§Ø±Ø§Ù† ÛŒØ®â€ŒØ²Ø¯Ù‡", "Freezing rain"],
-      71: ["Ø¨Ø±Ù Ø³Ø¨Ú©", "Light snow"], 73: ["Ø¨Ø±Ù", "Snow"], 75: ["Ø¨Ø±Ù Ø´Ø¯ÛŒØ¯", "Heavy snow"], 77: ["Ø¯Ø§Ù†Ù‡â€ŒÙ‡Ø§ÛŒ Ø¨Ø±Ù", "Snow grains"],
-      80: ["Ø±Ú¯Ø¨Ø§Ø± Ø³Ø¨Ú©", "Light showers"], 81: ["Ø±Ú¯Ø¨Ø§Ø±", "Showers"], 82: ["Ø±Ú¯Ø¨Ø§Ø± Ø´Ø¯ÛŒØ¯", "Violent showers"],
-      85: ["Ø±Ú¯Ø¨Ø§Ø± Ø¨Ø±Ù", "Snow showers"], 86: ["Ø±Ú¯Ø¨Ø§Ø± Ø¨Ø±Ù Ø´Ø¯ÛŒØ¯", "Heavy snow showers"],
-      95: ["Ø±Ø¹Ø¯ÙˆØ¨Ø±Ù‚", "Thunderstorm"], 96: ["Ø±Ø¹Ø¯ÙˆØ¨Ø±Ù‚ Ø¨Ø§ ØªÚ¯Ø±Ú¯", "Thunderstorm, hail"], 99: ["Ø±Ø¹Ø¯ÙˆØ¨Ø±Ù‚ Ø¨Ø§ ØªÚ¯Ø±Ú¯", "Thunderstorm, hail"]
+      0: ["صاف", "Clear"], 1: ["تقریباً صاف", "Mainly clear"], 2: ["نیمه‌ابری", "Partly cloudy"], 3: ["ابری", "Overcast"],
+      45: ["مه", "Fog"], 48: ["مه یخ‌زده", "Rime fog"],
+      51: ["نم‌نم باران سبک", "Light drizzle"], 53: ["نم‌نم باران", "Drizzle"], 55: ["نم‌نم باران شدید", "Dense drizzle"],
+      56: ["نم‌نم باران یخ‌زده", "Freezing drizzle"], 57: ["نم‌نم باران یخ‌زده", "Freezing drizzle"],
+      61: ["باران سبک", "Light rain"], 63: ["باران", "Rain"], 65: ["باران شدید", "Heavy rain"],
+      66: ["باران یخ‌زده", "Freezing rain"], 67: ["باران یخ‌زده", "Freezing rain"],
+      71: ["برف سبک", "Light snow"], 73: ["برف", "Snow"], 75: ["برف شدید", "Heavy snow"], 77: ["دانه‌های برف", "Snow grains"],
+      80: ["رگبار سبک", "Light showers"], 81: ["رگبار", "Showers"], 82: ["رگبار شدید", "Violent showers"],
+      85: ["رگبار برف", "Snow showers"], 86: ["رگبار برف شدید", "Heavy snow showers"],
+      95: ["رعدوبرق", "Thunderstorm"], 96: ["رعدوبرق با تگرگ", "Thunderstorm, hail"], 99: ["رعدوبرق با تگرگ", "Thunderstorm, hail"]
     };
-    var v = map[code] || ["Ù†Ø§Ù…Ø´Ø®Øµ", "Unknown"];
+    var v = map[code] || ["نامشخص", "Unknown"];
     return state.lang === "en" ? v[1] : v[0];
   }
   function aqiLabel(v) {
-    if (v <= 50) return t("Ù¾Ø§Ú©", "Good");
-    if (v <= 100) return t("Ù‚Ø§Ø¨Ù„ Ù‚Ø¨ÙˆÙ„", "Moderate");
-    if (v <= 150) return t("Ù†Ø§Ø³Ø§Ù„Ù… Ø¨Ø±Ø§ÛŒ Ú¯Ø±ÙˆÙ‡â€ŒÙ‡Ø§ÛŒ Ø­Ø³Ø§Ø³", "Unhealthy for sensitive groups");
-    if (v <= 200) return t("Ù†Ø§Ø³Ø§Ù„Ù…", "Unhealthy");
-    if (v <= 300) return t("Ø®ÛŒÙ„ÛŒ Ù†Ø§Ø³Ø§Ù„Ù…", "Very unhealthy");
-    return t("Ø®Ø·Ø±Ù†Ø§Ú©", "Hazardous");
+    if (v <= 50) return t("پاک", "Good");
+    if (v <= 100) return t("قابل قبول", "Moderate");
+    if (v <= 150) return t("ناسالم برای گروه‌های حساس", "Unhealthy for sensitive groups");
+    if (v <= 200) return t("ناسالم", "Unhealthy");
+    if (v <= 300) return t("خیلی ناسالم", "Very unhealthy");
+    return t("خطرناک", "Hazardous");
   }
 
   /* ---------------- SVG helpers ---------------- */
@@ -348,30 +348,30 @@
      static fallback inside <nav data-site-nav> for no-JS clients; this code
      replaces it with grouped menus (desktop) and a full menu panel (mobile). */
   var NAV = [
-    { href: "/", icon: "home", fa: "Ø®Ø§Ù†Ù‡", en: "Home" },
+    { href: "/", icon: "home", fa: "خانه", en: "Home" },
     {
-      key: "market", icon: "sliders", fa: "Ø¨Ø§Ø²Ø§Ø±", en: "Market",
+      key: "market", icon: "sliders", fa: "بازار", en: "Market",
       items: [
-        { href: "/gold/", icon: "gold", tint: "var(--t-gold)", fa: "Ø·Ù„Ø§ Ùˆ Ø¯Ù„Ø§Ø±", en: "Gold & USD", descFa: "Ù‚ÛŒÙ…Øª Ù„Ø­Ø¸Ù‡â€ŒØ§ÛŒ Ùˆ Ù†Ù…ÙˆØ¯Ø§Ø± Ø±ÙˆÙ†Ø¯", descEn: "Live prices and trend charts" },
-        { href: "/weather/", icon: "weather", tint: "var(--t-weather)", fa: "Ù‡ÙˆØ§ÛŒ ØªÙ‡Ø±Ø§Ù†", en: "Tehran weather", descFa: "Ø¯Ù…Ø§ÛŒ ÙØ¹Ù„ÛŒØŒ Ù¾ÛŒØ´â€ŒØ¨ÛŒÙ†ÛŒ Ùˆ Ú©ÛŒÙÛŒØª Ù‡ÙˆØ§", descEn: "Current conditions, forecast and air quality" },
-        { href: "/financial/", icon: "reports", tint: "var(--t-reports)", fa: "Ú¯Ø²Ø§Ø±Ø´â€ŒÙ‡Ø§ÛŒ Ù…Ø§Ù„ÛŒ", en: "Financial reports", descFa: "ØªØ­Ù„ÛŒÙ„ Ø¨Ø§Ø²Ø§Ø± Ù…Ø³Ú©Ù† Ùˆ Ø§Ù‚ØªØµØ§Ø¯", descEn: "Housing market and economy analysis" }
+        { href: "/gold/", icon: "gold", tint: "var(--t-gold)", fa: "طلا و دلار", en: "Gold & USD", descFa: "قیمت لحظه‌ای و نمودار روند", descEn: "Live prices and trend charts" },
+        { href: "/weather/", icon: "weather", tint: "var(--t-weather)", fa: "هوای تهران", en: "Tehran weather", descFa: "دمای فعلی، پیش‌بینی و کیفیت هوا", descEn: "Current conditions, forecast and air quality" },
+        { href: "/financial/", icon: "reports", tint: "var(--t-reports)", fa: "گزارش‌های مالی", en: "Financial reports", descFa: "تحلیل بازار مسکن و اقتصاد", descEn: "Housing market and economy analysis" }
       ]
     },
     {
-      key: "system", icon: "status", fa: "Ø³ÛŒØ³ØªÙ…", en: "System",
+      key: "system", icon: "status", fa: "سیستم", en: "System",
       items: [
-        { href: "/status/", icon: "status", tint: "var(--ok)", fa: "ÙˆØ¶Ø¹ÛŒØª Ø³ÛŒØ³ØªÙ…", en: "System status", descFa: "Ø³Ù„Ø§Ù…Øª Ø³Ø±ÙˆÛŒØ³â€ŒÙ‡Ø§ Ùˆ ØªØ§Ø²Ú¯ÛŒ Ø¯Ø§Ø¯Ù‡â€ŒÙ‡Ø§", descEn: "Service health and data freshness" },
-        { href: "/rahavard/", icon: "globe", tint: "var(--t-research)", fa: "Ø¯Ø±ÙˆØ§Ø²Ù‡ Ø±Ù‡Ø§ÙˆØ±Ø¯", en: "Rahavard gateway", descFa: "Ø¯Ø³ØªØ±Ø³ÛŒ Ø§Ù…Ù† ÙˆÙ‚ØªÛŒ VPN Ù…Ø­Ø¯ÙˆØ¯ Ø§Ø³Øª", descEn: "Secure access when VPN is restricted" }
-        { href: "/museai/", icon: "globe", tint: "#7c8cff", fa: "دروازه muse.ai", en: "Muse.ai gateway", descFa: "دسترسی امن به muse.ai از طریق دروازه", descEn: "Secure access to muse.ai through gateway" },
+        { href: "/status/", icon: "status", tint: "var(--ok)", fa: "وضعیت سیستم", en: "System status", descFa: "سلامت سرویس‌ها و تازگی داده‌ها", descEn: "Service health and data freshness" },
+        { href: "/rahavard/", icon: "globe", tint: "var(--t-research)", fa: "دروازه رهاورد", en: "Rahavard gateway", descFa: "دسترسی امن وقتی VPN محدود است", descEn: "Secure access when VPN is restricted" },
+        { href: "/museai/", icon: "globe", tint: "#7c8cff", fa: "دروازه muse.ai", en: "Muse.ai gateway", descFa: "دسترسی امن به muse.ai از طریق دروازه", descEn: "Secure access to muse.ai through gateway" }
       ]
     },
     {
-      key: "tools", icon: "grid", fa: "Ø§Ø¨Ø²Ø§Ø±Ù‡Ø§", en: "Tools",
+      key: "tools", icon: "grid", fa: "ابزارها", en: "Tools",
       items: [
-        { href: "/memo/", icon: "memo", tint: "var(--t-memo)", fa: "ÛŒØ§Ø¯Ø¯Ø§Ø´Øªâ€ŒÙ‡Ø§", en: "Notes", descFa: "ÛŒØ§Ø¯Ø¯Ø§Ø´Øª Ø³Ø±ÛŒØ¹ Ùˆ Ø®ØµÙˆØµÛŒ", descEn: "Quick private notes" },
-        { href: "/research/", icon: "research", tint: "var(--t-research)", fa: "Ù¾Ú˜ÙˆÙ‡Ø´", en: "Research", descFa: "Ø¢Ø±Ø´ÛŒÙˆ Ø¬Ø³Øªâ€ŒÙˆØ¬ÙˆÙ¾Ø°ÛŒØ± ØªØ­Ù„ÛŒÙ„â€ŒÙ‡Ø§", descEn: "Searchable research archive" },
-        { href: "/notify/", icon: "bell", tint: "var(--t-notify)", fa: "ÛŒØ§Ø¯Ø¢ÙˆØ±Ù‡Ø§ÛŒ ØªÙ„Ú¯Ø±Ø§Ù…", en: "Telegram reminders", descFa: "ÛŒØ§Ø¯Ø¢ÙˆØ±ÛŒâ€ŒÙ‡Ø§ÛŒ Ø²Ù…Ø§Ù†â€ŒØ¨Ù†Ø¯ÛŒâ€ŒØ´Ø¯Ù‡", descEn: "Scheduled reminders via Telegram" },
-        { href: "/factor/", icon: "receipt", tint: "var(--t-factor)", fa: "ÙØ§Ú©ØªÙˆØ±Ø³Ø§Ø²", en: "Invoice maker", descFa: "Ø³Ø§Ø®Øª ÙØ§Ú©ØªÙˆØ± ÙØ±ÙˆØ´ ÙØ§Ø±Ø³ÛŒ Ø¨Ø§ Ù…Ø¨Ù„Øº Ø¨Ù‡ Ø­Ø±ÙˆÙ", descEn: "Persian invoice generator with amount in words" }
+        { href: "/memo/", icon: "memo", tint: "var(--t-memo)", fa: "یادداشت‌ها", en: "Notes", descFa: "یادداشت سریع و خصوصی", descEn: "Quick private notes" },
+        { href: "/research/", icon: "research", tint: "var(--t-research)", fa: "پژوهش", en: "Research", descFa: "آرشیو جست‌وجوپذیر تحلیل‌ها", descEn: "Searchable research archive" },
+        { href: "/notify/", icon: "bell", tint: "var(--t-notify)", fa: "یادآورهای تلگرام", en: "Telegram reminders", descFa: "یادآوری‌های زمان‌بندی‌شده", descEn: "Scheduled reminders via Telegram" },
+        { href: "/factor/", icon: "receipt", tint: "var(--t-factor)", fa: "فاکتورساز", en: "Invoice maker", descFa: "ساخت فاکتور فروش فارسی با مبلغ به حروف", descEn: "Persian invoice generator with amount in words" }
       ]
     }
   ];
@@ -481,7 +481,7 @@
       btn.setAttribute("data-nav-toggle", "");
       btn.setAttribute("aria-controls", "siteNavPanel");
       btn.setAttribute("aria-expanded", "false");
-      btn.setAttribute("aria-label", "Ø¨Ø§Ø² Ú©Ø±Ø¯Ù† Ù…Ù†Ùˆ");
+      btn.setAttribute("aria-label", "باز کردن منو");
       btn.setAttribute("data-en-aria", "Open menu");
       btn.innerHTML = icon("menu");
       tools.appendChild(btn);
@@ -583,7 +583,7 @@
       var clock = document.createElement("div");
       clock.className = "site-clock";
       clock.setAttribute("role", "timer");
-      clock.setAttribute("aria-label", t("Ø³Ø§Ø¹Øª Ùˆ ØªØ§Ø±ÛŒØ® ØªÙ‡Ø±Ø§Ù†", "Tehran date and time"));
+      clock.setAttribute("aria-label", t("ساعت و تاریخ تهران", "Tehran date and time"));
       clock.innerHTML = '<span class="site-clock-live" aria-hidden="true"><i></i><span class="site-clock-city"></span></span>' +
         '<span class="site-clock-main"><time class="site-clock-time"></time><span class="site-clock-date"></span></span>';
       tools.insertBefore(clock, tools.firstChild);
@@ -594,8 +594,8 @@
         var date = new Date();
         var en = state.lang === "en";
         var localeId = en ? "en-GB" : "fa-IR-u-ca-persian";
-        clock.setAttribute("aria-label", en ? "Tehran date and time" : "Ø³Ø§Ø¹Øª Ùˆ ØªØ§Ø±ÛŒØ® ØªÙ‡Ø±Ø§Ù†");
-        city.textContent = en ? "Tehran" : "ØªÙ‡Ø±Ø§Ù†";
+        clock.setAttribute("aria-label", en ? "Tehran date and time" : "ساعت و تاریخ تهران");
+        city.textContent = en ? "Tehran" : "تهران";
         time.textContent = new Intl.DateTimeFormat(localeId, {
           timeZone: "Asia/Tehran",
           hour: "2-digit", minute: "2-digit", second: "2-digit",
@@ -631,4 +631,3 @@
     applyLang: applyLang, locale: locale, nav: NAV
   };
 })();
-

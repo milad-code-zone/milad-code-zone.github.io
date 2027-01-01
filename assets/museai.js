@@ -1,4 +1,4 @@
-﻿/**
+/**
  * /museai/ launch page helper.
  * The form works without JavaScript (GET to the gateway with ?key=).
  * This only remembers the key in localStorage; it never sends it anywhere except the gateway.

@@ -88,7 +88,13 @@ $bodyBar = @"
     <a href="/gold/">طلا</a>
     <a href="/weather/">هوا</a>
     <a href="/financial/" class="cur">گزارش‌ها</a>
+    <a href="/status/">وضعیت</a>
     <a href="/memo/">یادداشت</a>
+    <a href="/research/">پژوهش</a>
+    <a href="/notify/">یادآورها</a>
+    <a href="/rahavard/">رهاورد</a>
+    <a href="/museai/">Muse.ai</a>
+    <a href="/factor/">فاکتورساز</a>
   </div>
   <div class="side">
     <span class="pill">$dateFa</span>

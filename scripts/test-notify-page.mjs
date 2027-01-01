@@ -78,6 +78,14 @@ test("every public page links to /notify/ from its main navigation", async () =>
     const rel = path.relative(SITE, page);
     if (!/<nav[\s\S]*?<\/nav>/.test(text)) continue; // standalone report pages have no shared nav
     const nav = /<nav[\s\S]*?<\/nav>/.exec(text)[0];
+    // Standalone apps (e.g. /factor/) keep their own styles and use a plain link bar.
+    if (/class="mcz-site-links\b/.test(nav)) {
+      assert.match(nav, /href="\/notify\/"/, rel + " navigation does not link to /notify/");
+      for (const href of ["/", "/gold/", "/weather/", "/financial/", "/status/", "/memo/", "/research/", "/notify/", "/rahavard/", "/museai/", "/factor/"]) {
+        assert.ok(nav.includes('href="' + href + '"'), rel + " navigation is missing " + href);
+      }
+      continue;
+    }
     assert.match(nav, /data-site-nav/, rel + " navigation is not managed by the shared site script");
     assert.match(text, /<script src="\/assets\/site\.js"(?: defer)?><\/script>/, rel + " does not load the shared site script");
     assert.match(nav, /href="\/notify\/"/, rel + " navigation does not link to /notify/");
