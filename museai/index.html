@@ -1,0 +1,97 @@
+﻿<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Muse.ai Gateway · Milad Code Zone">دروازه muse.ai · میلاد کد زون</title>
+<meta name="description" content="دروازه دسترسی به muse.ai از طریق یک Cloudflare Worker واسط؛ برای وقتی که دسترسی مستقیم یا مسیر ورود مسدود است.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='70' font-size='56' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("mcz-theme")==="dark"?"dark":"light",l=localStorage.getItem("mcz-lang")==="en"?"en":"fa";var r=document.documentElement;r.dataset.theme=t;r.lang=l;r.dir=l==="en"?"ltr":"rtl";}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/Estedad-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<script src="/assets/museai.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="/" aria-label="Milad Code Zone">
+      <span class="mark">M</span>
+      <span><span class="bname" data-en="Milad Code Zone">میلاد کد زون</span><small>MILAD CODE ZONE</small></span>
+    </a>
+            <nav class="nav" data-site-nav aria-label="منوی اصلی" data-en-aria="Main menu">
+      <a href="/">خانه</a>
+      <a href="/gold/">طلا</a>
+      <a href="/weather/">هوا</a>
+      <a href="/financial/">گزارش‌ها</a>
+      <a href="/status/">وضعیت</a>
+      <a href="/memo/">یادداشت</a>
+      <a href="/research/">پژوهش</a>
+      <a href="/notify/">یادآورها</a>
+      <a href="/rahavard/">رهاورد</a>
+      <a href="/museai/" class="active" aria-current="page">Muse.ai</a>
+    </nav>
+    <div class="topbar-tools">
+      <div class="seg seg-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="fa" aria-pressed="true">FA</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="تغییر تم"></button>
+    </div>
+  </div>
+</header>
+
+<main class="container rahavard-main museai-main">
+  <section class="page-head">
+    <div>
+      <div class="eyebrow"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6.5v5.2c0 4.6 3.2 7.6 8 9.3 4.8-1.7 8-4.7 8-9.3V6.5z"/><path d="M9.5 12.2 11.3 14l3.6-4"/></svg></span><span data-en="Personal gateway · Cloudflare Worker">دروازه شخصی · Cloudflare Worker</span></div>
+      <h1 data-en="Muse.ai gateway">دروازه muse.ai</h1>
+      <p class="sub" data-en="Opens muse.ai through a gated reverse-proxy Worker on its own address. Enter the access key once; this browser remembers it for next time. Login redirects (including Meta auth) are proxied through the same gateway so the session stays on the Worker host.">سایت muse.ai را از طریق یک Worker واسط کلیددار روی آدرس مستقل خودش باز می‌کند. کلید دسترسی را یک‌بار وارد کن؛ همین مرورگر برای بارهای بعد به خاطر می‌سپارد. ریدایرکت‌های ورود (از جمله احراز هویت Meta در صورت نیاز) از همان دروازه عبور می‌کنند تا نشست روی آدرس Worker بماند.</p>
+    </div>
+  </section>
+
+  <section class="card rahavard-card">
+    <form id="museaiForm" class="rahavard-form" method="GET" action="https://mcz-museai.miladcodezone.workers.dev/" target="_blank" rel="noopener" novalidate>
+      <label for="museaiKey" data-en="Access key">کلید دسترسی</label>
+      <div class="rahavard-row">
+        <input id="museaiKey" name="key" type="password" autocomplete="off" spellcheck="false" maxlength="200" data-en-ph="Paste the gateway access key…" placeholder="کلید دسترسی دروازه را اینجا بگذار…">
+        <button class="btn btn-primary" type="submit" id="museaiOpen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M10 6H5.5A1.5 1.5 0 0 0 4 7.5v11A1.5 1.5 0 0 0 5.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg><span data-en="Open Muse.ai">باز کردن Muse.ai</span></button>
+      </div>
+      <div class="rahavard-actions">
+        <label class="rahavard-check"><input type="checkbox" id="museaiRemember" checked> <span data-en="Remember the key in this browser only">ذخیره کلید فقط در همین مرورگر</span></label>
+        <button class="btn btn-sm" type="button" id="museaiForget" hidden><span data-en="Forget saved key">فراموش کردن کلید ذخیره‌شده</span></button>
+      </div>
+      <p class="rahavard-status" id="museaiStatus" role="status" aria-live="polite"></p>
+    </form>
+    <div class="rahavard-alt">
+      <a href="https://mcz-museai.miladcodezone.workers.dev/" target="_blank" rel="noopener"><span data-en="Open the gateway page without a key (enter it there)">باز کردن صفحه دروازه بدون کلید (آن‌جا واردش کن)</span></a>
+    </div>
+  </section>
+
+  <section class="card rahavard-notes">
+    <h2 data-en="Read this first">قبل از استفاده بخوان</h2>
+    <ul>
+      <li data-en="How it works: /museai/ only opens the gateway. The gateway is a Cloudflare Worker that forwards requests to muse.ai and keeps cookies on its own address. It is separate from mcz-api and mcz-rahavard.">روش کار: صفحه /museai/ فقط دروازه را باز می‌کند. خود دروازه یک Cloudflare Worker است که درخواست‌ها را به muse.ai می‌فرستد و کوکی‌ها را روی آدرس خودش نگه می‌دارد. این Worker جدا از mcz-api و mcz-rahavard است.</li>
+      <li data-en="Auth redirects: if muse.ai sends you to Meta auth (for example auth.meta.ai), the gateway proxies allowed auth hosts through /__h/&lt;host&gt;/ so the flow can return to the Worker. Only a small allowlist is enabled; if a new host appears, it must be added to the Worker.">ریدایرکت احراز هویت: اگر muse.ai شما را به احراز هویت Meta (مثلاً auth.meta.ai) بفرستد، دروازه میزبان‌های مجاز را از مسیر /__h/&lt;host&gt;/ عبور می‌دهد تا جریان ورود به Worker برگردد. فقط یک فهرست مجاز کوچک فعال است؛ اگر میزبان جدیدی لازم شد باید به Worker اضافه شود.</li>
+      <li data-en="Origin country: traffic leaves from Cloudflare's network, not from Iran. This is useful when your VPN/country is blocked; it is not an Iran-origin guarantee.">کشور مبدأ: ترافیک از شبکه Cloudflare خارج می‌شود، نه از ایران. این فقط وقتی به کار می‌آید که کشور VPN شما مسدود شده باشد؛ اتصال ایران‌مبدأ نیست.</li>
+      <li data-en="Privacy and rules: your login details and session pass through the Worker, and the access key travels once in the address bar (then only an HttpOnly cookie is used). Bypassing a company network policy or a site's terms is your own responsibility.">حریم خصوصی و قوانین: اطلاعات ورود و نشست شما از Worker عبور می‌کند و کلید دسترسی یک‌بار در نوار آدرس می‌رود (بعد از آن فقط یک کوکی HttpOnly استفاده می‌شود). دور زدن سیاست شبکه شرکت یا قوانین سایت بر عهده خودت است.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© <span data-year>2026</span> <span data-en="Milad Code Zone">میلاد کد زون</span></span>
+    <div class="fl">
+      <a href="/" data-en="Home">خانه</a>
+      <a href="/rahavard/" data-en="Rahavard gateway">دروازه رهاورد</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

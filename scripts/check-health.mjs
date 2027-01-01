@@ -185,6 +185,7 @@ export function evaluateHealth(inputs, nowMs = Date.now()) {
     ["memoStatus", "memo", "/memo/"],
     ["researchStatus", "research", "/research/"],
     ["rahavardStatus", "rahavard", "/rahavard/"],
+    ["museaiStatus", "muse.ai", "/museai/"],
     ["notifyStatus", "notify", "/notify/"],
   ];
   const failedLive = live ? livePages.filter(([key]) => live[key] !== 200) : [];
@@ -237,7 +238,7 @@ function latestReportPathFrom(reports) {
 
 export async function runChecks() {
   const reportsPromise = fetchJson(SITE + "/financial/reports.json");
-  const [workerHealth, prices, weather, history, publishedWeather, published, runtime, rootStatus, statusStatus, weatherStatus, goldStatus, financialStatus, memoStatus, researchStatus, rahavardStatus, notifyStatus] = await Promise.all([
+  const [workerHealth, prices, weather, history, publishedWeather, published, runtime, rootStatus, statusStatus, weatherStatus, goldStatus, financialStatus, memoStatus, researchStatus, rahavardStatus, museaiStatus, notifyStatus] = await Promise.all([
     fetchJson(WORKER + "/health"),
     fetchJson(WORKER + "/api/prices"),
     fetchJson(WORKER + "/api/weather"),
@@ -253,6 +254,7 @@ export async function runChecks() {
     fetchStatus(SITE + "/memo/"),
     fetchStatus(SITE + "/research/"),
     fetchStatus(SITE + "/rahavard/"),
+    fetchStatus(SITE + "/museai/"),
     fetchStatus(SITE + "/notify/"),
   ]);
   const reports = await reportsPromise;
@@ -271,7 +273,7 @@ export async function runChecks() {
     runtime: clean(runtime),
     live: {
       rootStatus, statusStatus, weatherStatus, goldStatus, financialStatus, memoStatus,
-      researchStatus, rahavardStatus, notifyStatus,
+      researchStatus, rahavardStatus, museaiStatus, notifyStatus,
       latestReportPath, latestReportStatus,
     },
   });
